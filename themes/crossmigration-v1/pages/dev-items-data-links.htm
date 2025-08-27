@@ -1,0 +1,30 @@
+title = "DEV Items Data Links"
+url = "/dev-items-data-links"
+description = "Page to test the links to different pages from _items_data table."
+is_hidden = 1
+==
+<?php
+use Nextico\Crawler\Models\ItemIndexData as ItemIndexDataModel;
+
+function onStart() {
+    
+    $this->page['items'] = ItemIndexDataModel::whereNotNull('doi_api_item_original_url') 
+        ->where('doi_api_item_original_url', '<>', '')
+        ->limit(2000) 
+        ->get();
+}
+?>
+==
+<h1>{{ this.page.title }}</h1>
+
+<ul>
+{% for item in this.page.items %}
+<li>
+    {% if item.item_original_url %}
+    [{{ item.issn }}] <a href="{{ item.item_original_url }}" target="_blank">{{ item.item_original_url }}</a>
+    {% else %}
+    [{{ item.issn }}] <a href="{{ item.doi_api_item_original_url }}" target="_blank" style="color: #e00;">{{ item.doi_api_item_original_url }}</a>
+    {% endif %}
+</li>
+{% endfor %}
+</ul>

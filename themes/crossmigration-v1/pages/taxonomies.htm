@@ -1,0 +1,42 @@
+title = "Taxonomy System"
+url = "/taxonomies"
+layout = "dark-subheader-sidebar"
+description = "The taxonomy of migration studies systematizes knowledge on migration, making it clearer and more accessible. It is the result of a collaborative approach to knowledge accumulation in migration research.."
+meta_title = "Taxonomy <br>System"
+is_hidden = 0
+
+[taxonomiesList]
+id = "{{ :id }}"
+modelClass = "Nextico\Structure\Models\Taxonomy"
+hasType = 1
+perPage = 100
+detailUri = "taxonomies"
+linkToDetails = 1
+==
+{% put darksubheaderFull %}
+    <div class="folder-element">
+        <div class="row">
+            <div class="col-16 col-md-9 col-lg-10 col-xl-11">
+                <h1 class="extra-large">{{ this.page.meta_title|raw }}</h1>
+                <p>{{ this.page.description }}</p>
+            </div>
+            <!-- we use this condition to exclude the infographic fromt the Topics page, where it's already included in page content -->
+            <div class="col-16 col-md-7 col-lg-6 col-xl-5">
+                <a href="https://drive.google.com/file/d/1gvgDCvw2G40DO9KFrmOwl2sj3U5z6qRe/view" target="_blank" style="display: block; margin: 14px auto 8px; border: 1px solid #09c; padding: 6px;">
+                    <img src="{{ 'assets/images/taxonomy-infographic-2.png'|theme }}" alt="Taxonomy of Migration Studies" style="width: 100%;" /> 
+                </a>
+            </div>
+        </div>
+    </div>
+{% endput %}
+
+<div class="row justify-content-end">
+    <div class="col-lg-4 col-sm-8 col-12 text-right">
+        <a href="{{ 'chords'|page }}" style="font-size: 18px; padding: 6px 0; display: inline-block;">{{ 'View stats (overlappings)'|_ }}</a>
+    </div>
+    <div class="col-lg-2 col-sm-4 col-8 text-right ml-4">
+        {% component 'languagePicker' %}
+    </div>
+</div>
+
+{% component 'taxonomiesList' %}

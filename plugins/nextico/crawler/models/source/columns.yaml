@@ -1,0 +1,26 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 80px
+    title:
+        label: 'nextico.crawler::lang.source_title'
+        type: text
+        searchable: true
+        sortable: true
+    list_url:
+        label: 'nextico.crawler::lang.list_url'
+        type: text
+        searchable: true
+    created_at:
+        label: 'Created At'
+        type: datetime
+    last_parsed:
+        label: 'nextico.crawler::lang.last_parsed'
+        type: datetime
+        sortable: true
+    number_of_items:
+        label: 'nextico.crawler::lang.number_of_items'
+        type: number
+        sortable: true

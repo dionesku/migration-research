@@ -1,0 +1,189 @@
+<p class="clearfix">
+
+    {% if configModel is not empty %}
+    <span class="">Config by: <strong>{{ configModel.user.name }}</strong>
+        [{{ configModel.user.email }}]</span>
+    {% endif %}
+
+
+</p>
+
+<p>Showing results {{ resultsStart }} to {{ resultsEnd }} of {{ totalResults }} </p>
+
+<div class="pagination-content mb-4" data-ajax_handler="{{ __SELF__ }}::onSearchConfig"
+    data-form="#search-customisation-form">
+    {% partial '@_pagination' %}
+</div>
+
+
+{% set counter = resultsStart %}
+
+{% for itemRaw in items %}
+
+{% set item = itemRaw._source %}
+{% set itemType = __SELF__.getTypeById(item.type) %}
+
+{% if scoreRating[item.id] is not empty %}
+{% set itemScore = scoreRating[item.id].score %}
+{% else %}
+{% set itemScore = null %}
+{% endif %}
+
+
+<div class="cm-list-item card {{ (itemScore == 1 ? 'item-success' : (itemScore == 0.5 ? 'item-warning' : (itemScore is same as('0') ? 'item-danger' : ''))) }}"
+    data-id="{{ item.id }}" data-position="{{ counter }}">
+    <h2 class="cm-section-title item-title-holder">{{ item.title|raw }}</h2>
+
+    <table class="table cm-list-table">
+        <tbody>
+            {% if item.doi %}
+            <tr>
+                <td class="dt">DOI</td>
+                <td class="dd">
+                    <a href="https://doi.org/{{ item.doi }}" target="_blank" title="{{ item.title }}">{{ item.doi }}</a>
+                </td>
+            </tr>
+            {% endif %}
+
+
+            {% if item.score_percent %}
+            <tr>
+                <td class="dt">Score</td>
+                <td class="dd">
+                    <strong>{{ item.score_percent }}%</strong>
+                </td>
+            </tr>
+            {% endif %}
+
+            {% if itemType.name %}
+            <tr>
+                <td class="dt">Type</td>
+                <td class="dd">{{ itemType.name }}</td>
+            </tr>
+            {% endif %}
+
+            {% if item.type == 2 and item.parent|length %}
+            <tr>
+                <td class="dt">Journal Name</td>
+                <td class="dd">{{ item.parent.title }}</td>
+            </tr>
+            {% endif %}
+
+            {% if item.publisher|length %}
+            <tr>
+                <td class="dt">Publisher</td>
+                <td class="dd">{{ item.publisher.organisation_name }}</td>
+            </tr>
+            {% endif %}
+
+
+            {% if item.url %}
+            <tr>
+                <td class="dt">URL</td>
+                <td class="dd">
+                    <a href="{{ item.url }}" target="_blank" title="{{ item.url }}">{{ item.url }}</a>
+                </td>
+            </tr>
+            {% endif %}
+
+            {% if item.authors|length %}
+            <tr>
+                <td class="dt">Authors</td>
+                <td class="dd">
+                    {% for author in item.authors %}
+                    {{ author.first_name }} {{ author.last_name }},
+                    {{ (author.pivot.entity_role == 1 ? 'First Author' : 'Author') }}<br>
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endif %}
+
+
+            {% if item.abstract %}
+            <tr>
+                <td class="dt">Abstract</td>
+                <td class="dd item-abstract-holder">
+                    <div class="expandable-text-holder">
+                        {{ item.abstract|raw }}
+                    </div>
+                </td>
+            </tr>
+            {% endif %}
+
+            {% if item.extracted_abstract %}
+            <tr>
+                <td class="dt">Scraped Abstract</td>
+                <td class="dd item-extracted-abstract-holder">
+                    <div class="expandable-text-holder">
+                        {{ item.extracted_abstract|raw }}
+                    </div>
+                </td>
+            </tr>
+            {% endif %}
+
+
+            {% if counter <= minNumberOfRatings %}
+            <!--
+            <tr>
+                <td colspan="2">
+                    <hr>
+                </td>
+            </tr>
+
+
+            
+            <tr>
+                <td class="dt">
+                    Rate Result</td>
+                <td class="dd item-extracted-abstract-holder results-rate-btn-group-holder">
+                    <div class="btn-group btn-group-sm d-flex w-50 results-rate-btn-group" role="group"
+                        aria-label="Basic example">
+
+                        <button type="button" class="btn btn-success w-100 {{ (itemScore == 1 ? 'active' : '') }}"
+                            data-score="1">1pt</button>
+
+                        <button type="button" class="btn btn-warning w-100 {{ (itemScore == 0.5 ? 'active' : '') }}"
+                            data-score="0.5">0.5pt</button>
+
+                        <button type="button"
+                            class="btn btn-danger w-100 {{ (itemScore is same as('0') ? 'active' : '') }}"
+                            data-score="0">0pt</button>
+                    </div>
+                </td>
+            </tr>
+
+            -->
+            {% endif %}
+
+
+
+        </tbody>
+    </table>
+
+    <span class="cm-list-item-counter">{{ counter }}</span>
+
+
+
+
+</div>
+
+{% set counter = counter + 1 %}
+
+{% endfor %}
+
+<div class="pagination-content" data-ajax_handler="{{ __SELF__ }}::onSearchConfig"
+    data-form="#search-customisation-form">
+    {% partial '@_pagination' %}
+</div>
+
+
+<script>
+
+    if(typeof $ != 'undefined' && typeof $.fn.readmore != 'undefined') {
+        $('.expandable-text-holder').readmore();
+    }
+
+    if (typeof highlightKeywords !== 'undefined') {
+        //highlightKeywords();
+    }
+</script>

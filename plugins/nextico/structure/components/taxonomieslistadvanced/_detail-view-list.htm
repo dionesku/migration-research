@@ -1,0 +1,17 @@
+{% if isDev %}
+    {% partial '@_items-list-dev' editableConfig=editableConfig %}
+{% else %}
+    
+    <p>Showing results {{ resultsStart }} to {{ resultsEnd }} of {{ totalResults }} </p>
+
+    <div class="pagination-content" data-ajax_handler="taxonomiesList::onRun" data-form="#search-customisation-form">
+        {% partial __SELF__ ~ '::_pagination' %}
+    </div>
+
+    {% partial '@_items-list' %}
+
+    <div class="pagination-content" data-ajax_handler="taxonomiesList::onRun" data-form="#search-customisation-form">
+        {% partial __SELF__ ~ '::_pagination' %}
+    </div>
+
+{% endif %}

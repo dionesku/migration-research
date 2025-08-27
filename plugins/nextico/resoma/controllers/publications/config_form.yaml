@@ -1,0 +1,10 @@
+name: Publications
+form: $/nextico/resoma/models/publication/fields.yaml
+modelClass: Nextico\Resoma\Models\Publication
+defaultRedirect: nextico/resoma/publications
+create:
+    redirect: 'nextico/resoma/publications/update/:id'
+    redirectClose: nextico/resoma/publications
+update:
+    redirect: nextico/resoma/publications
+    redirectClose: nextico/resoma/publications

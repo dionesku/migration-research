@@ -1,0 +1,63 @@
+
+{% partial '_favicon.htm' %}
+
+{% set ogTitle = (meta_title ? meta_title : (this.page.meta_title ? this.page.meta_title : this.page.title))|strip_tags() %}
+{% set ogImage = 'assets/images/cm_facebook.png'|theme %}
+{% set ogUrl = ''|page %}
+
+<meta property="og:image" content="{{ ogImage }}" />
+<meta property="og:image:url" content="{{ ogImage }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="{{ ogUrl }}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{{ ogTitle|raw }}" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="CrossMigration" />
+<meta property="fb:pages" content="2348080308550103" />
+<meta property="fb:app_id" content="" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:image" content="{{ ogImage }}" />
+<meta name="twitter:site" content="@crossmigration" />
+<meta name="twitter:title" content="{{ ogTitle|raw }}" />
+<meta name="twitter:description" content="" />
+
+<!-- load the fonts -->
+<link href="https://fonts.googleapis.com/css?family=Montserrat:300i,500i,600,700,900" rel="stylesheet">
+
+<!--  Typekit CrossMigration font kit -->
+<link rel="stylesheet" href="https://use.typekit.net/ocz0uli.css">
+
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-TXfwrfuHVznxCssTxWoPZjhcss/hp38gEOH8UPZG/JcXonvBQ6SlsIF49wUzsGno" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<link href="{{ [
+  'assets/vendor/twbs/bootstrap/scss/bootstrap-crossmigration.scss'
+  ]|theme }}" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/simplebar@latest/dist/simplebar.min.css" />
+
+
+<!--<link href="{{ ['assets/vendor/selectize/dist/css/selectize.default.css']|theme }}" rel="stylesheet">-->
+<link href="{{ ['assets/vendor/selectize-bootstrap-4-style-master/dist/css/selectize.bootstrap4.css']|theme }}" rel="stylesheet">
+
+
+<link href="{{ [
+            'assets/scss/cards.scss',
+            'assets/scss/partials/_menu.scss',
+            'assets/scss/styles.scss',
+            'assets/scss/crossmigration.scss',
+            'assets/scss/partials/_tree-lists.scss',
+          ]|theme }}" rel="stylesheet">
+
+{% styles %}
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-149951798-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-149951798-1');
+</script>
+

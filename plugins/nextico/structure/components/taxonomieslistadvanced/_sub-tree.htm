@@ -1,0 +1,31 @@
+
+{% set childrenList = vv.children %}
+
+{% set childrenList = childrenList.sortBy('title_stripped') %}
+
+{% set taxonomyPage = __SELF__.property('hasType') == 0 ? 'integration-taxonomies-dev-advanced' : 'taxonomies-dev-advanced' %}
+
+<div class="tree-list tree-list-level-2 col-16 {{ (vv.id == 239 ? 'col-md-16' : 'col-md-7') }}">
+        <h4>{{ vv.title }} {% partial '@_taxonomy-export-link' taxonomyId=vv.id %}</h4>
+        <ul class="tree-list tree-list-level-3 tree-list-final tree-list-id-{{ vv.id }}">
+            {% for kkk, vvv in childrenList %}
+            <li data-id="{{ vvv.id }}">
+                {% if linkToTopicDetails %}
+                    {% if isDev %}
+                    <a href="{{ taxonomyPage|page({id: vvv.id}) }}">
+                        {{ vvv.title }}
+                    </a>
+                    {% else %}
+                    <a href="taxonomies/{{ vvv.id }}">
+                        {{ vvv.title }}
+                    </a>
+                    {% endif %}
+                {% else %}
+                <span>
+                    {{ vvv.title }}
+                </span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+</div>

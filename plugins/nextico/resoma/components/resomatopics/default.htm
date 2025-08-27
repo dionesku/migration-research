@@ -1,0 +1,48 @@
+{{ form_open({
+'data-request': 'onFilter',
+'data-request-data': {}
+}) }}
+
+<div class="row ">
+    <div class="col-lg-6">
+        <div class="scenarios-form-fields-list-holder">
+            <h3 class="cm-section-title">Category</h3>
+            <select name="category" id="selectCategory" class="form-control scenarios-single-filter-selectize"
+                    placeholder="click to select">
+                <option value=""></option>
+                <option value="all">All</option>
+                {% for category in __SELF__.categories %}
+                <option value="{{ category.id }}">{{ category.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <h3 class="cm-section-title">Year</h3>
+        <select name="year"  id="selectYear" class="form-control scenarios-single-filter-selectize" placeholder="click to select">
+            <option value=""></option>
+            <option value="all">All</option>
+
+            {% for year in __SELF__.years %}
+            <option value="{{ year.year }}">{{ year.year }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="colg-lg-8">
+        <button type="submit" name="submit" class="blue-border-btn btn-block apply-filters-button">Apply Filters
+        </button>
+        <button type="button" data-request="{{ __SELF__ }}::onFilter" data-request-data="reset: true, scrollTop: false"
+                class="blue-border-btn btn-block reset-filters-button">Reset Filters
+        </button>
+    </div>
+</div>
+<br/><br/>
+
+<div id="results-holder">
+
+    {% partial "@partials/topics-list-holder.htm" %}
+    
+</div>
+{{ form_close() }}
+
+

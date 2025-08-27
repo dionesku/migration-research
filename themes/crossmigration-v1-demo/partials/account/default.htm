@@ -1,0 +1,25 @@
+{% if not user %}
+
+    <div class="row user-account-forms">
+
+            <div class="col-lg-8 col-16 pr-lg-5">
+                    {% partial __SELF__ ~ '::register' %}
+                </div>
+
+        <div class="col-lg-8 col-16 pl-lg-5">
+            {% partial __SELF__ ~ '::signin' %}
+        </div>
+
+        
+
+    </div>
+
+{% else %}
+
+    {% partial __SELF__ ~ '::activation_check' %}
+
+    {% partial __SELF__ ~ '::update' %}
+
+    {% partial __SELF__ ~ '::deactivate_link' %}
+
+{% endif %}

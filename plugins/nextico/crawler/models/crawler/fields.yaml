@@ -1,0 +1,38 @@
+tabs:
+    fields:
+        title:
+            label: 'nextico.crawler::lang.title'
+            span: auto
+            required: 1
+            type: text
+            tab: 'Main'
+        description:
+            label: 'nextico.crawler::lang.description'
+            span: auto
+            type: text
+            tab: 'Main'
+        type:
+            label: 'nextico.crawler::lang.crawler'
+            span: full
+            required: 1
+            emptyOption: '- Select a Crawler -'
+            type: dropdown
+            tab: 'Main'
+
+        list_parse_preview:
+            span: full
+            path: $/nextico/crawler/models/crawler/_list_parse_preview.htm
+            type: partial
+            tab: 'nextico.crawler::lang.crawler_preview_and_import'
+            context:
+                - update
+                - preview
+
+        items_crawled_preview:
+            span: full
+            path: $/nextico/crawler/models/crawler/_items_crawled_preview.htm
+            type: partial
+            tab: 'Items Crawled'
+            context:
+                - update
+                - preview

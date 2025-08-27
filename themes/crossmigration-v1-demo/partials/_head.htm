@@ -1,0 +1,28 @@
+
+{% partial '_favicon.htm' %}
+
+<!-- load the fonts -->
+<link href="https://fonts.googleapis.com/css?family=Montserrat:300i,500i,600,700,900" rel="stylesheet">
+
+<!--  Typekit CrossMigration font kit -->
+<link rel="stylesheet" href="https://use.typekit.net/ocz0uli.css">
+
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-TXfwrfuHVznxCssTxWoPZjhcss/hp38gEOH8UPZG/JcXonvBQ6SlsIF49wUzsGno" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<link href="{{ ['~/themes/crossmigration-v1/assets/vendor/twbs/bootstrap/scss/bootstrap-crossmigration.scss']|theme }}" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/simplebar@latest/dist/simplebar.min.css" />
+
+<!--<link href="{{ ['~/themes/crossmigration-v1/assets/vendor/selectize/dist/css/selectize.default.css']|theme }}" rel="stylesheet">-->
+<link href="{{ ['~/themes/crossmigration-v1/assets/vendor/selectize-bootstrap-4-style-master/dist/css/selectize.bootstrap4.css']|theme }}" rel="stylesheet">
+
+
+{% styles %}
+
+<link href="{{ [
+            'assets/scss/partials/_menu.scss',
+            'assets/scss/styles.scss',
+            'assets/scss/crossmigration.scss',
+            'assets/scss/partials/_tree-lists.scss',
+          ]|theme }}" rel="stylesheet">

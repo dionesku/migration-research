@@ -1,0 +1,25 @@
+fields:
+    title:
+        label: Title
+        span: auto
+        required: 1
+        type: text
+
+    attachment: 
+        label: 'nextico.content::lang.attachment'
+        type: fileupload
+        mode: file
+        span: auto
+        
+    authors:
+        label: Authors
+        span: full
+        type: text
+
+    description:
+        label: Description
+        size: large
+        span: full
+        type: richeditor
+
+    

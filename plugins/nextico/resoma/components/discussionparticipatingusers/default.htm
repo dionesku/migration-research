@@ -1,0 +1,25 @@
+<div class="row">
+    {% for participatingUser in __SELF__.discussion.participatingUsers %}
+    {% set expert = expertByUser(participatingUser.user) %}
+
+    <div class="expert-list-item col-5">
+
+        {% if expert.avatar %}
+            <img src="{{ expert.avatar.getThumb(156, 156, { mode : 'crop' } ) }}" class="avatar-image" alt="{{ expert.last_name }}, {{ expert.first_name }} {{ expert.middle_name }}">
+        {% else %}
+            <img src="{{ 'assets/images/avatar-1-large.png'|theme }}" class="avatar-image" alt="{{ expert.last_name }}, {{ expert.first_name }} {{ expert.middle_name }}">
+        {% endif %}
+
+
+        <h2 class="cm-section-title item-title-holder">
+            {% if expert is not empty %}
+            <a href="{{ 'experts'|page({id: expert.id }) }}">
+                {{ participatingUser.user.name }} {{ participatingUser.user.surname }}
+            </a>
+            {% else %}
+            {{ participatingUser.user.name }} {{ participatingUser.user.surname }}
+            {% endif %}
+        </h2>
+    </div>
+    {% endfor %}
+</div>

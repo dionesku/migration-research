@@ -1,0 +1,10 @@
+name: Reports
+form: $/nextico/structure/models/report/fields.yaml
+modelClass: Nextico\Structure\Models\Report
+defaultRedirect: nextico/structure/reports
+create:
+    redirect: 'nextico/structure/reports/update/:id'
+    redirectClose: nextico/structure/reports
+update:
+    redirect: nextico/structure/reports
+    redirectClose: nextico/structure/reports

@@ -1,0 +1,77 @@
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+
+
+    <h2 style="margin: 0 auto 10px; padding: 0 0 10px;"><?= urldecode($parentTitle) ?></h2>
+    <p><a href="<?= urldecode($parentUrl) ?>" target="_blank"><?= urldecode($parentUrl) ?></a></p>
+</div>
+
+<div class="modal-body">
+    <div class="control-list">
+        <table class="table data" data-control="rowlink">
+            <thead>
+                <tr>
+                    <th class="list-checkbox">
+            <div class="checkbox custom-checkbox nolabel">
+                <input type="checkbox" id="checkboxAll" />
+                <label for="checkboxAll"></label>
+            </div>
+            </th>
+            <th class=""></th>
+            <th class=""><span>Article</span></th>
+            <th class=""><a href="/">Last Parsed</a></th>
+            <th><span>Preview Item</span></th>
+            </tr>
+            </thead>
+            <tbody>
+
+                <?php $articleCounter = 1; ?>
+                <?php foreach($processedArticles as $article): ?>            
+                <?php $articleTitle = $article['title']; ?>
+                <?php $articleUrl = $article['url']; ?>
+
+                <tr>
+                    <td class="list-checkbox nolink">
+                        <div class="checkbox custom-checkbox nolabel">
+                            <input id="article_<?= $articleCounter ?>" type="checkbox" />
+                            <label for="article_<?= $articleCounter ?>">Check</label>
+                        </div>
+                    </td>
+
+                    <td class="nolink" style="vertical-align: top; width: 40px; text-align: right;">
+                        <h4 style="margin: 0; padding: 0;"><strong><?= $articleCounter ?></strong></h4>
+                    </td>
+                    <td class="nolink">
+                        <h4 style="margin: 0 auto 4px; font-weight: bold;"><?= $articleTitle; ?></h4>
+                        <a style="color: #07c;" href="<?= $articleUrl ?>" target="_blank"><?= $articleUrl ?></a>
+                    </td>
+                    <td class="nolink"><?= date('Y-m-d H:i:s') ?></td>
+                    <td class="nolink">
+
+                        <a
+                            data-control="popup"
+                            data-handler="onPreviewArticle"
+                            data-extra-data="URL: '<?= $articleUrl ?>', childListCrawlerId: '<?= $childListCrawlerId ?>'" 
+                            data-size="giant" 
+                            href="javascript:;"
+                            class="btn btn-primary oc-icon-eye">
+                            Preview Item
+                        </a>
+                    </td>
+                    
+                </tr>
+
+                <?php $articleCounter++; ?>
+                <?php endforeach; ?>
+
+                </body>
+        </table>
+        <div class="list-footer">
+
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer">    
+    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+</div>

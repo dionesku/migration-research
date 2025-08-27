@@ -1,0 +1,25 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+
+scopes:
+
+    type:
+        label: Type
+        modelClass: Nextico\Crawler\Models\Crawler
+        conditions: type in (:filtered)
+        options: getTypeOptions
+        default: 
+            CrossrefJournalArticlesByISSNCrawler: 'Crossref Journal Articles Crawler by Journal ISSN'
+            WOSJournalArticlesByISSNCrawler: 'WoS Crawler by ISSN'
+            WOSJournalArticlesByQueryCrawler: 'WoS Crawler by QUERY'
+
+    cron_active:
+        # Filter name
+        label: 'Cron Active'
+        # Filter type
+        type: switch
+        # SQL conditions
+        conditions:
+            - cron_active = '0'
+            - cron_active = '1'

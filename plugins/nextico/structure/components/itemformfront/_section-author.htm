@@ -1,0 +1,39 @@
+<div class="cm-form-section cm-authors-section">
+    <h3 class="cm-section-title">Author(s) or Editor(s)</h3>
+    <div class="cm-authors-holder">
+        
+    {% if itemData.authors|length %}    
+    
+    {% for author in itemData.authors %}
+    
+    {% partial __SELF__ ~ '::_author-row' author=author %}
+    
+    {% endfor %}
+    
+    {% endif %}
+        
+        
+    </div>
+
+    
+    
+    
+    
+    <div class="row">
+        <div class="form-group col">
+            <button type="button" name="Item[authors_buttons]" class="btn btn-author-add" data-type="person">
+                <i class="far fa-plus-circle"></i>
+                Person
+            </button>
+        </div>
+        <div class="form-group col">
+            <button type="button" class="btn btn-author-add" data-type="organisation">
+                <i class="far fa-plus-circle"></i>
+                Organisation
+            </button>
+        </div>
+        <div class="form-group col"></div>
+        <div class="col-1"></div>
+
+    </div>
+</div>

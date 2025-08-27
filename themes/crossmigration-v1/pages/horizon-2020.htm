@@ -1,0 +1,18 @@
+title = "Horizon 2020"
+url = "/horizon-2020"
+layout = "dark-subheader-sidebar"
+description = "This page has been specifically designed to index EU-funded migration research projects. It gives an overview of what topics have already been covered, and where there are currently gaps, making it easier for both funders and researchers to systematically accumulate and build on existing knowledge."
+is_hidden = 0
+
+[search]
+perPage = 100
+esIndex = "items_horizon_2020"
+hideFilters[] = "itemType"
+==
+<?php
+function onStart() {
+     $this['body_classes'] = 'header-fixed';   
+}
+?>
+==
+{% component 'search' %}

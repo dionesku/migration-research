@@ -1,0 +1,58 @@
+columns:
+    id:
+        label: ID
+        type: number
+    front_user_id:
+        label: Frontend User ID
+        type: text
+        relation: frontendUser
+        valueFrom: name
+        align: center
+    backend_user_id:
+        label: Backend User ID
+        type: text
+        relation: backendUser
+        select: first_name 
+        align: center
+    import_status:
+        label: Import Status
+        type: number
+        align: center
+    imported_at:
+        label: Imported At
+        type: text
+    number_of_dois:
+        label: Number of DOIs
+        type: number
+        align: center
+    existing_items:
+        label: Existing Items
+        type: number
+        align: center
+    new_items:
+        label: New Items
+        type: number
+        align: center
+    dois_not_found:
+        label: DOIs Not Found 
+        type: number
+        align: center
+    created_at:
+        label: Created At
+        type: datetime
+
+    export_path: 
+        label: Report File 
+        type: partial 
+        path: ~/plugins/nextico/crawler/models/doifile/_export-path-link.htm
+
+    # file:
+    #     label: DOIs File
+    #     type: text
+    #     relation: doisFile
+    #     valueFrom: disk_name
+    # original_file:
+    #     label: Original DOIs File
+    #     type: text
+    #     relation: doisFile
+    #     valueFrom: file_name

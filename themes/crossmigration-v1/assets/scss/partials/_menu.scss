@@ -1,0 +1,130 @@
+@import 'variables';
+
+.main-menu {
+    font-size: 16px;
+    padding: 0;
+    margin: 0 auto 14px;
+    font-style: italic;
+
+    .nav-item {
+        display: inline-block;
+        padding: 8px 8px 8px 4px;
+        position: relative;
+
+        &::after {
+            content: "/";
+            position: absolute;
+            right: -4px;
+            top: 8px;
+        }
+    }
+    .nav-item:last-child::after {
+        display: none;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 0;
+        line-height: 1.2;
+        
+    }
+}
+
+// override only for the main menu on the left
+.main-menu-main {
+
+    .nav-link {
+        font-size: 20px;
+        font-style: normal;
+
+        &:hover {
+            color: $dark-gray;
+        }
+    }
+}
+
+
+.user-main-menu {
+    text-align: right;
+
+    .nav-item:last-child::after {
+        display: none;
+    }
+
+    .nav-link {
+        color: $dark-gray;
+    }
+}
+
+.bg-primary .user-main-menu .nav-item::after, 
+.bg-dark .user-main-menu .nav-item::after {
+    color: $dark-gray;
+}
+
+.user-menu-username {
+    font-size: 16px;
+    margin-top: 38px;
+    margin-right: 8px;
+
+    a {
+        color: $dark-gray !important;
+    }
+}
+
+.cm-tab-title {
+    
+    &, .bg-light & {
+        font-size: 36px;
+        font-weight: 900;
+        color: $blue;
+        margin-bottom: 20px;  
+    }
+    
+}
+.cm-expert-section-title {
+    &, .bg-light & {
+        font-size: 28px;
+        font-weight: 900;
+        color: $blue;
+        margin-bottom: 6px;  
+    }
+}
+.tabs-bar {
+    .nav-link {
+        font-size: 20px;
+        line-height: 30px;
+        padding-top: 14px;
+        padding-bottom: 8px;
+        border-radius: 0;
+
+        &:hover {
+            background: rgba(0,0,0,0.1);
+            border-color: transparent;
+        }
+
+        &.active:hover {
+            background: #fff;
+        }
+    }
+}
+
+
+@media (max-width: 575px) {
+    
+    .main-menu-main, 
+    .main-menu {
+
+        .nav-item {
+            padding: 3px;
+
+            &::after {
+                display: none;
+            }
+        }
+
+        .nav-link {
+            font-size: 13px;
+        }
+    }
+    
+}

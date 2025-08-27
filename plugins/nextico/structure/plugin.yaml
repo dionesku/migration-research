@@ -1,0 +1,165 @@
+plugin:
+    name: 'nextico.structure::lang.plugin.name'
+    description: 'nextico.structure::lang.plugin.description'
+    author: Nextico
+    icon: oc-icon-archive
+    homepage: ''
+navigation:
+    main-menu-item:
+        label: 'nextico.structure::lang.entities'
+        url: nextico/structure/entities
+        icon: icon-users
+        permissions:
+            - manage_entities
+        order: '440'
+        sideMenu:
+            side-menu-item:
+                label: 'nextico.structure::lang.entities'
+                url: nextico/structure/entities
+                icon: icon-users
+                permissions:
+                    - manage_entities
+            side-menu-item4:
+                label: Keywords
+                url: nextico/structure/keywords
+                icon: icon-list
+                permissions:
+                    - manage_keywords
+    main-menu-item2:
+        label: 'nextico.structure::lang.items'
+        url: nextico/structure/journalarticles
+        icon: icon-files-o
+        permissions:
+            - manage_items
+        order: '410'
+        sideMenu:
+            side-menu-item4:
+                label: 'nextico.structure::lang.journals'
+                url: nextico/structure/journals
+                icon: icon-newspaper-o
+                permissions:
+                    - manage_items
+            side-menu-item2:
+                label: 'nextico.structure::lang.journal_articles'
+                url: nextico/structure/journalarticles
+                icon: icon-file
+                permissions:
+                    - manage_items
+            side-menu-item11:
+                label: 'nextico.structure::lang.book_series'
+                url: nextico/structure/bookseries
+                icon: icon-sitemap
+                permissions:
+                    - manage_items
+            side-menu-item:
+                label: 'nextico.structure::lang.books'
+                url: nextico/structure/books
+                icon: icon-book
+                permissions:
+                    - manage_items
+            side-menu-item3:
+                label: 'nextico.structure::lang.book_chapters'
+                url: nextico/structure/bookchapters
+                icon: icon-list-ul
+                permissions:
+                    - manage_items
+            side-menu-item5:
+                label: 'nextico.structure::lang.wp_series'
+                url: nextico/structure/wpseries
+                icon: icon-list-alt
+                permissions:
+                    - manage_items
+            side-menu-item6:
+                label: 'nextico.structure::lang.working_paper'
+                url: nextico/structure/workingpapers
+                icon: icon-file-archive-o
+                permissions:
+                    - manage_items
+            side-menu-item7:
+                label: 'nextico.structure::lang.report_series'
+                url: nextico/structure/reportseries
+                icon: icon-files-o
+                permissions:
+                    - manage_items
+            side-menu-item8:
+                label: 'nextico.structure::lang.report'
+                url: nextico/structure/reports
+                icon: icon-file-code-o
+                permissions:
+                    - manage_items
+            side-menu-item9:
+                label: 'nextico.structure::lang.project'
+                url: nextico/structure/projects
+                icon: icon-dashboard
+                permissions:
+                    - manage_items
+            side-menu-item10:
+                label: 'nextico.structure::lang.data_set'
+                url: nextico/structure/datasets
+                icon: icon-database
+                permissions:
+                    - manage_items
+            side-menu-item12:
+                label: 'nextico.structure::lang.doctoral_dissertation'
+                url: nextico/structure/doctoraldissertations
+                icon: icon-graduation-cap
+                permissions:
+                    - manage_items
+            side-menu-item13:
+                label: 'nextico.structure::lang.policy_brief'
+                url: nextico/structure/policybriefs
+                icon: icon-file-text
+                permissions:
+                    - manage_items
+    main-menu-item3:
+        label: 'nextico.structure::lang.experts'
+        url: nextico/structure/experts
+        icon: icon-graduation-cap
+        permissions:
+            - manage_experts
+        order: '430'
+    main-menu-item4:
+        label: Taxonomy
+        url: nextico/structure/taxonomies
+        icon: icon-sitemap
+        permissions:
+            - manage_taxonomies
+        order: '420'
+        sideMenu:
+            side-menu-item:
+                label: Taxonomy
+                url: nextico/structure/taxonomies
+                icon: icon-sitemap
+                permissions:
+                    - manage_taxonomies
+            side-menu-item2:
+                label: 'Integration Taxonomy'
+                url: nextico/structure/integrationtaxonomies
+                icon: icon-dot-circle-o
+                permissions:
+                    - manage_taxonomies
+permissions:
+    manage_content:
+        tab: 'nextico.structure::lang.plugin.name'
+        label: 'nextico.structure::lang.manage_content'
+    manage_entities:
+        tab: 'nextico.structure::lang.plugin.name'
+        label: 'nextico.structure::lang.manage_entities'
+    manage_items:
+        tab: 'nextico.structure::lang.plugin.name'
+        label: 'nextico.structure::lang.manage_items'
+    manage_taxonomies:
+        tab: 'nextico.structure::lang.plugin.name'
+        label: 'nextico.structure::lang.manage_taxonomies'
+    manage_keywords:
+        tab: 'nextico.structure::lang.plugin.name'
+        label: 'nextico.structure::lang.manage_keywords'
+    seed_tables:
+        tab: 'nextico.structure::lang.plugin.name'
+        label: 'nextico.structure::lang.seed_tables'
+    manage_experts:
+        tab: 'nextico.structure::lang.plugin.name'
+        label: 'nextico.structure::lang.manage_experts'
+    nextico.structure.debug:
+        tab: 'nextico.structure::lang.plugin.name'
+        label: 'nextico.structure::lang.debug'

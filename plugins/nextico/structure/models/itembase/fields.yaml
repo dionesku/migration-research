@@ -1,0 +1,317 @@
+#1 => 'Journal',
+#2 => 'Journal Article',
+#3 => 'Book',
+#4 => 'Book Chapter',
+#5 => 'WP Series',
+#6 => 'Working Paper',
+#7 => 'Report Series',
+#8 => 'Report',
+#9 => 'Project',
+#10 => 'Data Set',
+
+
+tabs: 
+    fields:
+        
+        type:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.type'
+            span: left
+            required: 1
+            context:
+                - create
+                - preview
+                - frontend
+            type: dropdown
+            commentAbove: 'nextico.structure::lang.type_of_item_comment'
+            
+        parent: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.parent'
+            type: dropdown
+            nameFrom: title
+            span: full
+            emptyOption: '-- None --'
+            options: []
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[2],value[4],value[6],value[8]'
+            
+        type@update:
+            tab: 'nextico.structure::lang.main_info'
+            required: 1
+            type: partial
+            path: $/nextico/structure/models/itembase/_type_field.htm
+
+        title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.title'
+            span: left
+            type: text
+
+        original_title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_title'
+            span: auto
+            type: text
+            dependsOn:
+                - type
+            trigger:
+                action: hide
+                field: type
+                condition: 'value[9],value[10]'
+            
+        # _authors: 
+        #     tab: 'nextico.structure::lang.authors'
+        #     label: 'nextico.structure::lang.author'
+        #     type: repeater
+        #     form: 
+        #         fields: 
+        #             entity_id: 
+        #                 label: 'nextico.structure::lang.author'
+        #                 type: dropdown
+        #                 span: left
+        #                 options: getAuthorOptions
+                    
+        #             entity_role: 
+        #                 label: 'nextico.structure::lang.role'
+        #                 type: dropdown
+        #                 options: getAuthorRoleOptions
+        #                 span: right
+        
+                
+        keywords:
+            tab: 'nextico.structure::lang.main_info'
+            span: full
+            mode: relation
+            type: taglist
+            label: 'nextico.structure::lang.keywords'
+            nameFrom: title
+            context: 
+                - import
+                - frontend
+
+        abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.abstract'
+            size: small
+            span: left
+            type: textarea
+            dependsOn:
+                - type
+
+        original_abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_abstract'
+            size: small
+            span: right
+            type: textarea
+            dependsOn:
+                - type
+
+        table_of_contents:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.table_of_contents'
+            size: small
+            span: full
+            type: textarea
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[3]'
+                
+
+        issue:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.issue'
+            span: left
+            type: text 
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[2],value[5]'
+
+        volume:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.volume'
+            span: left
+            type: text
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[2]'
+
+
+        edition:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.edition'
+            span: left
+            type: text
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[3]'
+                
+        total_number_of_pages:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.total_number_of_pages'
+            span: left
+            type: number
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[3]'
+                
+        publisher:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.publisher'
+            type: relation
+            scope: organisations
+            nameFrom: organisation_name
+            span: left
+            emptyOption: '-- Publisher --'
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[3],value[4]'
+            
+                
+        location:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.location'
+            span: left
+            type: text 
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[3]'
+                
+        year:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.year'
+            span: left
+            type: number
+            dependsOn:
+                - type
+
+        end_year:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.end_year'
+            span: left
+            type: number
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[9]'
+                
+        
+        lccn:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.lccn'
+            span: left
+            type: text
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[3]'
+                
+        isbn:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.isbn'
+            span: left
+            type: text
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[3]'
+
+        doi:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.doi'
+            span: left
+            type: text
+            dependsOn:
+                - type
+            trigger:
+                action: hide
+                field: type
+                condition: 'value[9],value[10]'
+
+        oclc:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.oclc'
+            span: left
+            type: text
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[3]'
+
+        
+
+        url:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.url'
+            span: left
+            type: text
+            dependsOn:
+                - type
+
+        issn:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.issn'
+            span: left
+            type: text
+            dependsOn:
+                - type
+            trigger:
+                action: show
+                field: type
+                condition: 'value[1],value[2],value[7],value[8]'
+
+
+        access_type:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.access_type'
+            span: left
+            type: dropdown
+
+        language:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.language'
+            span: left
+            type: dropdown
+
+        online_publication_date:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.online_publication_date'
+            mode: date
+            span: left
+            type: datepicker
+        
+

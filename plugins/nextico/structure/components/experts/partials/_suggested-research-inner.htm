@@ -1,0 +1,25 @@
+{% if suggestedItems is not empty %}
+
+{% endif %}
+
+{% set counter = 1 %}
+
+{% for itemRaw in suggestedItems %}
+
+{% set item = itemRaw._source %}
+{% set itemType = __SELF__.getTypeById(item.type) %}
+
+{% partial '@_item-card' item=item counter=counter itemType=itemType %}
+
+{% set counter = counter + 1 %}
+
+{% else %}
+
+<h5>No Items Found!</h5>
+<p>We couldn't find any research matching the name &quot;<strong>{{ expert.first_name }} {{ expert.middle_name }} {{ expert.last_name }}</strong>&quot;! </p>
+<p>
+    You can manually select items by searching for them on the <a href="{{ 'search'|page }}"><strong>Database
+            Page</strong></a> and clicking the &quot;<strong>Claim My Item</strong>&quot; button for each item you want
+    to claim. Claimed items will then appear under the Research tab on your profile.</p>
+
+{% endfor %}

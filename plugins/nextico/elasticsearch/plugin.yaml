@@ -1,0 +1,6 @@
+plugin:
+    name: 'nextico.elasticsearch::lang.plugin.name'
+    description: 'nextico.elasticsearch::lang.plugin.description'
+    author: Nextico
+    icon: oc-icon-database
+    homepage: ''

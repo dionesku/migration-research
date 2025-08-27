@@ -1,0 +1,12 @@
+{% put darksubheader %}
+<div class="folder-element">
+    <h1>Layer 1 Advanced Config</h1>
+    <p>Use the advanced search below to configure the Layer 1 filter</p>
+</div>
+{% endput %}
+
+{% partial __SELF__ ~ '::_search-config-form' editableConfig=1  %}
+
+<div id="search-results-holder" class="editable">
+    {% partial '@_items-list-dev' editableConfig=1 %}
+</div>

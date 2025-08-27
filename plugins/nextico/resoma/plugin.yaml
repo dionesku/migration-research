@@ -1,0 +1,62 @@
+plugin:
+    name: 'nextico.resoma::lang.plugin.name'
+    description: 'nextico.resoma::lang.plugin.description'
+    author: Nextico
+    icon: oc-icon-asterisk
+    homepage: 'https://migrationresearch.com/'
+permissions:
+    resoma.manage_categories:
+        tab: 'nextico.resoma::lang.plugin.name'
+        label: 'nextico.resoma::lang.resoma.manage_categories'
+    resoma.manage_topics:
+        tab: 'nextico.resoma::lang.plugin.name'
+        label: 'nextico.resoma::lang.resoma.manage_topics'
+    resoma.manage_videos:
+        tab: 'nextico.resoma::lang.plugin.name'
+        label: 'nextico.resoma::lang.resoma.manage_videos'
+    resoma.manage_publications:
+        tab: 'nextico.resoma::lang.plugin.name'
+        label: 'nextico.resoma::lang.resoma.manage_publications'
+    resoma.manage_discussions:
+        tab: 'nextico.resoma::lang.plugin.name'
+        label: 'nextico.resoma::lang.resoma.manage_discussions'
+    resoma.manage_comments:
+        tab: 'nextico.resoma::lang.plugin.name'
+        label: 'nextico.resoma::lang.resoma.manage_comments'
+navigation:
+    main-menu-item:
+        label: Resoma
+        url: nextico/resoma/topics
+        icon: icon-star
+        permissions:
+            - resoma.manage_categories
+        order: '500'
+        sideMenu:
+            side-menu-item:
+                label: Categories
+                url: nextico/resoma/categories
+                icon: icon-sitemap
+                permissions:
+                    - resoma.manage_categories
+            side-menu-item2:
+                label: Topics
+                url: nextico/resoma/topics
+                icon: icon-list-alt
+                permissions:
+                    - resoma.manage_topics
+            side-menu-item4:
+                label: Publications
+                url: nextico/resoma/publications
+                icon: icon-newspaper-o
+                permissions:
+                    - resoma.manage_publications
+            side-menu-item5:
+                label: Videos
+                url: nextico/resoma/videos
+                icon: icon-video-camera
+                permissions:
+                    - resoma.manage_videos
+            side-menu-item3:
+                label: 'nextico.resoma::lang.resoma.manage_discussions'
+                url: /nextico/resoma/discussions
+                icon: icon-wechat

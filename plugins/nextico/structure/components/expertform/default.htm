@@ -1,0 +1,238 @@
+{% put searchFormOpen %}
+    {{ form_open({
+        'id': 'expert-form', 
+        'data-request': __SELF__ ~ '::onSaveProfile',
+        'data-request-flash': true, 
+        'data-request-data': {
+            'scrollTop': false
+        }
+    }) }}
+{% endput %}
+
+{% put searchFormClose %}
+    {{ form_close() }}
+{% endput %}
+
+
+
+{% put darksubheader %}
+
+<div class="folder-element">
+    <div class="expert-name-holder-extra-large {{ (expertProfile.avatar is not empty ? 'has-avatar-image' : '') }}">
+
+        <div class="container">
+            <div class="row">
+                <div class="col-16 col-md-7 col-lg-5 col-xl-4">
+                    {% partial __SELF__ ~ '::_avatar-image' %}
+                </div>
+                <div class="col-16 col-md-9 col-lg-11 col-xl-12">
+                    <div class="row">
+                        {{ formWidget.renderField('first_name')|raw }}
+                        {{ formWidget.renderField('last_name')|raw }}
+                        {{ formWidget.renderField('url')|raw }}
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="cm-form-section">
+                <div class="row">
+                    {{ formWidget.renderField('biography')|raw }}
+                </div>
+            </div>
+
+            <div class="cm-form-section">
+                <div class="row">
+                    <div class="form-group col-16 col-lg-8">
+                        <label>ORCID</label> 
+                        (<a href="#import" 
+                            data-toggle="modal"
+                            data-target="#orcidIntegrationModal">
+                            Import your ORCID Record
+                        </a>)
+                        <input type="text" 
+                            id="orcid-id-input"
+                            name="Expert[meta_data][orcid]"
+                            value="{{ formWidget.model.meta_data.orcid }}" placeholder="ORCID ID or URL"
+                            class="form-control" maxlength="255">
+                    </div>
+
+                    <div class="form-group col-16  col-md-8 col-lg-4">
+                        <label>LinkedIN</label>
+                        <input type="text" name="Expert[meta_data][linkedin]"
+                            value="{{ formWidget.model.meta_data.linkedin }}" placeholder="LinkedIN ID or URL"
+                            class="form-control" maxlength="255">
+                    </div>
+
+                    <div class="form-group col-16  col-md-8 col-lg-4">
+                        <label>Twitter</label>
+                        <input type="text" name="Expert[meta_data][twitter]"
+                            value="{{ formWidget.model.meta_data.twitter }}" placeholder="Twitter ID or URL"
+                            class="form-control" maxlength="255">
+                    </div>
+
+
+                </div>
+
+                <div class="row mb-4">
+
+                    <div class="form-group col-md col-sm-8 col-xs-16">
+                        <label>Researcher ID</label>
+                        <input type="text" name="Expert[meta_data][researcher_id]"
+                            value="{{ formWidget.model.meta_data.researcher_id }}" placeholder="Researcher ID number"
+                            class="form-control" maxlength="255">
+                    </div>
+
+                    <div class="form-group col-md col-sm-8 col-xs-16">
+                        <label>Research Gate</label>
+                        <input type="text" name="Expert[meta_data][research_gate]"
+                            value="{{ formWidget.model.meta_data.research_gate }}" placeholder="Research Gate ID or URL"
+                            class="form-control" maxlength="255">
+                    </div>
+
+
+                </div>
+
+                <div class="row expert-consent-checkboxes">
+
+                    <div class="col-md col-sm-8 col-xs-16">
+                        <div class="form-check mb-3">
+                            <input type="checkbox" id="accept-email-contact" name="Expert[accept_email_contact]" 
+                                value="1" 
+                                {{ (formWidget.model.accept_email_contact ? 'checked' : '' ) }}
+                                class="form-check-input">
+                            <label for="accept-email-contact" class="form-check-label">I agree with being contacted per email <small>(personal data remains anonymous)</small></label>
+                        </div>
+                        
+                        
+                    </div>
+
+                    <div class="col-md col-sm-8 col-xs-16">
+                        <div class="form-check mb-3">
+                            <input type="checkbox" id="accept-feature-on-other-platforms" name="Expert[accept_feature_on_other_platforms]" 
+                            value="1" 
+                            {{ (formWidget.model.accept_feature_on_other_platforms ? 'checked' : '' ) }}
+                            class="form-check-input">
+                            <label for="accept-feature-on-other-platforms" class="form-check-label">Profile featured on other platforms <small>(e.g. the United Nations Network on Migration)</small></label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+</div>
+
+
+{% endput %}
+
+
+
+
+<div class="cm-form-section">
+    <h3 class="cm-section-title">Expertise</h3>
+    {% partial __SELF__ ~ '::_section-taxonomy-topics' %}
+    {% partial __SELF__ ~ '::_section-taxonomy-others' %}
+</div>
+
+
+<!-- section roles -->
+<div class="cm-form-section">
+        <h3 class="cm-section-title">Roles</h3>
+    
+        <div class="cm-roles-holder">
+    
+                {% set loopCount = formWidget.model.meta_data.roles|length ? formWidget.model.meta_data.roles|length - 1 : 0 %}
+    
+                {% for i in 0..loopCount %}
+                {% set roleData = formWidget.model.meta_data.roles[i] %}
+    
+                <div class="expert-role-row">
+                    <div class="row">
+                            <div class="form-group col-md col-sm-8 col-xs-16">
+                                <label>Organisation</label>
+                                <input type="text" name="Expert[meta_data][roles][{{ i }}][organisation]" value="{{ roleData.organisation }}" class="form-control" maxlength="255">
+                    
+                            </div>
+                            <div class="form-group col-md col-sm-8 col-xs-16">
+                                <label>Type</label>
+                                <select name="Expert[meta_data][roles][{{ i }}][type]" class="form-control">
+                                {% for k, v in __SELF__.roleTypes %}
+                                <option 
+                                    value="{{ k }}"
+                                    {{ (k == roleData.type) ? 'selected' : '' }}
+                                    >{{ v }}</option>
+                                {% endfor %}
+                                </select>
+                    
+                            </div>
+                            
+        
+                            <div class="form-group col-md-1 col-sm-2 col-xs-4 text-right"> <label class="d-none d-sm-block">&nbsp;</label> <button type="button" class="btn btn-remove-role-row pb-4"> <i class="far fa-times-circle"></i> <span class="d-inline-block d-sm-none">Remove Role</span> </button> 
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                                <div class="form-group col-sm-5 col-xs-15">
+                                        <label>City</label>
+                                        <input type="text" name="Expert[meta_data][roles][{{ i }}][city]" value="{{ roleData.city }}" class="form-control" maxlength="255">
+                            
+                                    </div>
+                                    <div class="form-group col-sm-5 col-xs-15">
+                                        <label>Country</label>
+                                        <select name="Expert[meta_data][roles][{{ i }}][country]" class="form-control">
+                                        {% for v in configCountries %}
+                                        <option 
+                                            value="{{ v }}"
+                                            {{ (v == roleData.country) ? 'selected' : '' }}
+                                            >{{ v }}</option>
+                                        {% endfor %}
+                                        </select>
+                            
+                                    </div>
+
+                                <div class="form-group col-sm-5 col-15">
+                                        <label>Role</label>
+                                        <input type="text" name="Expert[meta_data][roles][{{ i }}][role]" value="{{ roleData.role }}" class="form-control" maxlength="255">
+                            
+                                    </div>
+                        </div>
+                </div>
+                
+    
+                {% endfor %}
+        </div>
+        
+    
+        <div class="row">
+                <div class="form-group col">
+                    <button type="button" class="btn btn-role-add" data-type="role">
+                        <i class="far fa-plus-circle"></i>
+                        Role
+                    </button>
+                </div>
+                <div class="col-1"></div>
+        
+            </div>
+    
+    
+    
+    </div>
+
+    {% partial '@_expert-alert-box' %}
+
+    <div class="cm-form-section">
+        <div class="row pb-5">
+            <div class="form-group  col-sm col-xs-8">
+                <button type="submit" class="btn btn-blue ml-0">
+                    <i class="far fa-check-circle"></i>
+                    Save Profile
+                </button>
+            </div>
+        </div>
+    </div>
+

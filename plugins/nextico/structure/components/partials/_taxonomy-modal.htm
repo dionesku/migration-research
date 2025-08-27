@@ -1,0 +1,53 @@
+<div class="modal" id="taxonomyModalCenter" tabindex="-1" role="dialog" aria-labelledby="taxonomyModalCenterTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="taxonomyModalCenterTitle">
+
+                    {% if item._source.item_link is not empty %}
+                        <a href="{{ item._source.item_link }}" target="_blank">{{ item._source.title|raw }}</a>
+                    {% else %}
+                        {{ item._source.title|raw }}
+                    {% endif %}
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                {% for k, v in item._source.taxonomy_tree %}
+                {% for kk, vv in v %}
+                <h5>{{ vv.title }}</h5>
+                    <ul>
+                    {% for kkk, vvv in vv.children %}
+                    <li>
+                        <h6>{{ vvv.title }}</h6>
+                        <ul>
+                        {% for kkkk, vvvv in vvv.children %}
+                            <li data-taxonomy-id="{{ vvvv.id}}">
+                                {% if vvvv.has_page %}
+                                <a href="{{ vvvv.taxonomy_url }}">
+                                    {{ vvvv.title }} 
+                                </a>
+                                {% else %}
+                                    {{ vvvv.title }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}  
+                        </ul>
+
+                    </li>
+                    {% endfor %}  
+                    </ul>
+                {% endfor %}
+                {% endfor %}
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 80px
+        
+    title:
+        label: 'nextico.crawler::lang.title'
+        type: text
+        searchable: true 
+
+    total_crawler_items:
+        label: Items
+        type: total_crawler_items
+        sortable: false
+        width: 100px
+        align: center
+
+    total_crawler_layer_one_items:
+        label: Layer 1 Items
+        type: total_crawler_layer_one_items
+        sortable: false
+        width: 100px
+        align: center
+
+    last_run_crawler_items:
+        label: Last Run Items
+        type: last_run_crawler_items
+        sortable: false
+        width: 100px
+        align: center
+
+    last_run_crawler_layer_one_items:
+        label: Last Run Layer 1 Items
+        type: last_run_crawler_layer_one_items
+        sortable: false
+        width: 100px
+        align: center
+
+    last_crawled_at: 
+        label: Last Run
+        type: datetime
+        sortable: true
+        width: 150px
+
+    cron_active: 
+        label: 'Cron Active'
+        type: number
+        searchable: false
+        sortable: false
+        align: center
+
+    type:
+        label: 'nextico.crawler::lang.type'
+        type: text
+        searchable: false
+
+    

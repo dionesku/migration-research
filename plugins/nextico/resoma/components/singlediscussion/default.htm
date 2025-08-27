@@ -1,0 +1,85 @@
+{% put darksubheader %}
+<section class="dark-subheader-section mb-5">
+    <div class="folder-element">
+        <h1 class="text-primary">{{discussion.title}}</h1>
+
+        <h6 class="text-white">{{ author.name }} {{ author.surname }}</h6>
+
+        {% if user.id == discussion.user_id %}
+        <a href="/discussion-edit/{{ discussion.id }}">Change subject or description</a>
+        {% endif %}
+    </div>
+
+    <p>
+            <span class="text-primary text-small">
+                Date: {{ formatDate(discussion.created_at) }}<br/>
+
+                {% set partUserCount = discussion.participatingUsers.count %}
+                <strong>{{ partUserCount }}</strong>
+                {% if partUserCount == 1 %} user {% else %} users {% endif %}
+
+                <strong>{{ discussion.comments.count }}</strong> replies
+            </span>
+    </p>
+    {{ discussion.description|striptags|nl2br }}
+
+
+    <br/><br/>
+    <p>
+        <a href="{{ 'discussion'|page({ id: discussion.id, action: 'follow' }) }}" class="btn btn-discussions">
+        {%if __SELF__.isFollowing == true %} Unfollow {%else %} Follow {%endif%} discussion</a>
+
+        {% if attachedToTopic is not empty %}
+            {% set topicUrl = 'resoma-topic'|page({ id: attachedToTopic.slug }) %}
+            &nbsp;&nbsp;&nbsp;<a href="{{ topicUrl }}" class="btn btn-discussions">See ReSOMA topic</a>
+        {% endif %}
+    </p>
+
+</section>
+{% endput %}
+
+
+{% put bluebarTabs %}
+
+<div class="row">
+    <div class="col-16 col-md-12 order-last order-md-first">
+        <ul class="nav nav-tabs" id="expert-tabs" role="tablist">
+
+            {% for tabKey, tab in __SELF__.tabs %}
+
+            <li class="nav-item">
+                <a class="nav-link {{ tabKey == __SELF__.activeTab ? 'active' : '' }}" id="{{ tabKey }}-tab" data-toggle="tab" href="#{{ tabKey }}" role="tab" aria-controls="{{ tabKey }}" aria-selected="true">{{ tab.title }}
+                    {% if tabKey == 'users' %}
+                (
+                    <strong>{{ partUserCount }}</strong>
+                    {% if partUserCount == 1 %} user {% else %} users {% endif %}
+                )
+                    {% endif %}
+                </a>
+            </li>
+
+            {% endfor %}
+
+        </ul>
+    </div>
+
+</div>
+
+
+{% endput %}
+
+
+<!-- Tab panes -->
+<div class="tab-content">
+
+
+    {% for tabKey, tab in __SELF__.tabs %}
+
+    <div class="tab-pane {{ tabKey == __SELF__.activeTab ? 'active' : '' }}" id="{{ tabKey }}" role="tabpanel" aria-labelledby="{{ tabKey }}-tab">
+        <div class="cm-tab-section">
+            {% partial __SELF__ ~ '::partials/_' ~ tabKey %}
+        </div>
+    </div>
+
+    {% endfor %}
+</div>

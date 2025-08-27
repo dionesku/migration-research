@@ -1,0 +1,125 @@
+{#
+{% put darksubheaderFull %}
+    <div class="folder-element">
+        <div class="row">
+            <div class="col-16 col-md-9 col-lg-10 col-xl-11">
+                <h1 class="extra-large">{{ this.page.meta_title|raw }}</h1>
+                <p>{{ this.page.description }}</p>
+            </div>
+            <!-- we use this condition to exclude the infographic fromt the Topics page, where it's already included in page content -->
+            {% if __SELF__.property('hasType') == 1 %}
+                {% if __SELF__.property('linkToDetails') %}
+                    <div class="col-16 col-md-7 col-lg-6 col-xl-5">
+                        <a href="https://drive.google.com/file/d/1gvgDCvw2G40DO9KFrmOwl2sj3U5z6qRe/view" target="_blank" style="display: block; margin: 14px auto 8px; border: 1px solid #09c; padding: 6px;">
+                            <img src="{{ 'assets/images/taxonomy-infographic-2.png'|theme }}" alt="Taxonomy of Migration Studies" style="width: 100%;" />
+                        </a>
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+{% endput %}
+#}
+
+{#
+{% if __SELF__.property('hasType') == 1 %}
+    <div class="row justify-content-end">
+        <div class="col-lg-4 col-sm-8 col-12 text-right">
+            <a href="{{ 'chords'|page }}" style="font-size: 18px; padding: 6px 0; display: inline-block;">{{ 'View stats (overlappings)'|_ }}</a>
+        </div>
+        <div class="col-lg-2 col-sm-4 col-8 text-right ml-4">
+            {% component 'languagePicker' %}
+        </div>
+    </div>
+{% endif %}
+#}
+
+{% if __SELF__.property('hasType') == 1 %}
+
+    <div class="cm-section tree-list-section tree-list-collapsible">
+        <h2 class="cm-section-title taxonomies-section-title">{{ 'Topics'|_ }}</h2>
+        <div class="tree-list-holder">
+            {% for k, v in __SELF__.taxonomiesTree[1] %}
+                <div class="tree-list tree-list-collapsible tree-list-level-1">
+                    <h3><span class="collapse-toggle">{{ v.title }}</span>
+                        {% if v.has_page %}
+                            <a href="{{ v.taxonomy_url }}" class="icon-link"><i class="fa fa-link"></i></a>
+                        {% endif %}
+                    </h3>
+                    <div class="tree-list-level-2-holder">
+                        <div class="row">
+                            {% for kk, vv in v.children %}
+                                {% partial __SELF__ ~ '::_sub-tree' vv=vv %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% for x in 2..4 %}
+        {% for k, v in __SELF__.taxonomiesTree[x] %}
+            <div class="cm-section tree-list-section tree-list-collapsible">
+                <h2 class="cm-section-title taxonomies-section-title">
+                    <span class="collapse-toggle">{{ v.title }}</span>
+                </h2>
+                <div class="tree-list-holder">
+                    <div class="tree-list-level-2-holder">
+                        <div class="row">
+                            {% for kk, vv in v.children %}
+                                {% partial __SELF__ ~ '::_sub-tree' vv=vv %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+{% elseif __SELF__.property('hasType') == 0 %}
+
+    {% for taxonomy in __SELF__.taxonomiesTree %}
+        {% for k, v in taxonomy %}
+            <div class="cm-section tree-list-section tree-list-collapsible">
+                <h2 class="cm-section-title taxonomies-section-title" style="margin-bottom: 10px;">
+                    <span class="collapse-toggle">{{ v.title }}</span>
+                </h2>
+                <div class="tree-list-holder">
+                    <div class="tree-list-level-2-holder">
+                        <div class="row">
+                            <div class="tree-list-level-3-holder">
+                                <ul class="tree-list tree-list-level-3 tree-list-final tree-list-id-{{ vv.id }}">
+                                    {% for kk, vv in v.children %}
+                                        <li data-id="{{ vv.id }}">
+                                            {% if linkToTopicDetails %}
+                                                {% if isDev %}
+                                                    <a href="{{ 'integration-taxonomies-dev-advanced'|page({ id: vv.id}) }}">
+                                                        {{ vv.title }}
+                                                    </a>
+                                                {% else %}
+                                                    {% if vv.has_page %}
+                                                        <a href="{{ vv.taxonomy_url }}">
+                                                            {{ vv.title }}
+                                                        </a>
+                                                    {% else %}
+                                                        {{ vv.title }}
+                                                    {% endif %}
+                                                {% endif %}
+                                            {% else %}
+                                                <span>
+                                                    {{ vv.title }}
+                                                </span>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+{% endif %}

@@ -1,0 +1,113 @@
+{% set selectedTaxonomies = inputParams.taxonomies %}
+
+<button type="submit" name="submit" class="blue-border-btn btn-block mb-4 ml-md-2 apply-filters-button">Apply Filters</button>
+
+<!-- COUNTRIES -->
+
+<div class="col-16">
+    <h2>Location</h2>
+</div>
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class=" col-sm col-xs-16">
+        <h3 class="cm-section-title topic-group-title">Countries</h3>
+
+        <select name="countries[]" id="Form-field-Expert-countries" multiple="multiple"
+            class="form-control cm-select-expert-countries" placeholder="Click to select...">
+            {% for k in __SELF__.expert_countries %}
+            <option value="{{ k }}">{{ k }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<!-- ORGANISATION TYPES  -->
+
+<div class="col-16">
+    <h2>Roles</h2>
+</div>
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class=" col-sm col-xs-16">
+        <h3 class="cm-section-title topic-group-title">Organisation Type</h3>
+
+        <select name="organisation_types[]" id="Form-field-Expert-organisation_types" multiple="multiple"
+            class="form-control cm-select-expert-countries" placeholder="Click to select...">
+            {% for k, v in __SELF__.organisationTypes %}
+            <option value="{{ k }}">{{ v }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+
+<!-- TOPICS -->
+
+<div class="col-16">
+    <h2>Expertise</h2>
+</div>
+
+{% for k, v in __SELF__.taxonomiesTree[1] %}    
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class=" col-sm col-xs-16">
+        <h3 class="cm-section-title topic-group-title">{{ str_words(v.title, 2)|lower }}</h3>
+        
+        <select name="taxonomies[]" id="Form-field-Expert-topics" multiple="multiple" class="form-control cm-select-expert-topics" placeholder="Click to select...">
+
+            
+            {% for kk, vv in v.children %}
+
+            <optgroup label="{{ vv.title }}">
+
+                {% for kkk, vvv in vv.children %}
+
+                <option value="{{ vvv.id }}">{{ vvv.title }}</option>
+
+                {% endfor %}
+
+
+            </optgroup>
+
+            {% endfor %}
+            
+        </select>
+    </div>
+</div>
+{% endfor %}
+
+
+<!-- taxonomy others -->
+
+{% for x in 2..4 %}
+{% for k, v in __SELF__.taxonomiesTree[x] %}
+
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class="col-sm col-xs-16">
+        <h3 class="cm-section-title">{{ v.title }}</h3>
+
+        <select name="taxonomies[]" id="Form-field-Expert-topics-{{ v.id }}" multiple="multiple" class="form-control cm-select-expert-topics"
+            placeholder="Click to select...">
+
+            {% for kk, vv in v.children %}
+
+            <optgroup label="{{ vv.title }}">
+
+                {% for kkk, vvv in vv.children %}
+                <option value="{{ vvv.id }}">{{ vvv.title }}</option>
+                {% endfor %}
+
+            </optgroup>
+
+            {% endfor %}
+
+
+        </select>
+
+    </div>
+</div>
+
+{% endfor %}
+{% endfor %}
+
+
+
+
+<button type="submit" name="submit" class="blue-border-btn btn-block mb-4 ml-md-2 apply-filters-button">Apply Filters</button>

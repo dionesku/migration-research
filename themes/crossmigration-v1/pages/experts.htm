@@ -1,0 +1,18 @@
+title = "Experts"
+url = "/experts/:slug?/:id?"
+layout = "dark-subheader-sidebar"
+description = "This constantly growing database accumulates migration experts and presents their profiles, emphasizing on their scholar contribution in this field of study."
+is_hidden = 0
+
+[expertsList]
+slug = "{{ :slug }}"
+id = "{{ :id }}"
+perPage = 20
+==
+<?php
+function onStart() {
+    $this['body_classes'] = 'header-fixed';
+}
+?>
+==
+{% component 'expertsList' %}

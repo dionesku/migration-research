@@ -1,0 +1,15 @@
+fields:
+    title:
+        label: title
+        span: full
+        required: 1
+        type: text
+    description:
+        label: Description
+        size: large
+        span: full
+        type: richeditor
+    status:
+        label: Status
+        span: auto
+        type: switch

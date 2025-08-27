@@ -1,0 +1,177 @@
+
+{% set itemTitle = item.original_title is not empty ? item.original_title : item.title %}
+{% set itemAbstract = item.original_abstract is not empty ? item.original_abstract : item.abstract %}
+
+<div class="cm-list-item cm-list-item-{{ item.id }} card {{ (not item.layer_1 ? 'no-layer-1' : 'layer-1') }} {{ userCanDeleteItems ? 'allow-delete' : '' }}" 
+    data-item_doi="{{ item.doi }}"
+    data-item_id="{{ item.id }}">
+        <h2 class="cm-section-title item-title-holder">
+
+            <a href="{{ item.item_internal_link }}">{{ itemTitle|raw }}</a> 
+
+
+            {% if item.item_link is not empty %}
+                <a href="{{ item.item_link }}" rel="noopener" target="_blank"><i class="far fa-external-link"></i></a>
+            {% endif %}
+        </h2>
+        
+        <table class="table cm-list-table">
+            <tbody>
+    
+                {% if show_score and item.score_percent %}
+                <tr>
+                    <td class="dt">Score</td>
+                    <td class="dd">
+                        <strong>{{ item.score_percent }}%</strong>
+                    </td>
+                </tr>
+                {% endif %}
+    
+                {% if item.authors|length %}
+    
+                <tr>
+                    <td class="dt">Authors</td>
+                    <td class="dd">
+                    
+                    {% set authorsArray = [] %}
+                    {% for author in item.authors %}
+    
+                    {% if authorsArray|length < 3 %}
+
+                    {% if author.type == 2 %}
+                    {% set authorsArray = authorsArray|merge([author.organisation_name]) %}
+                    {% else %}
+                    {% set authorsArray = authorsArray|merge([author.first_name ~ ' ' ~ author.last_name]) %}
+                    {% endif %}
+
+                    {# (author.pivot.entity_role == 1 ? 'First Author' : 'Author') #}
+                    {% endif %}
+                    
+                    {% endfor %}
+    
+                    {% if item.authors|length > 3 %}
+                    {% set authorsArray = authorsArray|merge(['...']) %}
+                    {% endif %}
+                    
+                    {{ authorsArray|join(', ') }}
+                    
+                    
+                    </td>
+                </tr>
+                {% endif %} 
+
+                {% if item.meta_data.principal_investigators is not empty %}
+
+                {% set investigatorsArray = [] %}
+                {% for investigator in item.meta_data.principal_investigators %}
+                {% if investigator.first_name is not empty and investigator.last_name is not empty %}
+                {% set investigatorsArray = investigatorsArray|merge([investigator.first_name ~ ' ' ~ investigator.last_name ~ ' (' ~ investigator.role ~ ')']) %}
+                {% endif %}
+                {% endfor %}
+                
+                {% if investigatorsArray is not empty %}
+                <tr>
+                    <td class="dt">Principal investigator</td>
+                    <td class="dd">
+
+                        
+
+                        {{ investigatorsArray|join(', ')|raw }}
+
+                    </td>
+                </tr>
+                {% endif %}
+                {% endif %}
+
+
+                {# display abstracts for Projects (type 9) and Data Sets (type 10) and Reports (type 8) #}
+                {% if (item.type == 8 or item.type == 9 or item.type == 10) and itemAbstract %}
+                <tr>
+                    <td class="dt">Description</td>
+                    <td class="dd item-abstract-holder">
+                        <div class="expandable-text-holder">
+                            {{ itemAbstract|raw }}
+                        </div>
+                    </td>
+                </tr>
+                {% endif %}
+                
+                {% if (item.type == 9 or item.type == 10) and item.extracted_abstract %}
+                <tr>
+                    <td class="dt">Scraped Description</td>
+                    <td class="dd item-extracted-abstract-holder">
+                        <div class="expandable-text-holder">
+                            {{ item.extracted_abstract|raw }}
+                        </div>
+                    </td>
+                </tr>
+                {% endif %}
+    
+                {% if item.year %}
+                <tr>
+                    <td class="dt">Year</td>
+                    <td class="dd">{{ item.year }}</td>
+                </tr>
+                {% endif %}
+    
+                {# for journal articles and book chapters, show the parent title, if we have it #}
+                {% if (item.type == 2 or item.type == 4) and item.parent|length %}
+                <tr>
+                    <td class="dt">{{ item.type == 2 ? 'Journal Name' : 'Book Title' }}</td>
+                    <td class="dd">{{ item.parent.title }}</td>
+                </tr>
+                {% endif %}
+    
+    
+                
+                {% if item.wos_citations_count %}
+                <tr class="larger-font">
+                    <td class="dt">Citations (WoS)</td>
+                    <td class="dd">
+                        {{ item.wos_citations_count }}
+                    </td>
+                </tr>
+                {% endif %}
+    
+                {% if item.taxonomy_ids|length or item.taxonomies|length %}
+                    <td class="dt">Taxonomy</td>
+                    <td class="dd">
+                        <a href="#taxonomy"
+                            data-request="{{ __SELF__ }}::onLoadItemTaxonomy"
+                            data-request-data="'id': '{{ item.id }}', 'scrollTop': false" 
+                            data-request-success="$('#taxonomyModalCenter').modal('show');">View Taxonomy Associations</a>
+    
+                    </td>
+    
+                {% endif %}
+    
+                {% if userCanClaimItems or userCanEditItems or userCanDeleteItems %}
+                {% if itemButtonsPartial %}
+                {% partial itemButtonsPartial item=item %}
+                {% else %}
+                {% partial '@_item-buttons' item=item %}
+                {% endif %}
+                {% endif %}
+                
+                
+                
+            </tbody>
+        </table>
+    
+        
+    
+        <span class="cm-list-item-counter">{{ counter }}</span>
+    
+        {% if itemType.name %}
+        <span class="cm-list-item-type-name">{{ itemType.name }}</span>
+        {% endif %}    
+    
+        {% if item.doi %}
+        <div class="citations-badge-holder altmetrics-badge-holder">
+            <div data-badge-popover="left" data-badge-type="donut" data-doi="{{ item.doi }}" data-hide-no-mentions="true" class="altmetric-embed"></div>
+        </div>
+        <div class="citations-badge-holder">
+                <span class="__dimensions_badge_embed__" data-doi="{{ item.doi }}" data-style="small_circle"></span>
+        </div>
+        {% endif %}
+    </div>

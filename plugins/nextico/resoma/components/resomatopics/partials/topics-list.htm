@@ -1,0 +1,38 @@
+<div class="row masonry-holder">
+
+    {% for item in topics %}
+
+    {% set postUrl = 'resoma-topic'|page({ id: item.slug }) %}
+
+
+    {% if loop.last and cycle(['odd', 'even'], loop.index) == 'even' %}
+    {% set colClass = 'col-16' %}
+    {% else %}
+    {% set colClass = 'col-16 col-md-8 mb-4' %}
+    {% endif %}
+
+    <div class="{{ colClass }} masonry-item {{ item.main_image ? 'folder-mask' : '' }}">
+        {% if item.main_image %}
+        <a href="{{ postUrl }}">
+            <img src="{{ item.main_image.getThumb(800, 400, {'mode': 'crop'}) }}" alt=""
+                 class="post-list-item-image">
+        </a>
+        {% endif %}
+
+        <div class="row no-gutters post-list-item-meta">
+            <div class="col-8 post-list-item-type">On <strong>{{ item.category.title }}</strong> / <strong>{{ item.year }}</strong></div>
+        </div>
+
+
+        <h3 class="post-list-item-title">
+            <a href="{{ postUrl }}">{{item.title}}</a>
+        </h3>
+
+        <div class="post-list-item-body d-inline">{{item.description|strip_tags|truncate(220)}}</div>
+        <div class="post-list-read-more d-inline-block"><a href="{{ postUrl }}">&raquo; read more</a></div>
+
+    </div>
+
+    {% endfor %}
+
+</div>

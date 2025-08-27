@@ -1,0 +1,4 @@
+title: IntegrationTaxonomies
+modelClass: Nextico\Structure\Models\IntegrationTaxonomy
+toolbar:
+    buttons: reorder_toolbar

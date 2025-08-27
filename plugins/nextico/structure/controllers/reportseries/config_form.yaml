@@ -1,0 +1,10 @@
+name: ReportSeries
+form: $/nextico/structure/models/reportseries/fields.yaml
+modelClass: Nextico\Structure\Models\ReportSeries
+defaultRedirect: nextico/structure/reportseries
+create:
+    redirect: 'nextico/structure/reportseries/update/:id'
+    redirectClose: nextico/structure/reportseries
+update:
+    redirect: nextico/structure/reportseries
+    redirectClose: nextico/structure/reportseries

@@ -1,0 +1,14 @@
+
+
+{% partial '@_items-list' %}
+
+<!-- Modal placeholder -->
+<div id="taxonomy-modal-holder"></div>
+
+
+<div class="pagination-content" data-ajax_handler="search::onSearch" data-form="#search-form">
+    {% partial __SELF__ ~ '::_pagination' %}
+</div>
+
+
+

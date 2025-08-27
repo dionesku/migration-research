@@ -1,0 +1,81 @@
+
+{% set selectedWaves = inputParams.waves %}
+{% set selectedTypes = inputParams.types %}
+{% set selectedVariables = inputParams.variables %}
+{% set selectedExpertGroups = inputParams.expert_groups %}
+{% set selectedResidenceInEu28 = inputParams.residence_in_eu_28 %}
+{% set selectedExpertExperiences = inputParams.expert_experiences %}
+{% set selectedExpertAcademics = inputParams.expert_academics %}
+{% set selectedExpertRegions = inputParams.expert_regions %}
+{% set selectedExpertYearsCat = inputParams.expert_years_cat %}
+
+
+
+
+<a href="#show-filters" class="btn btn-block btn-m0 btn-sm mb-3 d-md-none text-center show-filters-button">SHOW FILTERS <i class="fa fa-filter"></i></a>
+
+{% partial '@partials/_filter-buttons.htm' %}
+
+<div class="col-16 mb-2 pb-2 d-none d-md-block border-bottom-1">
+    <h4 class="text-black color-blue">Expert profiles</h4>
+</div>
+
+<!-- COUNTRIES -->
+{# % partial __SELF__ ~ '::partials/_dropdown-select' label='Country' name='expert_countries' options=scenariosDataStructure.expert_countries  % #}
+
+<!-- Residence in the EU-28 -->
+{% partial __SELF__ ~ '::partials/_dropdown-select' 
+    label='Where do experts live' 
+    name='residence_in_eu_28' 
+    options=scenariosDataStructure.residence_in_eu_28 
+    selectedOptions=selectedResidenceInEu28
+    tooltip='Country of residence inside the EU-28 or outside.'
+     %}
+
+<!-- EXPERT GROUPS -->
+{% partial __SELF__ ~ '::partials/_dropdown-select' 
+    label='Stakeholder' name='expert_groups' 
+    options=scenariosDataStructure.expert_groups 
+    selectedOptions=selectedExpertGroups  %}
+
+<!-- EXPERIENCE -->
+{% partial __SELF__ ~ '::partials/_dropdown-select' 
+    label='Expertise' 
+    name='expert_experiences' 
+    options=scenariosDataStructure.expert_experiences
+    selectedOptions=selectedExpertExperiences
+    tooltip='Prior research experience.'
+     %}
+
+<!-- ACADEMIC -->
+{% partial __SELF__ ~ '::partials/_dropdown-select' 
+    label='Academic background' 
+    name='expert_academics' 
+    options=scenariosDataStructure.expert_academics
+    selectedOptions=selectedExpertAcademics %}
+
+<!-- REGION -->
+{% partial __SELF__ ~ '::partials/_dropdown-select' 
+    label='Regional expertise' 
+    name='expert_regions' 
+    options=scenariosDataStructure.expert_regions
+    selectedOptions=selectedExpertRegions %} 
+
+<!-- Years categories -->
+{% partial __SELF__ ~ '::partials/_dropdown-select' 
+    label='Years of experience' 
+    name='expert_years_cat' 
+    options=scenariosDataStructure.years_cat 
+    selectedOptions=selectedExpertYearsCat %}
+
+{% partial '@partials/_filter-buttons.htm' %}
+
+<script>
+
+    // only trigger on ajax reload, when we already have jquery and everything else in place 
+    if(typeof jQuery !== 'undefined' && typeof initScenariosFormSelectizeDropdowns !== 'undefined') {
+        initScenariosFormSelectizeDropdowns();
+            console.log('initScenariosFormSelectizeDropdowns');
+    }
+
+</script>

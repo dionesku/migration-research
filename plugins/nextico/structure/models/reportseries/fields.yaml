@@ -1,0 +1,133 @@
+
+
+tabs: 
+    fields:
+
+        title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.title'
+            span: left
+            type: text
+            placeholder: 'Report Series Title'
+            cssClass: 'col-sm col-xs-16'
+
+        original_title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_title'
+            span: auto
+            type: text
+            placeholder: 'Report series original title, if different from English'
+            cssClass: 'col-sm col-xs-16'             
+        
+        abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.english_description'
+            size: small
+            span: left
+            type: textarea
+            placeholder: 'Brief Report Series description'
+            cssClass: 'col-sm col-xs-16'
+
+        original_abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_description'
+            size: small
+            span: right
+            type: textarea
+            placeholder: 'Original description of the report series, if different from English'
+            cssClass: 'col-sm col-xs-16'
+
+        publisher:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.publisher'
+            type: recordfinder
+            list: $/nextico/structure/models/entity/columns.yaml
+            scope: organisations
+            nameFrom: organisation_name
+            descriptionFrom: label
+            span: full
+            context: 
+                - create 
+                - update
+                
+        publisher_name: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.name'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Name of publishing institution'
+            cssClass: 'col-sm col-xs-16 is-required'
+            
+        publisher_url: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.url'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Publisher URL'
+            cssClass: 'col-sm col-xs-16'
+   
+        location:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.location'
+            span: auto
+            type: text 
+            placeholder: 'Cit(ies) of publication'
+            cssClass: 'col-sm col-xs-16'
+        
+        
+                
+        issn:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.issn_isbn'
+            span: auto
+            type: text
+            placeholder: 'ISSN or ISBN Code'
+            cssClass: 'col-sm col-xs-16'
+
+        doi:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.doi'
+            span: auto
+            type: text
+            placeholder: 'DOI Code'
+            cssClass: 'col-sm col-xs-16'
+
+        url:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_link'
+            span: full
+            type: text
+            placeholder: 'Web-link to report series'
+            cssClass: 'col-sm col-xs-16'
+
+
+        access_type:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.access_type'
+            span: auto
+            type: dropdown
+            placeholder: 'Please Select -'
+            cssClass: 'col-sm col-xs-16'
+
+        language:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.language'
+            span: auto
+            type: dropdown
+            placeholder: 'Please Select -'
+            cssClass: 'col-sm col-xs-16'
+            
+        keywords:
+            tab: 'nextico.structure::lang.main_info'
+            span: full
+            mode: relation
+            type: taglist
+            label: 'nextico.structure::lang.keywords'
+            nameFrom: title
+            context: 
+                - import
+                - frontend
+        
+

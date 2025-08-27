@@ -1,0 +1,42 @@
+
+
+{{ form_open({
+    'method': 'post',
+    'url': '/layer-one-config',
+    'id': 'search-customisation-form', 
+    'class': 'validation-form search-config-form ' ~ (editableConfig ? 'editable' : 'locked')
+}) }}
+
+<div class="cm-form-section" style="margin-top: -20px;">    
+    <h3 class="cm-section-title">Advanced Query for Layer 1</h3>
+
+    <div class="form-group">
+
+        <textarea class="form-control advanced-query-input" name="advancedSearchQuery" rows="10" placeholder="Input the advanced search query to use as Layer 1 filter">{{ inputData.advancedSearchQuery }}</textarea>
+    </div>
+</div>
+
+
+<div class="row p-2 pb-1 fixed-bottom bg-dark text-right">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-5 col-lg-6 col-md-7">               
+                
+                 <button type="button" class="btn btn-cm btn-fixed-footer-primary btn-block btn-update-layer-one-config-advanced">
+                    <i class="far fa-check-circle"></i>
+                    Update Results
+                </button>
+                <button type="button" class="btn btn-cm btn-fixed-footer-success btn-block btn-save-layer-one-config" style="color: #fff;">
+                    <i class="far fa-save"></i>
+                    Save Config
+                </button>
+                
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+{{ form_close() }}

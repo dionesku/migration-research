@@ -1,0 +1,164 @@
+<table>
+    <thead>
+        <tr>
+            <th>
+                ID
+            </th>
+            <th>
+                Key
+            </th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th>Advanced Query</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if tree[1] %}
+        <tr>
+            <td></td>
+            <td></td>
+            <td colspan="3">
+                Topics
+            </td>
+            <td></td>
+        </tr>
+
+        {% for k, v in tree[1] %}
+
+        <tr>
+            <td>
+                {{ v.id }}
+            </td>
+            <td>
+                {{ v.taxonomy_code }}
+            </td>
+            <td>
+                {{ v.title }}
+            </td>
+            <td></td>
+            <td></td>
+            <td>{{ configs[v.id] }}</td>
+
+        </tr>
+
+        {% for kk, vv in v.children | sortbyfield('title_stripped') %}
+
+        <tr>
+            <td>
+                {{ vv.id }}
+            </td>
+            <td>
+                {{ vv.taxonomy_code }}
+            </td>
+            <td></td>
+            <td>{{ vv.title }} </td>
+            <td></td>
+            <td>{{ configs[vv.id] }}</td>
+
+        </tr>
+
+        {% for kkk, vvv in vv.children | sortbyfield('title_stripped') %}
+
+        <tr>
+            <td>
+                {{ vvv.id }}
+            </td>
+            <td>
+                {{ vvv.taxonomy_code }}
+            </td>
+            <td></td>
+            <td></td>
+            <td>{{ vvv.title }}</td>
+            <td>{{ configs[vvv.id] }}</td>
+
+        </tr>
+
+
+
+        {% endfor %}
+
+        {% endfor %}
+
+        {% endfor %}
+
+
+        {% endif %}
+
+
+
+        {% for x in 2..4 %}
+
+        {% for k, v in tree[x] %}
+
+        <tr>
+            <td></td>
+            <td></td>
+            <td colspan="3">
+                    {{ v.title }}
+            </td>
+            <td></td>
+        </tr>
+
+        <tr>
+                <td>
+                    {{ v.id }}
+                </td>
+                <td>
+                    {{ v.taxonomy_code }}
+                </td>
+                <td>{{ v.title }}</td>
+                <td></td>
+                <td></td>
+                <td>{{ configs[v.id] }}</td>
+    
+            </tr>
+
+        {% for kk, vv in v.children | sortbyfield('title_stripped') %}
+
+        <tr>
+            <td>
+                {{ vv.id }}
+            </td>
+            <td>
+                {{ vv.taxonomy_code }}
+            </td>
+            <td></td>
+            <td>{{ vv.title }} </td>
+            <td></td>
+            <td>{{ configs[vv.id] }}</td>
+
+        </tr>
+
+        {% for kkk, vvv in vv.children | sortbyfield('title_stripped') %}
+
+        <tr>
+            <td>
+                {{ vvv.id }}
+            </td>
+            <td>
+                {{ vvv.taxonomy_code }}
+            </td>
+            <td></td>
+            <td></td>
+            <td>{{ vvv.title }}</td>
+            <td>{{ configs[vvv.id] }}</td>
+
+        </tr>
+
+
+
+        {% endfor %}
+
+        {% endfor %}
+
+        {% endfor %}
+        {% endfor %}
+
+
+
+
+
+
+    </tbody>
+</table>

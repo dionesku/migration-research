@@ -1,0 +1,30 @@
+
+
+{{ form_open({
+    'id': 'scenarios-form', 
+    'data-request': __SELF__ ~ '::onSearch',
+    'data-request-flash': true, 
+    'data-request-data': {
+        'scrollTop': false
+    }
+}) }}
+
+<div class="row justify-content-left">
+    <div class="col-16 col-md-11 col-lg-12">
+        <div id="scenarios-results-holder">
+            {% partial __SELF__ ~ '::_charts-view' %}
+        </div>
+    </div>
+    <div id="main-sidebar" class="main-sidebar col-16 col-md-5 col-lg-4 mb-5 mt-2 mt-md-0 order-first order-md-last">
+        <div id="sidebar-form-holder">
+            {% partial __SELF__ ~ '::_scenarios-form'  %}
+        </div>
+    </div>
+</div>
+
+{{ form_close() }}
+
+<script>
+    var scenariosTypes = {{ scenariosDataStructure.types|json_encode()|raw }};
+</script>
+

@@ -1,0 +1,15 @@
+columns:
+    id:
+        label: ID
+        type: number
+        searchable: true
+        sortable: true
+        width: 80px
+    title:
+        label: 'nextico.structure::lang.title'
+        type: text
+        searchable: true
+        sortable: false
+    created_at:
+        label: 'nextico.structure::lang.created_at'
+        type: datetime

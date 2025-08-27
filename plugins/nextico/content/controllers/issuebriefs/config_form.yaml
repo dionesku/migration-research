@@ -1,0 +1,10 @@
+name: IssueBriefs
+form: $/nextico/content/models/item/fields.yaml
+modelClass: Nextico\Content\Models\IssueBrief
+defaultRedirect: nextico/content/issuebriefs
+create:
+    redirect: 'nextico/content/issuebriefs/update/:id'
+    redirectClose: nextico/content/issuebriefs
+update:
+    redirect: nextico/content/issuebriefs
+    redirectClose: nextico/content/issuebriefs

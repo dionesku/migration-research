@@ -1,0 +1,10 @@
+name: Publications
+form: $/nextico/content/models/item/fields.yaml
+modelClass: Nextico\Content\Models\Publication
+defaultRedirect: nextico/content/publications
+create:
+    redirect: 'nextico/content/publications/update/:id'
+    redirectClose: nextico/content/publications
+update:
+    redirect: nextico/content/publications
+    redirectClose: nextico/content/publications

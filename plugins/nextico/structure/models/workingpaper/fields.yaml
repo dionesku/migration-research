@@ -1,0 +1,202 @@
+
+
+tabs: 
+    fields:
+
+        title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.title'
+            span: left
+            type: text
+            placeholder: 'Working Paper Title'
+            cssClass: 'col-sm col-xs-16'
+
+        original_title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_title'
+            span: auto
+            type: text
+            placeholder: 'Original title of the paper, if different from English'
+            cssClass: 'col-sm col-xs-16'
+        
+        abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.english_abstract'
+            size: small
+            span: left
+            type: textarea
+            placeholder: 'An abstract will increase your papers discoverability'
+            cssClass: 'col-sm col-xs-16'
+
+        original_abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_abstract'
+            size: small
+            span: right
+            type: textarea
+            placeholder: "Paper's orginal abstract, if different from English"
+            cssClass: 'col-sm col-xs-16'
+            
+            
+        parent: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.wp_series'
+            type: dropdown
+            nameFrom: title
+            span: full
+            emptyOption: '-- None --'
+            context: 
+                - create 
+                - update
+                
+                
+                
+        parent_data_title: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.name'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'WP Series Title'
+            cssClass: 'col-sm col-xs-16 is-required'
+            
+        parent_data_url: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.url'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'WP Series URL'
+            cssClass: 'col-sm col-xs-16'      
+            
+            
+            
+        issue: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.issue'
+            type: text 
+            span: auto
+            placeholder: 'Journal Issue'
+            cssClass: 'col-md col-sm-8 col-xs-16'
+            
+        total_number_of_pages: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.pages'
+            type: text 
+            span: auto
+            placeholder: 'Total number of pages'
+            cssClass: 'col-md col-sm-8 col-xs-16' 
+            
+            
+        publisher:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.publisher'
+            type: recordfinder
+            list: $/nextico/structure/models/entity/columns.yaml
+            scope: organisations
+            nameFrom: organisation_name
+            descriptionFrom: label
+            span: full
+            context: 
+                - create 
+                - update
+                
+        publisher_name: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.name'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Name of publishing institution'
+            cssClass: 'col-sm col-xs-16 is-required'
+            
+        publisher_url: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.url'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Publisher URL'
+            cssClass: 'col-sm col-xs-16'
+            
+            
+            
+        location:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.location'
+            span: auto
+            type: text 
+            placeholder: 'Cit(ies) of publication'
+            cssClass: 'col-md col-sm-8 col-xs-16'
+            
+        year: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.year'
+            type: text 
+            span: auto
+            placeholder: 'Year'
+            cssClass: 'col-md col-sm-8 col-xs-16'
+            
+ 
+        issn:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.issn_isbn'
+            span: auto
+            type: text
+            placeholder: 'ISSN or ISBN Code'
+            cssClass: 'col-sm col-xs-16'
+            
+        doi:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.doi'
+            span: auto
+            type: text
+            placeholder: 'DOI Code'
+            cssClass: 'col-sm col-xs-16'
+
+        url:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_link'
+            span: full
+            type: text
+            placeholder: 'Link to online document'
+            cssClass: 'col-sm col-xs-16'
+
+
+        access_type:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.access_type'
+            span: auto
+            type: dropdown
+            placeholder: 'Please Select -'
+            cssClass: 'col-sm col-xs-16'
+
+        language:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.language'
+            span: auto
+            type: dropdown
+            placeholder: 'Please Select -'
+            cssClass: 'col-sm col-xs-16'
+
+        online_publication_date:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.online_publication_date'
+            mode: date
+            span: auto
+            type: text
+            placeholder: 'DD.MM.YYYY'
+            cssClass: 'col-md-8 col-xs-16'
+            
+        keywords:
+            tab: 'nextico.structure::lang.main_info'
+            span: full
+            mode: relation
+            type: taglist
+            label: 'nextico.structure::lang.keywords'
+            nameFrom: title
+            context: 
+                - import
+                - frontend
+        
+

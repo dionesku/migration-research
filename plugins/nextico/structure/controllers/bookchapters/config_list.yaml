@@ -1,0 +1,12 @@
+list: $/nextico/structure/models/bookchapter/columns.yaml
+modelClass: Nextico\Structure\Models\BookChapter
+title: BookChapters
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'nextico/structure/bookchapters/update/:id'

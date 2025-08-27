@@ -1,0 +1,27 @@
+title = "Integration taxonomies"
+url = "/integration-taxonomies"
+layout = "dark-subheader-sidebar"
+description = "The integration taxonomy of migration studies systematizes knowledge on migration, making it clearer and more accessible. It is the result of a collaborative approach to knowledge accumulation in migration research.."
+meta_title = "Integration taxonomy System"
+is_hidden = 0
+
+[taxonomiesList]
+id = "{{ :id }}"
+modelClass = "Nextico\Structure\Models\IntegrationTaxonomy"
+hasType = 0
+perPage = 100
+detailUri = "integration-taxonomies"
+linkToDetails = 1
+==
+{% put darksubheaderFull %}
+    <div class="folder-element">
+        <div class="row">
+            <div class="col-16 col-md-9 col-lg-10 col-xl-11">
+                <h1 class="extra-large">{{ this.page.meta_title|raw }}</h1>
+                <p>{{ this.page.description }}</p>
+            </div>
+        </div>
+    </div>
+{% endput %}
+
+{% component 'taxonomiesList' %}

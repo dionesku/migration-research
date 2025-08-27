@@ -1,0 +1,109 @@
+<div class="cm-header-bg"></div>
+<div class="cm-header bg-primary">
+    <div class="container">
+
+        <div class="row justify-content-left">
+            <div class="col-12 col-md-9">
+
+                <nav class="navbar navbar-expand-lg navbar-dark navbar-header-cm">
+                    <a class="navbar-brand" href="{{ 'home'|page }}">CrossMigration</a>
+                </nav>
+
+            </div>
+
+            <div class="col-4 col-md-7">
+                    {% if not hideNavigation %}
+                    <h5 class="user-menu-username text-right">
+                            {% if user %}
+                        <span class="d-none d-md-inline">
+                            <i class="fa fa-user-circle"></i>
+                            <a href="{{ 'my-profile'|page }}">{{ user.name }} {{ user.surname }}</a>
+                            / 
+                        </span>
+                            <a href="#logout" class="" data-request="onLogout" data-request-data="redirect: '/'">Sign out</a>
+
+
+                        {% else %}
+                            <a class="" href="{{ 'login'|page }}">Sign-in</a>
+                        {% endif %}
+                    </h5>
+
+                    {% endif %}
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{% if not hideNavigation %}
+
+<div class="cm-main-menu bg-primary">
+    <div class="container container-cm-main-menu">
+        <div class="row justify-content-left">
+            <div class="col-16 col-lg-9">
+                <nav>
+                    <ul class="main-menu main-menu-main">
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'search'|page }}">Database</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'taxonomies'|page(false) }}">Taxonomy</a>
+                        </li>
+                        {# <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="/resoma">Resoma</a>
+                        </li> #}
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'experts'|page(false) }}">Experts</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'about'|page }}">About</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'posts'|page }}">Updates</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'output'|page }}">Output</a>
+                        </li>
+                        <!-- <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'resoma'|staticPage }}">ReSOMA</a>
+                        </li> -->
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-16 col-lg-7">
+                <nav>
+                    <ul class="main-menu user-main-menu">
+                        {% if user %}
+                            <li class="nav-item">
+                                <a class="nav-link blue-white-link" href="{{ 'my-profile'|page(false) }}">Profile</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link blue-white-link" href="{{ 'my-submissions'|page }}">My Submissions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link blue-white-link" href="{{ 'submit-item'|page }}">Submit Items</a>
+                            </li>
+                            {# <li class="nav-item">
+                                <a class="nav-link blue-white-link" href="{{ 'my-discussions'|page }}">My Discussions</a>
+                            </li> #}
+                            {% if userHasGroup(['moderators', 'taxonomy-editors']) %}
+                                <li class="nav-item">
+                                    <a class="nav-link blue-white-link" href="{{ 'taxonomies-dev-advanced'|page(false) }}">Taxonomiser</a>
+                                </li>
+                            {% endif %}
+                            {% if userHasGroup(['moderators', 'integration-taxonomy-editors']) %}
+                                <li class="nav-item">
+                                    <a class="nav-link blue-white-link" href="{{ 'integration-taxonomies-dev-advanced'|page(false) }}">Integration</a>
+                                </li>
+                            {% endif %}
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endif %}

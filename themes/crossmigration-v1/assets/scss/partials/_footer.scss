@@ -1,0 +1,88 @@
+/*Start Footer*/
+.footer-about-pages {
+
+
+    p {
+        font-family: $caslon;
+        font-style: italic;
+        font-size: 18px;
+
+    }
+
+    li {
+        text-align: right;
+        list-style: none;
+    }
+
+    .nav-link {
+        font-size: 26px;
+        font-weight: 500;
+        font-family: $montserrat;
+    }
+
+    .main-menu-social {
+        margin-bottom: 8rem;
+        margin-top: 6rem;
+
+        a {
+            font-size: 18px;
+            font-weight: 400;
+            font-family: $caslon;
+        }
+    }
+
+    h3 {
+        font-size: 26px;
+    }
+
+    .funded-led-by {
+        margin-right: 1.8rem;
+        font-size: 18px;
+    }
+
+}
+
+.icon-partners {
+    background-image: url('../images/elemente-cross/partners-logos-1-min.png');
+    width: 100%;
+    height: 96px;
+    display: inline-block;
+    background-size: contain;
+    background-position: left top;
+    background-repeat: no-repeat;
+}
+
+.icon-wos {
+    background-image: url(../../images/partners/web-of-science-logo.png);
+    width: 100%;
+    height: 96px;
+    display: inline-block;
+    background-size: contain;
+    background-position: left top;
+    background-repeat: no-repeat;
+}
+
+.eu-credit-text,
+.cm-footer p.eu-credit-text,
+.cm-page2 .cm-header-footer-hub p.eu-credit-text {
+    font-family: $caslon;
+    font-style: italic;
+    font-size: 18px;
+}
+
+@media (max-width: 767px) {
+    .footer-about-pages {
+        .main-menu-social {
+            margin-bottom: 12px
+        }
+
+        li {
+            text-align: left;
+
+        }
+    }
+
+
+}
+
+/*END Footer*/

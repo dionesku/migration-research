@@ -1,0 +1,10 @@
+name: Sources
+form: $/nextico/crawler/models/source/fields.yaml
+modelClass: Nextico\Crawler\Models\Source
+defaultRedirect: nextico/crawler/sources
+create:
+    redirect: 'nextico/crawler/sources/update/:id'
+    redirectClose: nextico/crawler/sources
+update:
+    redirect: nextico/crawler/sources
+    redirectClose: nextico/crawler/sources

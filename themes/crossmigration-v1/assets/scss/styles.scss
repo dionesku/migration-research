@@ -1,0 +1,191 @@
+
+@import 'partials/variables';
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.outer {
+    background: $blue;
+    position: relative;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility !important;
+}
+
+.header-fixed {
+
+    padding-top: 84px;
+
+    .cm-header-bg,
+    .cm-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+    }
+
+    .cm-header {
+        z-index: 500;
+    }
+
+    .cm-header-bg {
+        background: $blue;
+        height: 140px;
+    }
+}
+
+.cm-main-menu {
+    position: relative;
+    z-index: 150;
+}
+
+.navbar-header-cm {
+    padding: 1rem 0 0.7rem;
+    
+    .navbar-brand {
+        padding: 0;
+        text-indent: -10000px;
+        overflow: hidden;
+        background:  url(../images/svg/mrh_logo-1-white-on-blue.svg) left center no-repeat;
+        background-size: auto 100%;
+        width: 320px;
+        height: 60px;
+        vertical-align: middle;
+        position: relative;
+        display: block;
+
+        // &::after {
+        //     display: block;
+        //     content: 'by ';
+        //     font-family: $montserrat;
+        //     position: absolute;
+        //     right: 0;
+        //     bottom: 0px;
+        //     height: 40px;
+        //     width: 104px;
+        //     font-size: 16px;
+        //     background: url(../images/svg/cm_logo_imiscoe-1.svg) no-repeat 10px bottom;
+        //     background-size: auto 17px;
+        //     color: #fff;
+        //     text-indent: 0;
+        //     font-weight: 700;
+        //     padding-left: 10px;
+        //     border-left: 1px solid;
+        // }
+    }
+
+    .navbar-brand-resoma {
+        padding: 0;
+        text-indent: -10000px;
+        overflow: hidden;
+        background:  url(../images/resoma_logo.png) left center no-repeat;
+        background-size: auto 100%;
+        width: 320px;
+        height: 70px;
+        vertical-align: middle;
+        position: relative;
+
+        // &::after {
+        //     display: block;
+        //     content: 'by ';
+        //     font-family: $montserrat;
+        //     position: absolute;
+        //     right: 0;
+        //     bottom: 0px;
+        //     height: 40px;
+        //     width: 104px;
+        //     font-size: 16px;
+        //     background: url(../images/svg/cm_logo_imiscoe-1.svg) no-repeat 10px bottom;
+        //     background-size: auto 17px;
+        //     color: #fff;
+        //     text-indent: 0;
+        //     font-weight: 700;
+        //     padding-left: 10px;
+        //     border-left: 1px solid;
+        // }
+    }
+    
+    .navbar-toggler {
+        float: right; 
+        margin: 16px 16px 0 0;
+    }
+}
+
+.cm-footer {
+    padding-top: 2rem;
+    color: $light-gray;
+}
+.navbar-footer-cm {
+    margin-bottom: 0.7rem;
+    padding-left: 0;
+    margin-left: -0.5rem;
+}
+.partners-logo {
+    padding: 0;
+    text-indent: -10000px;
+    overflow: hidden;
+    background:  url(../images/svg/cm_logo_parteneri-1.svg) left center no-repeat;
+    background-size: 100%;
+    width: 318px;
+    height: 49px;
+    vertical-align: middle;
+    
+}
+
+.eu-credit-text, 
+.cm-footer p.eu-credit-text, 
+.cm-page2 .cm-header-footer-hub p.eu-credit-text {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+.jumbotron {
+    border-radius: 0;
+}
+
+.text-italic {
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    
+    .navbar-header {
+        width: 100%; 
+    }
+    
+}
+
+@media (max-width: 575px) {
+    
+    .navbar-header-cm {
+        
+        .navbar-brand {
+            height: 42px;
+            width: 224px; 
+
+            // &::after {
+            //     height: 32px;
+            //     width: 86px;
+            //     font-size: 13px;
+            //     background-size: auto 14px;
+            // }
+        }
+
+    }
+
+    .user-menu-username {
+        font-size: 12px;
+        margin-top: 16px;
+    }
+    
+}
+
+
+

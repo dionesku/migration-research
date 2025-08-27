@@ -1,0 +1,18 @@
+title = "Research<br>Database"
+url = "/search"
+layout = "dark-subheader-sidebar"
+description = "This constantly growing database accumulates and structures <br>relevant knowledge in the field of migration."
+meta_title = "Research Database"
+is_hidden = 0
+
+[search]
+perPage = 100
+esIndex = "items"
+==
+<?php
+function onStart() {
+    $this['body_classes'] = 'header-fixed';
+}
+?>
+==
+{% component 'search' %}

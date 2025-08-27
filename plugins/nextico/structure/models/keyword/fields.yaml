@@ -1,0 +1,5 @@
+fields:
+    title:
+        label: 'nextico.structure::lang.title'
+        span: full
+        type: text

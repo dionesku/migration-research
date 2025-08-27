@@ -1,0 +1,23 @@
+title = "Migration Research Hub updates"
+url = "/posts"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[newsblock]
+number_of_posts = 10
+show_pagination = 1
+==
+{% put darksubheader %}
+
+<div class="folder-element">
+    <div class="col-16">
+        <h1 class="extra-large">{{ this.page.title }}</h1>
+    </div>
+    <div class="col-16">
+        <p>Keep up with the latest updates related to the Migration Research Hub. Updates from before March 2020 may also refer to CrossMigration, the IMISCOE-led Horizon 2020 project that was responsible for building the Hub.</p>
+    </div>
+</div>
+
+{% endput %}
+
+{% component 'newsblock' %}

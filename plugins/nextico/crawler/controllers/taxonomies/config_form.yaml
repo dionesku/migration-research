@@ -1,0 +1,10 @@
+name: Taxonomies
+form: $/nextico/crawler/models/taxonomy/fields.yaml
+modelClass: Nextico\Crawler\Models\Taxonomy
+defaultRedirect: nextico/crawler/taxonomies
+create:
+    redirect: 'nextico/crawler/taxonomies/update/:id'
+    redirectClose: nextico/crawler/taxonomies
+update:
+    redirect: nextico/crawler/taxonomies
+    redirectClose: nextico/crawler/taxonomies

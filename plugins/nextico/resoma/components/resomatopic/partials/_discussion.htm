@@ -1,0 +1,11 @@
+<!--{% component 'singleDiscusson' %}-->
+
+{% if __SELF__.topic.twitter_embed is not empty %} 
+<div class="row">
+    <div class="col-16">
+        <h3 class="cm-tab-title">{{ tab.title }}</h3>
+
+        {{ __SELF__.topic.twitter_embed|raw }}
+    </div>
+</div>
+{% endif %}

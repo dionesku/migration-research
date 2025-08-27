@@ -1,0 +1,66 @@
+fields:
+    title:
+        label: 'Topic Title'
+        span: auto
+        required: 1
+        type: text
+    category:
+        label: 'Topic Category'
+        descriptionFrom: description
+        span: auto
+        type: relation
+        nameFrom: title
+    year:
+        label: Year
+        span: auto
+        type: text
+    discussion:
+        label: Discussion
+        descriptionFrom: description
+        type: relation
+        span: auto
+        nameFrom: title
+        emptyOption: '-- None --'
+
+    short_description:
+        label: 'Short Description'
+        size: large
+        span: full
+        type: richeditor
+
+    description:
+        label: 'Description'
+        size: large
+        span: full
+        type: richeditor
+    slug:
+        label: Slug
+        span: full
+        preset:
+            field: title
+            type: slug
+        type: text
+
+    twitter_thread:
+        label: Twitter Discussion Hash Tag 
+        span: full
+        type: text
+
+    twitter_embed:
+        label: Twitter Embed Code
+        span: full
+        type: textarea  
+        size: small
+
+
+    search_query:
+        label: Search Query 
+        span: full
+        type: text
+        comment: 'The search query to select related items, as copied from the site frontend; eg. query=anti%20racism&page=1&sorting=relevance_desc&types%5B%5D=2'
+
+    # taxonomy:
+    #     label: Taxonomy
+    #     span: full
+    #     nameFrom: title
+    #     type: relation

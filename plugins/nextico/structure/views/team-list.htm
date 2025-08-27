@@ -1,0 +1,26 @@
+{% if teamList is not empty %}
+<ul class="row mt-1 mb-3 px-0 team-list">
+    {% for person in teamList %}
+    <li class="col-8 col-sm-5 col-md-4 col-lg-3 mb-3 text-center team-list-item">
+        {% if person.internalUrl is not empty %}
+        <a href="{{ person.internalUrl }}">
+            {% if person.avatar %}
+            <img src="{{ person.avatar.getThumb(156, 156, { mode : 'crop' } ) }}" class="team-member-avatar-image"
+                alt="{{ person.name }}">
+            {% else %}
+            <img src="/themes/crossmigration-v1/assets/images/avatar-1-large.png" class="team-member-avatar-image"
+                alt="{{ person.name }}">
+            {% endif %}
+            <span class="d-block team-member-name">{{ person.name }}</span>
+        </a>
+        {% else %}
+        <span class="team-member-no-link">
+            <img src="/themes/crossmigration-v1/assets/images/avatar-1-large-grey.png" class="team-member-avatar-image"
+                alt="{{ person.name }}">
+            <span class="d-block team-member-name">{{ person.name }}</span>
+        </span>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}

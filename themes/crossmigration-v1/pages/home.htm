@@ -1,0 +1,216 @@
+title = "Migration Research Hub"
+url = "/"
+layout = "dark-subheader-sidebar2"
+is_hidden = 0
+
+[newsblock]
+number_of_posts = 4
+==
+<?php
+function onStart() 
+{
+    $this['pageCssAssets'] = [
+        'assets/vendor/swiper/swiper.min.css',
+        'assets/scss/swiper-styles.scss',
+        'assets/scss/cards.scss',
+    ];
+    $this['pageJsAssets'] = [
+        'assets/vendor/swiper/swiper.min.js',
+        'assets/js/swiper-init.js',
+    ];
+}
+?>
+==
+<section class="cm-page cm-about-pages">
+
+        <!-- Slider main container -->
+        <div class="swiper-container bg-mid-gray">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper">
+                <!-- <div class="bg-section-support c-content text-light  subheader darksubheader swiper-slide">
+
+                    <div class="container ">
+                        <div class="row justify-content-left pb-3">
+                            <div class="col-16 col-lg-14">
+                                <div class="folder-element">
+                                    <h2 class="extra-large text-light">
+                                        Supporting IMISCOE's <br>Annual Conference
+                                    </h2>
+                                    <h3 class="mb-5">
+                                        The Migration Research Hub feeds information to IMISCOE's conference portal.
+                                    </h3>
+                                </div>
+
+                                <a class="nav-link blue-white-link font-italic community-link" href="https://www.imiscoe.org/conference/" target="_blank">See the conference portal</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> -->
+
+                <div class="section-research-hub c-content text-light  subheader darksubheader swiper-slide">
+
+                    <div class="container ">
+                        <div class="row justify-content-left pb-3">
+                            <div class="col-16 col-lg-14">
+                                <div class="folder-element">
+                                    <h2 class="extra-large text-light">
+                                        Migration<br> Research Hub
+                                    </h2>
+                                    <h3 class="mb-5">
+                                        IMISCOE's Migration Research Hub brings experts, publications, datasets, and
+                                        projects together under one roof.
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="bg-community c-content text-light  subheader darksubheader swiper-slide">
+                    <div class="container">
+                        <div class="row justify-content-left">
+
+                            <div class="col-16 col-lg-14">
+                                <div class="folder-element">
+                                    <h2 class="extra-large text-light">
+                                        Join the <br/> community
+                                    </h2>
+                                    <h3>
+                                        Contribute to grow and improve the database <br/> and the taxonomy,
+                                        for the benefit of the migration <br/> research community.
+                                    </h3>
+                                </div>
+
+                                <a class="nav-link blue-white-link font-italic community-link" href="{{ 'submit-item'|page }}">Contribute </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="bg-help c-content text-light  subheader darksubheader swiper-slide">
+                    <div class="container">
+                        <div class="row justify-content-left">
+
+                            <div class="col-16 col-lg-14">
+                                <div class="folder-element">
+                                    <h2 class="extra-large text-light">
+                                        How to use <br>the Hub
+                                    </h2>
+                                    <h3>
+                                            Our short video tutorials <br>on using the Migration Hub.
+                                    </h3>
+                                </div>
+
+                                <a class="nav-link blue-white-link font-italic community-link" href="{{ 'help'|page }}">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+<div class="bg-mid-gray c-content text-light pt-5 subheader darksubheader">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-16">
+                <ul class="card-deck bg-cards icon-cards">
+                    <li class="card card-database folder-mask">
+                        <h3 class="card-header">
+                            Database
+                        </h3>
+                        <div class="card-body">
+                            Find migration data and information, from literature to projects to topical experts, all in
+                            one place.
+                        </div>
+                        <a href="{{ 'search'|page }}" class="overlay-link"></a>
+                    </li>
+                    <li class="card card-output folder-mask">
+                        <h3 class="card-header">
+                            Analytics
+                        </h3>
+                        <div class="card-body">
+                                A real-time snapshot of the contents of the constantly growing database of knowledge in the field of migration.
+                        </div>
+                        <a href="{{ 'content-stats'|page }}" class="overlay-link"></a>
+                    </li>
+                    <li class="card card-taxonomy folder-mask">
+                        <h3 class="card-header">
+                            Taxonomy
+                        </h3>
+                        <div class="card-body">
+                            A system to help knowledge users and producers find the most relevant information for them.
+                        </div>
+                        <a href="{{ 'taxonomies'|page(false) }}" class="overlay-link"></a>
+                    </li>
+                    <li class="card card-experts folder-mask">
+                        <h3 class="card-header">
+                            Experts
+                        </h3>
+                        <div class="card-body">
+                            A directory of experts <br>in the field of migration.
+                        </div>
+                        <a href="{{ 'experts'|page(false) }}" class="overlay-link"></a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="pt-2 pb-5 ">
+        <div class="container" >
+            <div class="row cm-padding-b-t justify-content-left align-items-start">
+                <div class="col-16 col-md-14 col-lg-6">
+                    <h2 class="pt-4 pb-0 mb-0 font-montserrat">ReSOMA</h2>
+                    <h3 class="pt-2 pb-3 mb-0 font-montserrat">The Research Social Platform on Migration and Asylum</h3>
+                </div>
+                <div class="col-16 col-md-14 col-lg-13 text-dark">
+                    <div class="font-spacing text-light">
+                            <p class="font-italic mb-0"><u><a href="https://migrationresearch.com/resoma">ReSOMA</a></u> and the <u><a href="https://migrationresearch.com/about">Migration Research Hub</a></u> became partners in 2020. Every year ReSOMA identifies 9 relevant policy topics in the area of asylum, migration and integration where key EU-level decisions are likely to be taken and have a major impact on policies across the EU.<br/><br/>
+                            <p class="text-dark" ><a href="https://migrationresearch.com/resoma"><b>Explore ReSOMA</b></a></p>
+                </div>
+                            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="bg-light text-dark pt-5 cm-updates" id="updates">
+        <div class="container">
+            <div class="row justify-content-left ">
+                <div class="col-16">
+
+                    <div class="folder-element">
+                        <h2 class="extra-large mb-5 text-primary">
+                            <a href="{{ 'posts'|page(false) }}" title="CrossMigration Updates">Updates</a>
+                        </h2>
+
+
+                        <div class="row">
+                            <div class="col">
+                                {% component 'newsblock' %}
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</section>

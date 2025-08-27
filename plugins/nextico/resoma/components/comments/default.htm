@@ -1,0 +1,85 @@
+{% set counter = 1 %}
+
+{% for comment in discussion.comments %}
+{% set expert = expertByUser(comment.user) %}
+
+<div class="cm-list-item expert-list-item">
+
+    {% if expert.avatar %}
+
+    <img src="{{ expert.avatar.getThumb(156, 156, { mode : 'crop' } ) }}" class="avatar-image" alt="{{ expert.last_name }}, {{ expert.first_name }} {{ expert.middle_name
+}}">
+    {% else %}
+    <img src="{{ 'assets/images/avatar-1-large.png'|theme }}" class="avatar-image" alt="{{ expert.last_name }}, {{ expert.first_name }} {{ expert.middle_name
+}}">
+    {% endif %}
+
+
+    <h2 class="cm-section-title item-title-holder expert-name-holder">
+        {% if expert is not empty %}
+        <a href="{{ 'experts'|page({id: expert.id }) }}" class="text-primary">
+            {{ comment.user.name }}
+        </a>
+        {% else %}
+        {{ comment.user.name }}
+        {% endif %}
+
+    </h2>
+    {% if expert.url %}
+    <div>
+        <a href="{{ expert.url }}" target="_blank">{{ expert.url|truncate(45) }}</a>
+        <div class="view-more-link-holder">
+            <a href="{{ 'experts'|page({id: expert.id }) }}">View Profile &raquo;</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="expert-bio-holder">
+        {{ comment.body|raw }}
+    </div>
+    <span class="cm-list-item-counter">{{ counter }}</span>
+
+
+    <div class="float-left">
+        <span class="text-secondary text-italic">Created on {{ formatDate(comment.created_at) }}</span>
+    </div>
+    {% if user.id == comment.user_id %}
+        <div class="float-right comment-links-container">
+            <a href="{{ 'discussion'|page({id: discussion.id, action: 'deleteComment'})}}?commentID={{comment.id}}" class="comment-link">Delete</a>
+            <a href="#comment" class="comment-link" data-id="{{comment.id}}" data-prototype="{{ comment.body|e('html_attr')}}">Edit</a>
+        </div>
+    {% endif %}
+
+</div>
+
+{% set counter = counter + 1 %}
+
+{%endfor %}
+
+
+{% if user %}
+{{ form_open({
+'data-request': 'onSubmitForm',
+'data-request-flash': true,
+'data-request-data': {
+'scrollTop': false
+}
+}) }}
+
+<h3>Write a comment</h3>
+<a name="comment"></a>
+<div class="form-group">
+    <input type="hidden" name="discussionId" value="{{ discussion.id }}"/>
+    <input type="hidden" name="commentId" value="{{ comment.id }}" id="comFormid"/>
+    <label for="template_content">Comment</label>
+    <textarea name="content" class="form-control" id="template_content"></textarea>
+</div>
+
+<div id="submit-wrapper-contactForm" class="form-group">
+    <button type="submit" data-attach-loading="" class="btn btn-feedback">Publish comment</button>
+</div>
+
+{{ form_close() }}
+{% else %}
+<p>To write a comment you need to be logged in.</p>
+{% endif %}

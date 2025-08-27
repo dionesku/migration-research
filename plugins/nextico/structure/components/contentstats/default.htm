@@ -1,0 +1,34 @@
+{% set statsData = __SELF__.statsData.data %}
+
+{% put darksubheader %}
+
+<div class="">
+
+    <h1 class="extra-large text-primary">Database Analytics</h1>
+    <p>This provides analytics on the numbers behind the database. See how research is distributed across years, item-types, taxonomy topics, publications, and countries of authorship. It’s a useful tool for getting a snapshot of the field as a whole or a sub-field within it!</p>
+</div>
+
+{% endput %}
+
+{% put darkfullsubheader %}
+
+<div class="row">
+    <div class="col-8 col-sm-8 col-md">
+        <h3 class="extra-large text-light">{{ statsData.totalItems|number_format }}</h4>
+        <p>Total items <br>in the database</p>
+    </div>
+    <div class="col-8 col-sm-8 col-md">
+        <h3 class="extra-large text-light">{{ statsData.totalItemsLayer1|number_format }}</h4>
+        <p>Total items <br>related to migration</p>
+    </div>
+    <div class="col-8 col-sm-8 col-md">
+        <h3 class="extra-large text-light">{{ statsData.totalAbstracts|number_format }}</h4>
+        <p>Total items <br>with abstracts</p>
+    </div>
+    <div class="col-8 col-sm-8 col-md">
+        <h3 class="extra-large text-light">{{ statsData.totalExperts|number_format }}</h4>
+        <p>Total experts <br>in the database</p>
+    </div>
+</div>
+
+{% endput %}

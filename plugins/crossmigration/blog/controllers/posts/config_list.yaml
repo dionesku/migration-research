@@ -1,0 +1,12 @@
+list: $/crossmigration/blog/models/post/columns.yaml
+modelClass: Crossmigration\Blog\Models\Post
+title: Posts
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'crossmigration/blog/posts/update/:id'

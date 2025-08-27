@@ -1,0 +1,33 @@
+fields:
+    title:
+        label: 'nextico.crawler::lang.title'
+        span: auto
+        required: 1
+        type: text
+    parent_id:
+        label: 'nextico.crawler::lang.parent'
+        emptyOption: 'No Parent'
+        span: auto
+        required: 0
+        type: dropdown
+    allow_nodes:
+        label: 'nextico.crawler::lang.allow_nodes'
+        span: auto
+        type: checkbox
+        comment: 'nextico.crawler::lang.allow_nodes_comment'
+        
+    keywords:
+        span: full
+        mode: relation
+        type: taglist
+        nameFrom: title
+        
+secondaryTabs:
+    fields:
+        taxonomy_articles_preview:
+            span: full
+            path: $/nextico/crawler/models/taxonomy/_taxonomy_articles_preview.htm
+            type: partial
+            tab: 'nextico.crawler::lang.taxonomy_articles_preview'
+            context: 
+                - update

@@ -1,0 +1,92 @@
+<div class="cm-header-bg"></div>
+<div class="cm-header bg-primary">
+    <div class="container">
+
+        <div class="row justify-content-left">
+            <div class="col-16 col-lg-8">
+
+                <nav class="navbar navbar-expand-lg navbar-dark navbar-header-cm">
+
+                    <a class="navbar-brand" href="{{ 'home'|page }}">CrossMigration</a>
+                </nav>
+
+            </div>
+
+            <div class="col-16 col-lg-8">
+                    {% if user and not hideNavigation %}
+                    <h5 class="user-menu-username text-right">
+                            {{ user.name }} {{ user.surname }}
+                    </h5>
+                    
+                    {% endif %}
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{% if not hideNavigation %}
+
+<div class="cm-main-menu bg-primary">
+    <div class="container">
+        <div class="row justify-content-left">
+            <div class="col-16 col-lg-8">
+                <nav>
+                    <ul class="main-menu">
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'search'|page }}">Database</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'taxonomies'|page(false) }}">Taxonomies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'experts'|page(false) }}">Experts</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="{{ 'content-stats'|page }}">Sources</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link blue-white-link" href="http://www.crossmigration.eu" target="_blank">About</a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+            <div class="col-16 col-lg-8">
+                    
+                
+                <nav>
+                    <ul class="main-menu user-main-menu">
+                        {% if user %}
+                            
+                            <li class="nav-item">
+                                <a class="nav-link blue-white-link" href="#profile">Profile</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link blue-white-link" href="{{ 'submit-item'|page }}">Submit items</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link blue-white-link" href="#doi-test">DOI test</a>
+                            </li>
+                            <li class="nav-item">
+                                    <a class="nav-link blue-white-link" href="{{ 'taxonomies-dev'|page(false) }}">Taxonomiser</a>
+                            </li>
+                            <li class="nav-item">
+                                    <a href="#logout" class="nav-link blue-white-link" data-request="onLogout" data-request-data="redirect: '/'">Sign out</a>
+                            </li>
+
+
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link blue-white-link" href="{{ 'login'|page }}">Sign-in</a>
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endif %}

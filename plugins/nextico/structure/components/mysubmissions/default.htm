@@ -1,0 +1,19 @@
+
+{% put darksubheader %}
+
+<div class="folder-element">
+    <h1 class="extra-large text-primary">My Submissions</h1>
+    <p>List of items I submitted to the database</p>
+
+    <div class="mt-4">
+        <a href="{{ 'submit-item'|page }}" class="btn btn-discussions">Submit Items</a>
+    </div>
+</div>
+
+{% endput %}
+
+
+<div id="search-results-holder">
+        {% partial __SELF__ ~ '::_list-view' %}
+</div>
+

@@ -1,0 +1,60 @@
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    
+    <h5 class="modal-title">
+        <a href="<?= $articleData['url'] ?>" target="_blank"><?= $articleData['url'] ?></a>
+        
+    </h5>
+</div>
+<div class="modal-body">
+    
+    <div class="control-list">
+        <table class="table data" data-control="rowlink">
+            <thead>
+                <th class=""><span>Field</span></th>
+                <th class=""><a href="/">Parsed Data</a></th>
+            </tr>
+            </thead>
+            <tbody>
+
+                <?php foreach($articleData as $field => $fieldData): ?>            
+                <?php if($field == 'url') { continue; }; ?>
+                <tr>
+                    <td class="nolink">
+                        <?= $field ?>
+                    </td>
+                    <td class="nolink">
+                        <?php if(is_array($fieldData)) { ?>
+                            <ul>
+                            <?php foreach($fieldData as $fv) { ?>
+                                <li><?= $fv ?></li>
+                            <?php } ?>
+                            </ul>
+                        <?php } else { ?>
+                            <?= $fieldData ?>
+                        <?php } ?>
+                        
+                    </td>
+                </tr>
+
+                <?php endforeach; ?>
+
+                </body>
+        </table>
+        <div class="list-footer">
+
+        </div>
+    </div>
+
+</div>
+<div class="modal-footer">
+    <button type="button" 
+            data-request="onParseArticleSave" 
+            data-request-data="URL: '<?= urlencode($articleData['url']) ?>'" 
+            data-request-flash
+            class="btn btn-primary" >Save Article</button>
+
+            <!-- data-dismiss="modal" --> 
+
+    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+</div>

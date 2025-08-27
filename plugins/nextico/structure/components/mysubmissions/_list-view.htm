@@ -1,0 +1,32 @@
+
+<div class="pagination-content mb-3 pb-1 border-bottom" data-ajax_handler="{{ __SELF__ }}::onRun">
+        {% partial __SELF__ ~ '::_pagination' %}
+    </div>
+
+{% set counter = resultsStart %}
+{% for itemRaw in items %}
+{% set item = itemRaw._source %}
+{% set itemType = __SELF__.getTypeById(item.type) %}
+
+{% partial '@_item-card' item=item counter=counter itemType=itemType %}
+
+{% set counter = counter + 1 %}
+
+{% else %}
+
+    <h3>No Results Found</h3>
+    <p>Seems like you haven't submitted any items yet.</p>
+
+    <a href="{{ 'submit-item'|page }}" class="btn btn-primary">Submit an Item</a>
+
+{% endfor %}
+
+<!-- Modal placeholder -->
+<div id="taxonomy-modal-holder"></div>
+
+<div class="pagination-content" data-ajax_handler="{{ __SELF__ }}::onRun">
+    {% partial __SELF__ ~ '::_pagination' %}
+</div>
+
+
+

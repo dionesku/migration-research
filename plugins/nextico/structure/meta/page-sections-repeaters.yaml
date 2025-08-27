@@ -1,0 +1,29 @@
+
+faq_section_title:
+    label: 'Section Title'
+    type: text
+    span: full 
+    
+faq_section_description:
+    label: 'Section Description'
+    type: richeditor
+    size: large
+    span: full 
+
+faq_items:
+    label: Questions
+    type: repeater
+    prompt: Add new Q&A
+    form:
+        fields:
+            faq_question:
+                label: Question
+                type: text
+                span: full
+
+            faq_answer:
+                label: Answer
+                type: richeditor
+                size: large 
+                span: full
+                

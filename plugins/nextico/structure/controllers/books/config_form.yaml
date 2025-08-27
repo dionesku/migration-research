@@ -1,0 +1,10 @@
+name: Books
+form: $/nextico/structure/models/book/fields.yaml
+modelClass: Nextico\Structure\Models\Book
+defaultRedirect: nextico/structure/books
+create:
+    redirect: 'nextico/structure/books/update/:id'
+    redirectClose: nextico/structure/books
+update:
+    redirect: nextico/structure/books
+    redirectClose: nextico/structure/books

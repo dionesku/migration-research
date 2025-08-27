@@ -1,0 +1,17 @@
+title = "Topics Overlap Analysis"
+url = "/chords"
+layout = "dark-subheader-sidebar"
+meta_title = "Topics Overlap Analysis"
+is_hidden = 0
+
+[chords]
+perPage = 1000
+esIndex = "items"
+==
+<?php
+function onStart() {
+    //$this['body_classes'] = 'header-fixed';
+}
+?>
+==
+{% component 'chords' %}

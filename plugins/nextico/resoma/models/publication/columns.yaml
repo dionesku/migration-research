@@ -1,0 +1,19 @@
+columns:
+    id:
+        label: id
+        type: number
+        width: 50px
+    title:
+        label: title
+        type: text
+    status:
+        label: status
+        type: text
+        width: 50px
+    sort_order:
+        label: sort_order
+        type: number
+        width: 50px
+    created_at:
+        label: created_at
+        type: datetime

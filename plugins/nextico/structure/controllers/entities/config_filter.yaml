@@ -1,0 +1,13 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+
+scopes:
+
+    type:
+        label: Type
+        conditions: type in (:filtered)
+        nameFrom: name
+        options:
+            1: Person
+            2: Organisation

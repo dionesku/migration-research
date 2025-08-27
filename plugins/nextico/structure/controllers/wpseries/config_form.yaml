@@ -1,0 +1,10 @@
+name: WpSeries
+form: $/nextico/structure/models/wpseries/fields.yaml
+modelClass: Nextico\Structure\Models\WpSeries
+defaultRedirect: nextico/structure/wpseries
+create:
+    redirect: 'nextico/structure/wpseries/update/:id'
+    redirectClose: nextico/structure/wpseries
+update:
+    redirect: nextico/structure/wpseries
+    redirectClose: nextico/structure/wpseries

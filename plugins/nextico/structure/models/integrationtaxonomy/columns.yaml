@@ -1,0 +1,4 @@
+columns:
+    title:
+        label: Taxonomy
+        searchable: true

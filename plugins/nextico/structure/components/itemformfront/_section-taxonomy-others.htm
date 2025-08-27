@@ -1,0 +1,37 @@
+<div class="row">
+
+    {% for x in 2..4 %}
+
+    {% for k, v in __SELF__.taxonomiesTree[x] %}
+
+    <div class="form-group  col-sm col-xs-16">
+        <label for="Form-field-Item-topics-{{ v.id }}">{{ v.title }}</label>
+        <select name="Item[topicsOther][]" id="Form-field-Item-topics-{{ v.id }}" multiple="multiple" class="form-control cm-select-item-topics" placeholder="Click to make your selections...">
+
+            {% for kk, vv in v.children %}
+
+            <optgroup label="{{ vv.title }}">
+
+                {% for kkk, vvv in vv.children %}
+                <option 
+                    value="{{ vvv.id }}"
+                    {{ (vvv.id in itemData.topics) ? 'selected' : '' }}
+                    >{{ vvv.title }}</option>
+                {% endfor %}
+
+
+            </optgroup>
+
+            {% endfor %}
+
+
+        </select>
+    </div>
+
+
+    {% endfor %}
+    {% endfor %}
+
+
+</div>
+

@@ -1,0 +1,248 @@
+{% set selectedTypes = inputParams.types %}
+{% set selectedYears = inputParams.years %}
+{% set selectedLanguages = inputParams.languages %}
+{% set selectedPublishers = inputParams.publishers %}
+{% set selectedPublications = inputParams.publications %}
+{% set selectedTaxonomies = inputParams.taxonomies %}
+
+{% partial '@_filter-buttons.htm' %}
+
+<input type="hidden" name="chartsSelectedTab" value="{{ __SELF__.chartTabPersistor }}" id="chartsSelectedTab">
+
+{% if not ('itemType' in __SELF__.property('hideFilters')) %}
+<div class="cm-form-section-sidebar section-type-of-item">
+    <div class="col-sm col-xs-16">
+        <h3 class="cm-section-title">Type of item</h3>
+
+        <div class="search-form-fields-list-holder">
+            {% for contentTypeId, contentType in types %}
+
+            <div class="form-check {{ (contentTypeId in selectedTypes ? 'item-checked' : '' ) }} {{ (aggregations.types[contentTypeId] ? '' : 'd-none') }}">
+                <input type="checkbox" class="form-check-input " id="year_{{ contentTypeId }}" name="types[]"
+                    {{ (contentTypeId in selectedTypes and aggregations.types[contentTypeId] ? 'checked' : '' ) }}
+                    value="{{ contentTypeId }}">
+
+                <label for="year_{{ contentTypeId }}"><span class="label-title">{{ contentType }}</span> ({{
+                    aggregations.types[contentTypeId]}})</label>
+            </div>
+
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endif %}
+
+
+<!-- YEARS -->
+{% if not ('years' in __SELF__.property('hideFilters')) %}
+<div class="cm-form-section-sidebar">
+    <div class="col-sm col-xs-16">
+        <h3 class="cm-section-title">Year</h3>
+
+        <div class="search-form-fields-list-holder limited-height" data-simplebar data-simplebar-auto-hide="false">
+            {% for year in years %}
+
+            <div class="form-check {{ (year in selectedYears ? 'item-checked' : '' ) }} {{ (aggregations.years[year] ? '' : 'd-none') }}">
+                <input type="checkbox" class="form-check-input " id="year_{{ year }}" name="years[]"
+                    {{ (year in selectedYears and aggregations.years[year] ? 'checked' : '' ) }} value="{{ year }}">
+
+                <label for="year_{{ year }}"><span class="label-title">{{ year }}</span> ({{
+                    aggregations.years[year]}})</label>
+            </div>
+
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endif %}
+
+<!-- LANGUAGES -->
+{% if not ('languages' in __SELF__.property('hideFilters')) %}
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class="col-sm col-xs-16">
+        <h3 class="cm-section-title">Languages</h3>
+
+        <div class="search-form-fields-list-holder">
+            <div class="form-check">
+
+                <select name="languages[]" multiple="multiple" class="form-control search-filter-selectize blur-submit"
+                    placeholder="Click to select...">
+                    {% for languageCode, languageName in languages %}
+
+                    {% if aggregations.languages[languageCode] %}
+                    <option 
+                    {{ (languageCode in selectedLanguages and aggregations.languages[languageCode] ? 'selected' : '' ) }}
+                        value="{{ languageCode }}">{{ languageName }} ({{
+                            aggregations.languages[languageCode]}})</option>
+                            {% endif %}
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+{% endif %}
+
+<!-- TOPICS -->
+
+
+{% if not ('taxonomy' in __SELF__.property('hideFilters')) %}
+
+{% for k, v in __SELF__.taxonomiesTree[1] %}    
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class=" col-sm col-xs-16">
+        <h3 class="cm-section-title topic-group-title">{{ str_words(v.title, 2)|lower }}</h3>
+        
+        <select name="taxonomies[]" id="Form-field-Item-topics" multiple="multiple" class="form-control cm-select-item-topics" placeholder="Click to select...">
+
+            
+            {% for kk, vv in v.children %}
+
+            <optgroup label="{{ vv.title }}">
+
+                {% for kkk, vvv in vv.children %}
+
+                {% if aggregations.taxonomies[vvv.id] and vvv.id != selectedTaxonomy.id  %}
+                <option {{ (vvv.id in selectedTaxonomies and aggregations.taxonomies[vvv.id] ? 'selected' : '' ) }} 
+                    value="{{ vvv.id }}">{{ vvv.title }} ({{ aggregations.taxonomies[vvv.id] }})
+                </option>
+                {% endif %}
+
+                {% endfor %}
+
+
+            </optgroup>
+
+            {% endfor %}
+            
+        </select>
+    </div>
+</div>
+{% endfor %}
+
+<!-- taxonomy others -->
+
+{% for x in 2..4 %}
+{% for k, v in __SELF__.taxonomiesTree[x] %}
+
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class="col-sm col-xs-16">
+        <h3 class="cm-section-title">{{ v.title }}</h3>
+
+        <select name="taxonomies[]" id="Form-field-Item-topics-{{ v.id }}" multiple="multiple" class="form-control cm-select-item-topics"
+            placeholder="Click to select...">
+
+            {% for kk, vv in v.children %}
+
+            <optgroup label="{{ vv.title }}">
+
+                {% for kkk, vvv in vv.children %}
+
+                {% if aggregations.taxonomies[vvv.id] and vvv.id != selectedTaxonomy.id %}
+                <option {{ (vvv.id in selectedTaxonomies and aggregations.taxonomies[vvv.id] ? 'selected' : '' ) }} 
+                    value="{{ vvv.id }}">{{ vvv.title }} ({{ aggregations.taxonomies[vvv.id] }})
+                </option>
+                {% endif %}
+
+                {% endfor %}
+
+            </optgroup>
+
+            {% endfor %}
+
+
+        </select>
+
+    </div>
+</div>
+
+{% endfor %}
+{% endfor %}
+
+{% endif %}
+
+{% if selectedTaxonomy %}
+<input type="hidden" name="taxonomies[]" value="{{ selectedTaxonomy.id }}">
+{% endif %}
+
+
+<!-- PUBLICATIONS -->
+{% if not ('publications' in __SELF__.property('hideFilters')) %}
+<div class="cm-form-section-sidebar selectize-select-holder">
+        <div class="col-sm col-xs-16">
+            <h3 class="cm-section-title">Publications</h3>
+    
+            <div class="search-form-fields-list-holder">
+                <div class="form-check">
+    
+                    <select name="publications[]" multiple="multiple" class="form-control search-filter-selectize blur-submit"
+                        placeholder="Click to select...">
+                        {% for publication in publications %}
+    
+                        {% if aggregations.publications[publication.key] %}
+                        <option 
+                        {{ (publication.key in selectedPublications and aggregations.publications[publication.key] ? 'selected' : '' ) }}
+                            value="{{ publication.key }}">{{ publication.name }} ({{
+                                aggregations.publications[publication.key]}})</option>
+    
+                                {% endif %}
+                        {% endfor %}
+    
+                    </select>
+                </div>
+    
+    
+            </div>
+    
+        </div>
+    </div>
+{% endif %}
+
+<!-- PUBLISHERS -->
+{% if not ('publishers' in __SELF__.property('hideFilters')) %}
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class="col-sm col-xs-16">
+        <h3 class="cm-section-title">Publishers</h3>
+
+        <div class="search-form-fields-list-holder">
+            <div class="form-check">
+
+                <select name="publishers[]" multiple="multiple" class="form-control search-filter-selectize blur-submit"
+                    placeholder="Click to select...">
+                    {% for publisher in publishers %}
+
+                    {% if aggregations.publishers[publisher.key] %}
+                    <option 
+                    {{ (publisher.key in selectedPublishers and aggregations.publishers[publisher.key] ? 'selected' : '' ) }}
+                        value="{{ publisher.key }}">{{ publisher.name }} ({{ aggregations.publishers[publisher.key]}})</option>
+
+                            {% endif %}
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+{% endif %}
+    
+{% partial '@_filter-buttons.htm' %}
+
+<script>
+
+    // only trigger on ajax reload, when we already have jquery and everything else in place 
+    if(typeof jQuery !== 'undefined' && typeof initSearchFormSelectizeDropdowns !== 'undefined') {
+            initSearchFormSelectizeDropdowns();
+            console.log('searchFormInitialized');
+    }
+
+</script>

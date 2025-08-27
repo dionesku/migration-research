@@ -1,0 +1,21 @@
+title = "ORCID AUTH"
+url = "/orcid-auth"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+==
+<?php 
+
+function onStart() 
+{
+    
+}
+
+
+
+?>
+==
+<h1>ORCID AUTH</h1>
+
+<a href="https://sandbox.orcid.org/oauth/authorize?client_id=APP-WAJULTQL6XN8Q13R&response_type=code&scope=/authenticate&redirect_uri=https://cm.youngminds.ro" target="_blank">Auth with ORCID</a>
+
+<button type="button" data-request="onGetAuthToken">GET ACCESS TOKEN</button>

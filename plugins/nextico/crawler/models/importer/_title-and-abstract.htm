@@ -1,0 +1,17 @@
+<?php
+    // dump($record->toArray());
+?>
+
+<?php if(!empty($record->title)) { ?>
+    <div style="font-size: 14px;">[English]: <strong><?php print $record->title; ?></strong></div>
+<?php } ?>
+
+<?php if(!empty($record->original_title)) { ?>
+    <div style="font-size: 14px;">[Original]: <strong><?php print $record->original_title; ?></strong></div>
+<?php } ?>
+
+<?php if(!empty($record->abstract)) { ?>
+    <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #ccc;">[English]: <?php print $record->abstract; ?></div>
+<?php } elseif(!empty($record->original_abstract)) { ?>
+    <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #ccc;">[Original]: <?php print $record->original_abstract; ?></div>
+<?php } ?>

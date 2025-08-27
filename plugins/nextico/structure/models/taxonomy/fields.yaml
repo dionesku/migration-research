@@ -1,0 +1,47 @@
+fields:
+    
+    type:
+        label: 'nextico.structure::lang.type'
+        span: auto
+        required: 1
+        context:
+            - create
+            - preview
+        type: dropdown
+        comment: 'nextico.structure::lang.type_of_taxonomy_comment' 
+    
+    parent_id:
+        label: Parent
+        type: dropdown
+        emptyOption: '-- None --'
+        span: left
+        dependsOn:
+            - type
+    
+    title:
+        label: 'nextico.structure::lang.title'
+        span: auto
+        required: 1
+        type: text
+
+    has_page:
+        label: 'nextico.structure::lang.has_detail_page'
+        span: auto
+        required: 0
+        type: switch
+        
+    description: 
+        type: richeditor
+        span: full 
+        size: large
+        label: 'nextico.structure::lang.description'
+        
+# secondaryTabs:
+#     fields:
+#         taxonomy_articles_preview:
+#             span: full
+#             path: $/nextico/structure/models/taxonomy/_taxonomy_articles_preview.htm
+#             type: partial
+#             tab: 'nextico.structure::lang.taxonomy_articles_preview'
+#             context: 
+#                 - update

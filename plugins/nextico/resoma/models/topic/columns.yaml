@@ -1,0 +1,33 @@
+columns:
+    id:
+        label: ID
+        type: number
+        width: 50px
+        searchable: true
+    category:
+        label: Category
+        type: text
+        relation: category
+        select: title
+        searchable: true
+    title:
+        label: title
+        type: text
+        searchable: true
+    discussion_id:
+        label: Discussion
+        type: text
+        relation: discussion
+        select: title
+        width: 50px
+    status:
+        label: Status
+        type: text
+        width: 50px
+    created_at:
+        label: 'Created At'
+        type: datetime
+    year:
+        label: Year
+        type: number
+        searchable: true

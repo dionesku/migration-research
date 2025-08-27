@@ -1,0 +1,146 @@
+1.0.1:
+    - 'Initialize plugin.'
+1.0.2:
+    - 'Created table nextico_crawler_sources'
+    - builder_table_create_nextico_crawler_sources.php
+1.0.3:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources.php
+1.0.4:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources2.php
+1.0.5:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources3.php
+1.0.6:
+    - 'Add page_parameter to table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources4.php
+1.0.7:
+    - 'Add article parse fields to table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources7.php
+1.0.8:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources8.php
+1.0.9:
+    - 'Created table nextico_crawler_articles'
+    - builder_table_create_nextico_crawler_articles.php
+1.0.10:
+    - 'Updated table nextico_crawler_articles'
+    - builder_table_update_nextico_crawler_articles.php
+1.0.11:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources_2.php
+1.0.12:
+    - 'Created table nextico_crawler_taxonomies'
+    - builder_table_create_nextico_crawler_taxonomies.php
+1.0.13:
+    - 'Created table nextico_crawler_keywords'
+    - builder_table_create_nextico_crawler_keywords.php
+1.0.14:
+    - 'Updated table nextico_crawler_keywords'
+    - builder_table_update_nextico_crawler_keywords.php
+1.0.15:
+    - 'Created table nextico_crawler_keyword_taxonomy'
+    - builder_table_create_nextico_crawler_keyword_taxonomy.php
+1.0.16:
+    - 'Updated table nextico_crawler_taxonomies'
+    - builder_table_update_nextico_crawler_taxonomies.php
+1.0.17:
+    - 'Created table nextico_crawler_temp_import_nodes'
+    - builder_table_create_nextico_crawler_temp_import_nodes.php
+1.0.18:
+    - 'Updated table nextico_crawler_articles'
+    - builder_table_update_nextico_crawler_articles_2.php
+1.0.19:
+    - 'Created table nextico_crawler_api_sources'
+    - builder_table_create_nextico_crawler_api_sources.php
+1.0.20:
+    - 'Updated table nextico_crawler_api_sources'
+    - builder_table_update_nextico_crawler_api_sources.php
+1.0.21:
+    - 'Updated table nextico_crawler_api_sources'
+    - builder_table_update_nextico_crawler_api_sources_2.php
+1.0.22:
+    - 'Created table nextico_crawler_api_parsers'
+    - builder_table_create_nextico_crawler_api_parsers.php
+1.0.23:
+    - 'Drop table nextico_crawler_api_parsers'
+    - builder_table_delete_nextico_crawler_api_parsers.php
+1.0.24:
+    - 'Updated table nextico_crawler_api_sources'
+    - builder_table_update_nextico_crawler_api_sources_3.php
+1.0.25:
+    - 'Created table nextico_crawler_crawlers'
+    - builder_table_create_nextico_crawler_crawlers.php
+1.0.26:
+    - 'Drop table nextico_crawler_api_sources'
+    - builder_table_delete_nextico_crawler_api_sources.php
+1.0.27:
+    - 'Updated table nextico_crawler_crawlers'
+    - builder_table_update_nextico_crawler_crawlers.php
+1.0.28:
+    - 'Updated table nextico_crawler_crawlers'
+    - builder_table_update_nextico_crawler_crawlers2.php
+1.0.29:
+    - 'Updated table nextico_crawler_crawlers'
+    - builder_table_update_nextico_crawler_crawlers2a.php
+1.0.30:
+    - 'Created table nextico_crawler_journals'
+    - builder_table_create_nextico_crawler_journals.php
+1.0.31:
+    - 'Updated table nextico_crawler_crawlers'
+    - builder_table_update_nextico_crawler_crawlers_2.php
+1.0.32:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources_3.php
+1.0.33:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources5.php
+1.0.34:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources_4.php
+1.0.35:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources_5.php
+1.0.36:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources9.php
+1.0.37:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources10.php
+1.0.38:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources_6.php
+1.0.39:
+    - 'Updated table nextico_crawler_sources'
+    - builder_table_update_nextico_crawler_sources_7.php
+1.0.40:
+    - 'Created table nextico_crawler_wos_items'
+    - builder_table_create_nextico_crawler_wos_items_040.php
+1.0.41:
+    - 'Created table nextico_crawler_importers'
+    - builder_table_create_nextico_crawler_importers_041.php
+1.0.42:
+    - 'Updated table nextico_crawler_wos_items'
+    - builder_table_update_nextico_crawler_wos_items_042.php
+1.0.43:
+    - 'Updated table nextico_crawler_wos_items'
+    - builder_table_update_nextico_crawler_wos_items_043.php
+1.0.44:
+    - 'Updated table nextico_crawler_wos_items'
+    - builder_table_update_nextico_crawler_wos_items_044.php
+1.0.45:
+    - 'Updated table nextico_crawler_crawlers'
+    - builder_table_update_nextico_crawler_crawlers_045.php
+1.0.46:
+    - 'Add index on nextico_crawler_crawlers last_crawled_at column'
+    - migration1046.php
+1.0.47:
+    - 'Created table nextico_crawler_doi_files'
+    - builder_table_create_nextico_crawler_doi_files_047.php
+1.0.48:
+    - 'Created table nextico_crawler_doi_files_items'
+    - builder_table_create_nextico_crawler_doi_files_items_048.php
+1.0.49:
+    - 'Updated table nextico_crawler_wos_items'
+    - builder_table_update_nextico_crawler_wos_items.php

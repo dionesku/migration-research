@@ -1,0 +1,18 @@
+fields:
+    title:
+        label: 'Discussion Title'
+        span: full
+        required: 1
+        type: text
+    description:
+        label: Description
+        size: large
+        span: full
+        type: richeditor
+    slug:
+        label: Slug
+        span: auto
+        preset:
+            field: title
+            type: slug
+        type: text

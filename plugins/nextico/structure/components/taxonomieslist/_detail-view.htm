@@ -1,0 +1,28 @@
+{% if configModel is not empty and configModel.user.id != user.id and configModel.config_live != 1 %} 
+    {% set editableConfig = 0 %}
+{% else %} 
+    {% set editableConfig = 1 %}
+{% endif %}
+
+
+{% put darksubheader %}
+<div class="folder-element">
+    <h1>{{ selectedTaxonomy.title }}</h1>
+    
+    {% if selectedTaxonomy.description %}
+    <div>{{ selectedTaxonomy.description|raw }}</div>
+    {% endif %}
+</div>
+{% endput %}
+
+
+{% put sidebar %}
+{% partial __SELF__ ~ '::_search-config-form' editableConfig=editableConfig  %}
+{% endput %}
+
+
+
+<div id="search-results-holder" class="{{ (editableConfig ? 'editable' : 'locked')}}">
+{% partial __SELF__ ~ '::_detail-view-list' %}
+</div>
+

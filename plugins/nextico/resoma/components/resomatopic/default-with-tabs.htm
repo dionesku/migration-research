@@ -1,0 +1,55 @@
+{% put darksubheader %}
+<section class="dark-subheader-section mb-5">
+</section>
+
+{% if topic.discussion_id is not empty %}
+{% set postUrl = 'discussion'|page({ id: topic.discussion_id }) %}
+
+<a href="{{ postUrl }}" class="btn btn-discussions">See discussion on this topic</a>&nbsp;&nbsp;&nbsp;
+{% endif %}
+<a href="/resoma#resoma-topics" class="btn btn-discussions">Topics list</a>
+{% endput %}
+
+{% put bluebarTabs %}
+
+<div class="row">
+    <div class="col-16 col-md-12 order-last order-md-first">
+        <ul class="nav nav-tabs" id="expert-tabs" role="tablist">
+
+            {% for tabKey, tab in __SELF__.tabs %}
+
+            <li class="nav-item">
+                <a class="nav-link {{ tabKey == __SELF__.activeTab ? 'active' : '' }}" id="{{ tabKey }}-tab"
+                   data-toggle="tab" href="#{{ tabKey }}" role="tab" aria-controls="{{ tabKey }}" aria-selected="true">{{
+                    tab.title }}</a>
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+{% endput %}
+
+
+<!-- Tab panes -->
+<div class="tab-content">
+
+
+    {% for tabKey, tab in __SELF__.tabs %}
+
+    <div class="tab-pane {{ tabKey == __SELF__.activeTab ? 'active' : '' }}" id="{{ tabKey }}" role="tabpanel"
+         aria-labelledby="{{ tabKey }}-tab">
+        <div class="cm-tab-section">
+            {% partial __SELF__ ~ '::partials/_' ~ tabKey %}
+        </div>
+    </div> 
+
+    {% endfor %}
+
+    
+</div>

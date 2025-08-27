@@ -1,0 +1,18 @@
+subject = "Your DOI list has been imported"
+==
+
+<p>Hi,</p>
+
+<p>Your DOI list has been imported.</p>
+<p>
+    <strong>Existing Items: </strong> {{ doiFile.existing_items }} <br>
+    <strong>New Items: </strong> {{ doiFile.new_items }} <br>
+    <strong>DOIs Not Found: </strong> {{ doiFile.dois_not_found }}
+</p>
+
+{% if doiFile.export_path is not empty %}
+<p>
+    You can download the report file from the link below:<br>
+    <a href="{{ url(doiFile.export_path) }}" target="_blank">{{ url(doiFile.export_path) }}</a>
+</p>
+{% endif %}

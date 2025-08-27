@@ -1,0 +1,50 @@
+{% put darksubheader %}
+
+<div class="folder-element">
+
+    <h1 class="extra-large text-primary">Experts Index</h1>
+    <p>{{ this.page.description }}</p>
+</div>
+
+{% endput %}
+
+{% put searchFormOpen %}
+    {{ form_open({
+        'id': 'search-form', 
+        'data-request': __SELF__ ~ '::onSearch',
+        'data-request-data': {
+            'scrollTop': false
+        }
+    }) }}
+{% endput %}
+
+{% put searchFormClose %}
+    {{ form_close() }}
+{% endput %}
+
+{% put searchQueryField %}
+    <div class="row justify-content-left">
+            <div class="col-xl-12 col-lg-13 col-md-14 col-sm-16">
+                    <div class="form-group  text-field span-left search-query-holder" data-field-name="query">
+                        <input type="text" name="query" id="search-query" class="form-control search-query-field" value="" placeholder="Search Experts Index by Name" class="form-control" autocomplete="off" maxlength="255">
+                        <button type="submit" name="search-submit-button" class="search-submit-button">Search</button>
+                    </div>
+            </div>
+    </div>
+    
+{% endput %}
+
+
+<div id="search-results-holder">
+
+        {% partial __SELF__ ~ '::_items-list' %}
+
+        <div class="pagination-content mb-4" data-ajax_handler="{{ __SELF__ }}::onSearch"
+    data-form="#search-form">
+    {% partial '@_pagination' %}
+</div>
+
+
+</div>
+
+

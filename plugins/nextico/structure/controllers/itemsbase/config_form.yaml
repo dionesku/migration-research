@@ -1,0 +1,15 @@
+name: Items
+form: $/nextico/structure/models/itembase/fields.yaml
+modelClass: Nextico\Structure\Models\ItemBase
+defaultRedirect: nextico/structure/itemsbase
+create:
+    redirect: 'nextico/structure/itemsbase/update/:id'
+    redirectClose: nextico/structure/itemsbase
+update:
+    redirect: nextico/structure/itemsbase
+    redirectClose: nextico/structure/itemsbase
+
+frontend: 
+    form: $/nextico/structure/models/itembase/fields_frontend.yaml
+    flashSave: Item has been created on front!
+        

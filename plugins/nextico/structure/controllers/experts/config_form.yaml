@@ -1,0 +1,10 @@
+name: Experts
+form: $/nextico/structure/models/expert/fields.yaml
+modelClass: Nextico\Structure\Models\Expert
+defaultRedirect: nextico/structure/experts
+create:
+    redirect: 'nextico/structure/experts/update/:id'
+    redirectClose: nextico/structure/experts
+update:
+    redirect: nextico/structure/experts
+    redirectClose: nextico/structure/experts

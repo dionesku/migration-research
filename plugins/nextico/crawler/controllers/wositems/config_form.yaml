@@ -1,0 +1,10 @@
+name: WosItems
+form: $/nextico/crawler/models/wositem/fields.yaml
+modelClass: Nextico\Crawler\Models\WosItem
+defaultRedirect: nextico/crawler/wositems
+create:
+    redirect: 'nextico/crawler/wositems/update/:id'
+    redirectClose: nextico/crawler/wositems
+update:
+    redirect: nextico/crawler/wositems
+    redirectClose: nextico/crawler/wositems

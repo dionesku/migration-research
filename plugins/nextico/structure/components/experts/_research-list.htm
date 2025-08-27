@@ -1,0 +1,19 @@
+{% if claimedItems is not empty %}
+            
+{% endif %}
+
+{% set counter = 1 %}
+
+{% for item in claimedItems %}
+{% set itemType = __SELF__.getTypeById(item.type) %}
+
+{% partial '@_item-card' item=item counter=counter itemType=itemType %}
+
+{% set counter = counter + 1 %}
+
+{% else %}
+
+    <h5>No Items Found!</h5>
+    <p>This profile doesn't have any research items associated yet!</p>
+
+{% endfor %}

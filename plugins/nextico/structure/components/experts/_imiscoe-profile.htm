@@ -1,0 +1,79 @@
+<div class="cm-form-section">
+        <h3 class="cm-section-title">IMISCOE Profile</h3>
+        
+        
+        <div class="bio-card-holder">
+                <div class="mb-4">
+            
+                    <table class="table cm-list-table cm-experts-table">
+                        <tbody>
+            
+                            {% if expert.current_employer %}
+                            <tr>
+                                <td class="dt">Current Employer</td>
+                                <td class="dd">
+                                    {{ expert.current_employer }}
+                                </td>
+                            </tr>
+                            {% endif %}
+            
+                            {% if expert.function %}
+                            <tr>
+                                <td class="dt">Function</td>
+                                <td class="dd">
+                                    {{ expert.function }}
+                                </td>
+                            </tr>
+                            {% endif %}
+            
+                            {% if expert.discipline %}
+                            <tr>
+                                <td class="dt">Discipline</td>
+                                <td class="dd">
+                                    {{ expert.discipline }}
+                                </td>
+                            </tr>
+                            {% endif %}
+            
+            
+            
+                            {% if expert.city %}
+                            <tr>
+                                <td class="dt">City</td>
+                                <td class="dd">
+                                    {{ expert.city }}
+                                </td>
+                            </tr>
+                            {% endif %}
+            
+                            {% if expert.country %}
+                            <tr>
+                                <td class="dt">Country</td>
+                                <td class="dd">
+                                    {{ expert.country }}
+                                </td>
+                            </tr>
+                            {% endif %}
+            
+                            
+            
+                        {% if expert.projects %}
+                        <tr>
+                            <td class="dt">Projects</td>
+                            <td class="dd">
+                                {{ expert.projects }}
+                            </td>
+                        </tr>
+                        {% endif %}
+            
+            
+            
+                        </tbody>
+                    </table>
+            
+            
+                </div>
+            
+            </div>
+        
+        </div>

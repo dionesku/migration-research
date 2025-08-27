@@ -1,0 +1,55 @@
+plugin:
+    name: 'nextico.content::lang.plugin.name'
+    description: 'nextico.content::lang.plugin.description'
+    author: Nextico
+    icon: oc-icon-file-text
+    homepage: ''
+permissions:
+    content.manage_items:
+        tab: 'nextico.content::lang.plugin.name'
+        label: 'nextico.content::lang.manage_content_items'
+    content.manage_videos:
+        tab: 'nextico.content::lang.plugin.name'
+        label: 'nextico.content::lang.manage_content_videos'
+    content.manage_publications:
+        tab: 'nextico.content::lang.plugin.name'
+        label: 'nextico.content::lang.manage_content_publications'
+navigation:
+    main-menu-item:
+        label: Content
+        url: nextico/content/issuebriefs
+        icon: icon-files-o
+        permissions:
+            - content.manage_items
+        order: '630'
+        sideMenu:
+            side-menu-item:
+                label: 'Issue Briefs'
+                url: nextico/content/issuebriefs
+                icon: icon-file-pdf-o
+                permissions:
+                    - content.manage_items
+            side-menu-item4:
+                label: 'Research Agendas'
+                url: nextico/content/researchagendas
+                icon: icon-file-text-o
+                permissions:
+                    - content.manage_items
+            side-menu-item3:
+                label: Publications
+                url: nextico/content/publications
+                icon: icon-newspaper-o
+                permissions:
+                    - content.manage_publications
+            side-menu-item2:
+                label: 'nextico.content::lang.videos'
+                url: nextico/content/videos
+                icon: icon-video-camera
+                permissions:
+                    - content.manage_videos
+            side-menu-item5:
+                label: Discussions
+                url: nextico/resoma/discussions
+                icon: icon-wechat
+                permissions:
+                    - resoma.manage_discussions

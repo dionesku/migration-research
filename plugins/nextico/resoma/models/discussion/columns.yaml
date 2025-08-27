@@ -1,0 +1,17 @@
+columns:
+    id:
+        label: id
+        type: number
+        width: 50px
+        searchable: true
+    title:
+        label: title
+        type: text
+        searchable: true
+    status:
+        label: status
+        type: text
+        width: 50px
+    created_at:
+        label: created_at
+        type: datetime

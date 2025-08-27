@@ -1,0 +1,34 @@
+<div class="stats-bar-inner">
+        <p>Showing page
+                <span class="stats-bar-select-holder paging-select-holder"> 
+                        <select id="pagination-page-select" name="page" class="form-control custom-select stats-bar-select pagination-select">
+                        
+                        {% for pageNumber in range(1, paginator.lastPage()) %}
+                        <option 
+                                value="{{ pageNumber }}"
+                                {{ (pageNumber == paginator.currentPage() ? 'selected' : '') }}
+                                >{{ "%03d"|format(pageNumber) }}</option>
+                        {% endfor %}
+                        
+                        </select>
+                </span>
+
+
+                of <strong>{{ totalResults }}</strong> results,
+                sorted by
+
+                <span class="stats-bar-select-holder sorting-select-holder">
+                        <select id="search-sort-select" name="sorting" class="form-control custom-select stats-bar-select search-sort-select change-submit">
+                                {% for k, v in __SELF__.sortingOptions %}
+                                <option value="{{ k }}" {{ (__SELF__.selectedSorting == k ? 'selected' : '') }}>{{ v }}</option>
+                                {% endfor %}
+                        </select>
+                </span>
+        </p>
+</div>
+
+<script>
+        if(typeof initStatsBar !== 'undefined') {
+                initStatsBar();
+        }
+</script>

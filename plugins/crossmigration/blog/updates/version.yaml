@@ -1,0 +1,17 @@
+1.0.1:
+    - 'Initialize plugin.'
+1.0.2:
+    - 'Created table crossmigration_blog_post'
+    - builder_table_create_crossmigration_blog_post.php
+1.0.3:
+    - 'Updated table crossmigration_blog_post'
+    - builder_table_update_crossmigration_blog_post.php
+1.0.4:
+    - 'Updated table crossmigration_blog_post'
+    - builder_table_update_crossmigration_blog_posts.php
+1.0.5:
+    - 'Updated table crossmigration_blog_posts'
+    - builder_table_update_crossmigration_blog_posts_2.php
+1.0.6:
+    - 'Updated table crossmigration_blog_posts'
+    - builder_table_update_crossmigration_blog_posts_3.php

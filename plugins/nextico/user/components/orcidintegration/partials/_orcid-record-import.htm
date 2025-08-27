@@ -1,0 +1,25 @@
+<div class="text-left">
+
+    {% if data.errorMessage is not empty %}
+
+    <div class="mr-lg-3 alert alert-danger text-sans">
+        {{ data.errorMessage|raw }}
+    </div>
+
+    {% else %}
+
+
+    <div class="alert alert-primary mb-5 mr-lg-3 text-sans">
+        ORCID data imported successfully to your Expert Profile! 
+<hr>
+        <a href="{{ 'my-profile'|page(false) }}">View your profile</a>
+    </div>
+
+        
+    {% endif %}
+
+
+
+    
+
+</div>

@@ -1,0 +1,26 @@
+{% put darksubheader %}
+<section class="dark-subheader-section mb-5">
+{% if __SELF__.topic.short_description is not empty %} 
+{{ __SELF__.topic.short_description | raw }}
+{% endif %}
+</section>
+
+{% if __SELF__.twitterHashtag is not empty %}
+<a href="https://twitter.com/hashtag/{{ __SELF__.twitterHashtag }}" class="btn btn-discussions" style="margin-right: 24px;" target="_blank">Discussion on this topic</a>
+{% endif %}
+
+<a href="/resoma#resoma-topics" class="btn btn-discussions">Topics list</a>
+{% endput %}
+
+<!-- Tab panes -->
+<div class="tab-content">
+
+
+    {% for tabKey, tab in __SELF__.tabs %}
+    <div class="cm-tab-section mb-5">
+        {% partial __SELF__ ~ '::partials/_' ~ tabKey tabKey=tabKey tab=tab %}
+    </div>
+    {% endfor %}
+
+    
+</div>

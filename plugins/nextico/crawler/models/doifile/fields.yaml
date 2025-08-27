@@ -1,0 +1,25 @@
+fields:
+    doisFile@create:
+        label: 'DOIs File'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: full
+        required: 1
+        type: fileupload
+        commentAbove: 'Select a CSV file containing one DOI per line'
+
+    doisFile@update:
+        disabled: true
+        label: 'DOIs File'
+        mode: file
+        useCaption: true
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: full
+        required: 1
+        type: fileupload
+        commentAbove: 'Select a CSV file containing one DOI per line'

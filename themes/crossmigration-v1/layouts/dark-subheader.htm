@@ -1,0 +1,360 @@
+description = "Dark Subheader Layout"
+
+[session]
+security = "all"
+redirect = "search"
+
+[staticPage]
+useContent = 1
+default = 1
+
+[scenarios]
+==
+<?php
+use Nextico\Structure\Models\Expert as ExpertModel;
+
+function onStart() {
+
+    //dd($this->page->apiBag['staticPage']->markup);
+
+    $currentUserExpertProfile = ExpertModel::currentUser()->first();
+    $this->page['currentUserExpertProfile'] = $currentUserExpertProfile;
+
+    $currentPage = $this->page->apiBag['staticPage'];
+    $children = $currentPage->getChildren();
+    $currentPageFileName = $currentPage->fileName;
+
+    foreach($children as $k => $childPage) {
+
+        // check if we have non-empty help cotent 
+        $helpContent = trim(strip_tags($childPage->helpContent));
+        if(!empty($helpContent)) {
+            $childPage->hasHelpContent = true;
+        }
+
+        $subChildren = $childPage->getChildren();
+        if(count($subChildren)) {
+            $childPage->hasChildren = true;
+            $childPage->children = $subChildren;
+        }
+        $children[$k] = $childPage;
+    }
+
+    $this['children'] = $children;
+
+    //$theme = Cms\Classes\Theme::getEditTheme();
+    //$pageList = new RainLab\Pages\Classes\PageList($theme);
+    //$this['pagesList'] = $pageList->listPages();    
+}
+?>
+==
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{ this.page.title }}</title>
+        <meta name="description" content="{{ this.page.meta_description }}">
+        <meta name="title" content="{{ this.page.meta_title }}">
+        <meta name="author" content="CrossMigration">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        {% partial '_head' %}
+
+    </head>
+    <body id="page-body" class="bg-primary {{ body_classes }}">
+
+        {% partial '_header' %}
+
+
+        <!-- Content -->
+        <section id="layout-content">     
+
+            {% flash %}
+            <p
+                data-control="flash-message"
+                class="flash-message fade {{ type }}"
+                data-interval="5">
+                {{ message }}
+            </p>
+            {% endflash %}
+
+
+            {% if placeholder('darksubheader') %}
+
+            <div class="bg-dark text-light pt-4 subheader darksubheader">
+
+                <div class="container">
+                    <div class="row justify-content-left">
+                        <div class="col-16 col-md-9 col-lg-10 col-xl-11">
+
+                            <section class="dark-subheader-section mb-4">
+                                <div class="folder-element">
+                                    <h1 class="extra-large text-primary">{{ this.page.title|raw }}</h1>
+                                </div>
+                                {% placeholder darksubheader title="Subheader" %} 
+
+                                {% if showIntroductionContent %}
+                                <p>
+                                    <a href="#introduction" class="introduction-tab-trigger">Read Introduction &raquo;</a>
+                                </p>
+                                {% endif %}
+                            </section>
+                        </div>
+                    </div>
+
+                    {% if pageLayoutStructure == 2 %}
+                    <div class="row pb-3">
+
+
+                        <div class="col-16">
+
+                            <h3 class="mb-3">Indicator Categories:</h3>
+
+                            <ul class="nav nav-tabs card-deck card-deck-3 icon-cards policy-indicators-cards" id="policy-indicators-tabs" role="tablist">
+
+                                {% if showIntroductionContent %}
+                                <li class="nav-item card card-briefs folder-mask" style="display: none;">
+                                    <a
+                                      href="#introduction"
+                                      id="introduction-tab"
+                                      data-toggle="tab"
+                                      role="tab"
+                                      aria-controls="introduction"
+                                      aria-selected="true"
+                                      class="nav-link icon-introduction">Introduction</a>
+                                </li>
+                                {% endif %}
+
+                                {% for subPage in children %}
+                                {% set subPageSlug = subPage.fileName | slug %}
+                                <li class="nav-item card card-briefs folder-mask">
+                                    <a
+                                      href="#{{ subPageSlug }}"
+                                      id="{{ subPageSlug }}-tab"
+                                      data-toggle="tab"
+                                      role="tab"
+                                      aria-controls="{{ subPageSlug }}"
+                                      aria-selected="false"
+                                      class="nav-link icon-{{ subPageSlug }}">{{ subPage.title }}</a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+                
+
+            </div>
+            </div>
+
+            {% endif %}
+
+
+
+            {% if pageLayoutStructure == 3 %}
+ 
+                <div class="bg-primary tabs-bar">
+                    <div class="container">
+                        <div class="row justify-content-left">
+                            <div class="col-16">
+                                <div class="row">
+                                    
+                                <div class="col-16 col-md-12 order-last order-md-first">
+                                    <ul class="nav nav-tabs" id="policy-indicators-tabs" role="tablist">
+
+                                        {% if showIntroductionContent %}
+                                        <li class="nav-item" style="display: none;">
+                                            <a
+                                              href="#introduction"
+                                              id="introduction-tab"
+                                              data-toggle="tab"
+                                              role="tab"
+                                              aria-controls="introduction"
+                                              aria-selected="true"
+                                              class="nav-link icon-introduction">Introduction</a>
+                                        </li>
+                                        {% endif %}
+
+                                        {% for subPage in children %}
+                                        {% set subPageSlug = subPage.fileName | slug %}
+                                        <li class="nav-item">
+                                            <a
+                                              href="#{{ subPageSlug }}"
+                                              id="{{ subPageSlug }}-tab"
+                                              data-toggle="tab"
+                                              role="tab"
+                                              aria-controls="{{ subPage.fileName | slug }}"
+                                              aria-selected="{{ loop.index == 1 and not showIntroductionContent ? 'true' : 'false' }}"
+                                              class="nav-link icon-{{ subPageSlug }} {{ loop.index == 1 and not showIntroductionContent ? 'active' : '' }}">{{ subPage.title }}</a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+    
+                </div>
+
+                {% endif %}
+
+            <div class="bg-light">
+                <div class="container py-5">
+                    <div class="row justify-content-left">
+
+                        <div class="col-16">
+                            
+
+                            {% if pageLayoutStructure == 2 or pageLayoutStructure == 3 %}
+                            <!-- Tab panes -->
+                            <div class="tab-content">
+
+                                {% if showIntroductionContent %}
+                                <div class="tab-pane active" id="introduction" role="tabpanel"
+                                    aria-labelledby="introduction-tab">
+                                    <div class="cm-tab-section">
+                                        <h2 class="cm-tab-title">Introduction</h2>
+                                        {% page %} 
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                {% for subPage in children %}
+                                {% set subPageSlug = subPage.fileName | slug %}
+
+                                <div class="tab-pane {{ pageLayoutStructure == 3 and loop.index == 1 ? 'active show' : '' }}" id="{{ subPageSlug }}" role="tabpanel"
+                                    aria-labelledby="{{ subPageSlug }}-tab">
+                                    <div class="cm-tab-section">
+                                        
+                                        {% if subPage.hasHelpContent %}
+                                        
+                                        <div class="modal" id="{{ subPageSlug}}-modal" tabindex="-1" role="dialog" aria-labelledby="{{ subPageSlug}}-modal-title"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-light">
+                <h5 class="modal-title" id="{{ subPageSlug}}-modal-title">Help </h5>
+                <button type="button" class="close text-light" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-5">
+
+                {{ subPage.helpContent | raw }}
+               
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+                                        
+                                        {% endif %}
+
+                                        <h2 class="cm-tab-title">{{ subPage.title }} 
+                                            {% if subPage.hasHelpContent %}
+                                            <span class="title-help-holder d-block d-md-inline-block ml-md-5"><a href="#help"
+                                                        data-toggle="modal"
+                                                        data-target="#{{ subPageSlug}}-modal">Help <i class="fa fa-question-circle"></i></a></span>
+                                            {% endif %}
+
+                                        </h2>
+
+                                        {% if subPage.hasChildren %}
+                                        <div class="row">
+
+                                            <div class="col-16 col-sm-4 col-lg-4 offset-md-1 order-first order-sm-last">
+                                                <ul class="nav nav-sidebar-list mb-4" role="tablist">
+
+                                                    <li class="nav-item d-none">
+                                                        <a class="nav-link" 
+                                                            id="{{ subPageSlug }}-index-tab" 
+                                                            data-toggle="tab" 
+                                                            href="#{{ subPageSlug }}-index" 
+                                                            role="tab" 
+                                                            aria-selected="true"
+                                                            aria-controls="{{ subPageSlug }}-index">{{ subPage.title }}</a>
+                                                    </li>
+
+                                                {% for subSubPage in subPage.children %}
+                                                {% set subSubPageSlug = subSubPage.fileName | slug %}
+
+                                                    <li class="nav-item">
+                                                        <a class="nav-link" id="{{ subSubPageSlug }}-tab" data-toggle="tab" href="#{{ subSubPageSlug }}" role="tab" aria-controls="{{ subSubPageSlug }}">{{ subSubPage.title }}</a>
+                                                    </li>
+                                                {% endfor %}
+                                                </ul>
+                                            </div>
+
+                                            <div class="col-16 col-sm-12 col-md-11">
+
+                                                <div class="tab-content" id="myTabContent">
+                                                    <div class="tab-pane show active" id="{{ subPageSlug }}-index" role="tabpanel" aria-labelledby="{{ subPageSlug }}-index-tab">
+                                                        {{ subPage.processedMarkup | raw }}    
+                                                    </div>
+
+                                                    {% for subSubPage in subPage.children %}
+                                                    {% set subSubPageSlug = subSubPage.fileName | slug %}
+
+                                                    <div class="tab-pane" id="{{ subSubPageSlug }}" role="tabpanel" aria-labelledby="{{ subSubPageSlug }}-tab">
+                                                        <h4 class="cm-tab-sub-title mb-3">{{ subSubPage.title }}</h4>
+                                                        {{ subSubPage.processedMarkup | raw }}    
+                                                    </div>
+                                                        
+                                                    {% endfor %}
+                                                    
+                                                  </div>
+
+
+                                                    
+                                            </div>
+                                            
+                                        </div>
+                                        {% else %}
+                                            {{ subPage.processedMarkup | raw }}
+                                        {% endif %}
+                                        
+                                    </div>
+                                </div>
+
+                                {% endfor %}
+
+
+                            </div>
+                            {% else %}
+                            {% page %} 
+                            {% endif %}
+
+
+                            
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+        <script src="/plugins/nextico/structure/assets/js/d3js/d3.v4.min.js"></script>
+
+        {% partial '_footer2' %}
+
+    </body>
+</html>
+
+{variable type="dropdown" options="1:Normal|2:Tabbed Subpages Type Cards|3:Tabbed Subpages Type Tabs" name="pageLayoutStructure" tab="Settings" label="Page Layout Structure" }{/variable}
+{variable type="switch" options="Onn:No|Off:Yes" name="showIntroductionContent" tab="Settings" label="Show Introduction Content" }{/variable}
+
+
+{variable name="twitterFeed" label="Twitter Feed Code" tab="Settings" type="textarea"}{/variable}
+{variable type="richeditor" name="helpContent" tab="Help Content" label="Help Content" }{/variable}

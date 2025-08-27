@@ -1,0 +1,101 @@
+<div class="cm-form-section cm-authors-section">
+    <h3 class="cm-section-title">Author</h3>
+    <div class="cm-authors-holder">
+
+        <div class="row">
+            <div class="form-group col-sm col-xs-16">
+                <label for="Form-field-Item-first_name">First Name</label>
+                <input type="text" name="DoctoralDissertation[meta_data][author_first_name]" value="{{ formWidget.model.meta_data.author_first_name }}"
+                    placeholder="Author First Name" class="form-control" maxlength="255">
+            </div>
+            <div class="form-group col-sm col-xs-16">
+                <label for="Form-field-Item-last_name">Last Name</label>
+                <input type="text" name="DoctoralDissertation[meta_data][author_last_name]" value="{{ formWidget.model.meta_data.author_last_name }}"
+                    placeholder="Author Last Name" class="form-control" maxlength="255">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md col-xs-16">
+                <label>University </label>
+                <input type="text" name="DoctoralDissertation[meta_data][author_university]" value="{{ formWidget.model.meta_data.author_university }}"
+                    placeholder="University where thesis was submitted" class="form-control" maxlength="255">
+
+            </div>
+            <div class="form-group col-md col-xs-16">
+                <label>Institute or Department</label>
+                <input type="text" name="DoctoralDissertation[meta_data][author_department]" value="{{ formWidget.model.meta_data.author_department }}"
+                    placeholder="University Department or Institute where thesis was submitted" class="form-control"
+                    maxlength="255">
+
+            </div>
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- section about -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">About</h3>
+    <div class="row">
+        {{ formWidget.renderField('abstract')|raw }}
+        {{ formWidget.renderField('original_abstract')|raw }}
+    </div>
+    <div class="row">
+        {{ formWidget.renderField('year')|raw }}
+        {{ formWidget.renderField('total_number_of_pages')|raw }}
+        {{ formWidget.renderField('url')|raw }}
+    </div>
+</div>
+<!-- end section about -->
+
+<!-- section supervisors -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">Supervisors</h3>
+
+    <div class="cm-supervisors-holder">
+
+            {% set loopCount = formWidget.model.meta_data.supervisors|length ? formWidget.model.meta_data.supervisors|length - 1 : 0 %}
+
+            {% for i in 0..loopCount %}
+            {% set supervisorData = formWidget.model.meta_data.supervisors[i] %}
+
+            <div class="row supervisor-row">
+                <div class="form-group col-sm col-xs-16">
+                    <label>Name</label>
+                    <input type="text" name="DoctoralDissertation[meta_data][supervisors][0][name]" value="{{ supervisorData.name }}"
+                        placeholder="Supervisor Name" class="form-control" maxlength="255">
+        
+                </div>
+                <div class="form-group col-sm col-xs-16">
+                    <label>University</label>
+                    <input type="text" name="DoctoralDissertation[meta_data][supervisors][0][university]" value="{{ supervisorData.university }}"
+                        placeholder="Supervisor University" class="form-control" maxlength="255">
+        
+                </div>
+                <div class="form-group col-md-1 col-sm-2 col-xs-4 text-right"> <label class="d-none d-sm-block">&nbsp;</label> <button type="button" class="btn btn-author-remove pb-4"> <i class="far fa-times-circle"></i> <span class="d-inline-block d-sm-none">Remove Supervisor</span> </button> 
+                </div>
+            </div>
+
+            {% endfor %}
+    </div>
+    
+
+    <div class="row">
+            <div class="form-group col">
+                <button type="button" class="btn btn-supervisor-add" data-type="supervisor">
+                    <i class="far fa-plus-circle"></i>
+                    Supervisor
+                </button>
+            </div>
+            <div class="col-1"></div>
+    
+        </div>
+
+
+
+</div>

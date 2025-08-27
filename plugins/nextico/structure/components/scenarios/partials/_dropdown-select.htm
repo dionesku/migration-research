@@ -1,0 +1,41 @@
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class="col-sm col-xs-16">
+        <h3 class="cm-section-title">{{ label }} 
+
+            {% if tooltip %}
+            <i class="fa fa-question-circle"     
+                data-toggle="tooltip" 
+                data-placement="top" 
+                title="{{ tooltip }}"></i>
+    
+            {% endif %}
+        </h3>
+
+        <div class="scenarios-form-fields-list-holder">
+            <div class="form-check">
+                
+                <select
+                    name="{{ name }}[]"
+                    multiple="multiple"
+                    class="form-control scenarios-filter-selectize"
+                    placeholder="Click to select...">
+
+                    {% for k, v in options %}
+
+                    {% if ((v.label and v.label != 'NA') or (not v.label and v != 'NA')) and chartsData.aggregations[name][k] %}
+                    <option 
+                        {{ (k in selectedOptions and chartsData.aggregations[name][k] ? 'selected' : '' ) }}
+                        value="{{ k }}">{{ v.label ? v.label : v }} 
+                        ({{ chartsData.aggregations[name][k] }})</option>
+                    {% endif %}
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>

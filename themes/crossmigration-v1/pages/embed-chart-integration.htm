@@ -1,0 +1,13 @@
+title = "Embed chart Integration"
+url = "/embed-chart-integration/:chart_type/:taxonomy_id"
+layout = "blank"
+is_hidden = 0
+
+[search]
+taxonomy_id = "{{ :taxonomy_id }}"
+modelClass = "Nextico\Structure\Models\IntegrationTaxonomy"
+perPage = 100
+esIndex = "items"
+showOnlyStats = 1
+==
+{% component 'search' %}

@@ -1,0 +1,10 @@
+name: DataSets
+form: $/nextico/structure/models/dataset/fields.yaml
+modelClass: Nextico\Structure\Models\DataSet
+defaultRedirect: nextico/structure/datasets
+create:
+    redirect: 'nextico/structure/datasets/update/:id'
+    redirectClose: nextico/structure/datasets
+update:
+    redirect: nextico/structure/datasets
+    redirectClose: nextico/structure/datasets

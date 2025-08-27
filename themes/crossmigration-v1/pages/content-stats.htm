@@ -1,0 +1,37 @@
+title = "Content Stats"
+url = "/content-stats/:forceRefresh?"
+layout = "dark-subheader-sidebar"
+description = "This page provides analytics on the numbers behind the database. See how research is distributed across years, item-types, taxonomy topics, publications, and countries of authorship. It’s a useful tool for getting a snapshot of the field as a whole or a sub-field within it!"
+is_hidden = 0
+
+[contentStats]
+perPage = 500
+esIndex = "items"
+showOnlyStats = 0
+
+[search]
+perPage = 100
+esIndex = "items"
+showOnlyStats = 1
+==
+<?php
+use Illuminate\Support\Facades\Cache;
+use Nextico\Structure\Models\ItemBase as ItemBaseModel;
+use Nextico\Crawler\Models\ItemIndexData as ItemIndexDataModel;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
+use October\Rain\Database\Collection;
+use Nextico\Crawler\Controllers\Crawlers as CrawlersController;
+use Nextico\Crawler\Models\Crawler as CrawlerModel;
+use Nextico\Structure\Classes\Search as SearchClass;
+use Nextico\Structure\Models\Expert as ExpertModel;
+
+function onStart() {
+
+
+
+}
+?>
+==
+{% component 'contentStats' %}
+{% component 'search' %}

@@ -1,0 +1,10 @@
+name: Keywords
+form: $/nextico/structure/models/keyword/fields.yaml
+modelClass: Nextico\Structure\Models\Keyword
+defaultRedirect: nextico/structure/keywords
+create:
+    redirect: 'nextico/structure/keywords/update/:id'
+    redirectClose: nextico/structure/keywords
+update:
+    redirect: nextico/structure/keywords
+    redirectClose: nextico/structure/keywords

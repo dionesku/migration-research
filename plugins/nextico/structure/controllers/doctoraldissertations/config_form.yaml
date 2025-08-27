@@ -1,0 +1,10 @@
+name: DoctoralDissertations
+form: $/nextico/structure/models/doctoraldissertation/fields.yaml
+modelClass: Nextico\Structure\Models\DoctoralDissertation
+defaultRedirect: nextico/structure/doctoraldissertations
+create:
+    redirect: 'nextico/structure/doctoraldissertations/update/:id'
+    redirectClose: nextico/structure/doctoraldissertations
+update:
+    redirect: nextico/structure/doctoraldissertations
+    redirectClose: nextico/structure/doctoraldissertations

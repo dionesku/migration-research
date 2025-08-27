@@ -1,0 +1,90 @@
+{% set selectedTaxonomies = inputParams.selectedTaxonomies %}
+
+{% partial __SELF__ ~ '::_filter-buttons.htm' %}
+
+<!-- TOPICS -->
+
+{% for k, v in __SELF__.taxonomiesTree[1] %}    
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class=" col-sm col-xs-16">
+        <h3 class="cm-section-title topic-group-title">{{ str_words(v.title, 2)|lower }}</h3>
+        
+        <select name="taxonomies[]"  multiple="multiple" class="form-control cm-select-item-topics" placeholder="Click to select...">
+
+            
+            {% for kk, vv in v.children %}
+
+            <optgroup label="{{ vv.title }}">
+
+                {% for kkk, vvv in vv.children %}
+
+                <option {{ ( selectedTaxonomies[vvv.id] is defined ? 'selected' : '' ) }} 
+                    value="{{ vvv.id }}">{{ vvv.title }}
+                </option>
+
+                {% endfor %}
+
+
+            </optgroup>
+
+            {% endfor %}
+            
+        </select>
+    </div>
+</div>
+{% endfor %}
+
+
+<!-- taxonomy others -->
+
+{% for x in 2..4 %}
+{% for k, v in __SELF__.taxonomiesTree[x] %}
+
+<div class="cm-form-section-sidebar selectize-select-holder">
+    <div class="col-sm col-xs-16">
+        <h3 class="cm-section-title">{{ v.title }}</h3>
+
+        <select name="taxonomies[]" id="Form-field-Item-topics-{{ v.id }}" multiple="multiple" class="form-control cm-select-item-topics"
+            placeholder="Click to select...">
+
+            {% for kk, vv in v.children %}
+
+            <optgroup label="{{ vv.title }}">
+
+                {% for kkk, vvv in vv.children %}
+
+                <option {{ (selectedTaxonomies[vvv.id] is defined ? 'selected' : '' ) }} 
+                    value="{{ vvv.id }}">{{ vvv.title }}
+                </option>
+
+                {% endfor %}
+
+            </optgroup>
+
+            {% endfor %}
+
+
+        </select>
+
+    </div>
+</div>
+
+{% endfor %}
+{% endfor %}
+
+{% if selectedTaxonomy %}
+<input type="hidden" name="taxonomies[]" value="{{ selectedTaxonomy.id }}">
+{% endif %}
+
+
+{% partial __SELF__ ~ '::_filter-buttons.htm' %}
+
+<script>
+
+    // only trigger on ajax reload, when we already have jquery and everything else in place 
+    if(typeof jQuery !== 'undefined' && typeof initSearchFormSelectizeDropdowns !== 'undefined') {
+            initSearchFormSelectizeDropdowns();
+            console.log('searchFormInitialized');
+    }
+
+</script>

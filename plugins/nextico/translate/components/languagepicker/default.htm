@@ -1,0 +1,14 @@
+<div class="cm-dropdown-selector language-selector position-relative text-left">
+    <a class="nav-link cm-dropdown-toggle" href="#" id="language-dropdown-toggle" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span class="item-position">{{ locales[activeLocale] }}</span>
+    </a>
+    <ul class="dropdown-menu cm-dropdown-menu" aria-labelledby="language-dropdown-toggle">
+        {% for code, name in locales %}
+        <li class="c-dropdown-item">
+            <a class="nav-link" href="{{ url(__SELF__.getRedirectLocalePageUrl(code)) }}">
+                <span class="item-position">{{ name|_ }}</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>

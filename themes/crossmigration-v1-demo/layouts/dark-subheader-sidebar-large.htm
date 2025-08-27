@@ -1,0 +1,122 @@
+description = "Default layout with Sidebar Large"
+
+[session]
+security = "all"
+redirect = "search"
+==
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{ this.page.title }}</title>
+        <meta name="description" content="{{ this.page.meta_description }}">
+        <meta name="title" content="{{ this.page.meta_title }}">
+        <meta name="author" content="CrossMigration">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        {% partial '_head' %}
+
+    </head>
+    <body id="page-body" class="bg-primary">
+
+
+        <div class="cm-header bg-primary">
+            <div class="container-fluid">
+                
+                {% if selectedTaxonomy or isSearchList %}
+                    {% set logoClasses = 'col-md-11 col-10' %}
+                    {% set userClasses = 'col-md-3 col-6' %}
+                {% else %}
+                    {% set logoClasses = 'col-lg-8 col-md-7 col-10' %}
+                    {% set userClasses = 'col-lg-3 col-md-3 col-6' %}
+                {% endif %}
+                
+
+                <div class="row justify-content-center">
+                    <div class="{{ logoClasses }}">
+
+                        <nav class="navbar navbar-expand-lg navbar-dark navbar-header-cm">
+
+                            <a class="navbar-brand" href="{{ 'home'|page }}">CrossMigration</a>
+                        </nav>
+
+                    </div>
+                    
+                    <div class="{{ userClasses }} text-right py-5">
+                        {% if user %}
+                        <a class="btn btn-primary" href="#sing-out" data-request="onLogout" data-request-data="redirect: '/login'">Sign Out</a>
+                        {% else %}
+                            <a class="btn btn-primary" href="/login">Sign In</a>
+                        {% endif %}
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Content -->
+        <section id="layout-content">     
+
+            {% flash %}
+            <p
+                data-control="flash-message"
+                class="flash-message fade {{ type }}"
+                data-interval="5">
+                {{ message }}
+            </p>
+            {% endflash %}
+
+
+            {% if placeholder('darksubheader') %}
+            
+            <div class="bg-dark text-light pt-5 pb-3 subheader darksubheader">
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-11 col-md-10 col">
+                            <div class="row">
+                                <div class="col-lg-10 col-md-12 col">
+                                    {% placeholder darksubheader %}                            
+                                </div>
+                            </div>
+                        </div>
+                    <div class="col-lg-3 col-md-4"></div>
+                    
+                </div>
+
+            </div>
+            
+            
+            
+
+            
+
+            {% endif %}
+
+            <div class="bg-light">
+                <div class="container-fluid py-5">
+                    <div class="row justify-content-center">
+
+                        <div class="col-lg-11 col-md-10">
+                            {% page %}
+                        </div>
+
+                        <div class="col-lg-3 col-md-4">
+
+
+                            {% placeholder sidebar %}
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </section>
+
+        {% partial '_footer' %}
+
+    </body>
+</html>

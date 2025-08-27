@@ -1,0 +1,77 @@
+description = "Default layout"
+
+[session]
+security = "all"
+redirect = "search"
+==
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{ this.page.title }}</title>
+        <meta name="description" content="{{ this.page.meta_description }}">
+        <meta name="title" content="{{ this.page.meta_title }}">
+        <meta name="author" content="CrossMigration">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        {% partial '_head' %}
+
+    </head>
+    <body id="page-body" class="bg-primary {{ body_classes }}">
+
+        {% partial '_header' %}
+
+
+        <!-- Content -->
+        <section id="layout-content">     
+
+            {% flash %}
+            <p
+                data-control="flash-message"
+                class="flash-message fade {{ type }}"
+                data-interval="5">
+                {{ message }}
+            </p>
+            {% endflash %}
+
+
+            {% if placeholder('darksubheader') %}
+
+            <div class="bg-dark text-light pt-5 pb-3 subheader darksubheader">
+
+                    <div class="container">
+                            <div class="row justify-content-left">
+            
+                                <div class="col-16 col-sm-10 col-md-10 col-lg-12">
+                                    {% placeholder darksubheader %}
+                                </div>
+            
+            
+            
+            
+                            </div>
+                        </div>
+
+            </div>
+
+            {% endif %}
+
+            <div class="bg-light">
+                <div class="container py-5">
+                    <div class="row justify-content-left">
+
+                        <div class="col-16">
+                            {% page %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+
+        </section>
+
+        {% partial '_footer' %}
+
+    </body>
+</html>

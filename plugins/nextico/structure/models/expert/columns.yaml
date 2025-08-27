@@ -1,0 +1,73 @@
+columns:
+    id:
+        label: ID
+        type: number
+        searchable: true
+        sortable: true
+        width: 80px
+    
+    first_name:
+        label: 'nextico.structure::lang.first_name'
+        type: text
+        searchable: true
+        sortable: true
+    last_name:
+        label: 'nextico.structure::lang.last_name'
+        type: text
+        searchable: true
+        sortable: true
+    city:
+        label: 'nextico.structure::lang.city'
+        type: text
+        searchable: true
+        sortable: true
+    country:
+        label: 'nextico.structure::lang.country'
+        type: text
+        searchable: true
+        sortable: true
+    current_employer:
+        label: 'nextico.structure::lang.current_employer'
+        type: text
+        searchable: true
+        sortable: true
+    function:
+        label: 'nextico.structure::lang.function'
+        type: text
+        searchable: true
+        sortable: true
+    discipline:
+        label: 'nextico.structure::lang.discipline'
+        type: text
+        searchable: true
+        sortable: true
+
+    imiscoe_email:
+        label: 'IMICSCOE Email'
+        type: text
+        searchable: true
+        sortable: true
+
+    user_id: 
+        label: User Account
+        align: center
+        type: partial 
+        path: ~/plugins/nextico/structure/models/expert/_user-account-link.htm 
+
+    public:
+        label: 'Public'
+        type: switch
+        searchable: false
+        sortable: true
+
+    accept_email_contact:
+        label: 'Accept Email'
+        type: switch
+        searchable: false
+        sortable: true
+
+    accept_feature_on_other_platforms:
+        label: 'Featur on other'
+        type: switch
+        searchable: false
+        sortable: true

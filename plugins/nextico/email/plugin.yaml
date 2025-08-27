@@ -1,0 +1,6 @@
+plugin:
+    name: 'nextico.email::lang.plugin.name'
+    description: 'nextico.email::lang.plugin.description'
+    author: Nextico
+    icon: oc-icon-envelope
+    homepage: ''

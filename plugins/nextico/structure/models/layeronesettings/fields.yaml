@@ -1,0 +1,8 @@
+fields:
+
+  layer_one_advanced_search:
+    label: 'nextico.structure::lang.layer_one_advanced_search_query'
+    span: full
+    type: textarea
+    placeholder: 'Layer 1 Advanced Search Query'
+    cssClass: 'col-sm col-xs-16'

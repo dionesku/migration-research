@@ -1,0 +1,12 @@
+list: $/nextico/resoma/models/category/columns.yaml
+modelClass: Nextico\Resoma\Models\Category
+title: Categories
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'nextico/resoma/categories/update/:id'

@@ -1,0 +1,16 @@
+list: $/nextico/structure/models/taxonomy/columns.yaml
+modelClass: Nextico\Structure\Models\Taxonomy
+title: Taxonomies
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: false
+recordsPerPage: 200
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'nextico/structure/taxonomies/update/:id'
+
+# Show tree
+showTree: true
+treeExpanded: true

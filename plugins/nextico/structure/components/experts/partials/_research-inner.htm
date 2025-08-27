@@ -1,0 +1,39 @@
+{% if isCurrentUserProfile and esClaimedItemsWithoutTaxonomies is not empty %}
+<div class="alert alert-warning mb-5">
+    <h5 style="color: #000; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px dashed #999090;">You have
+        items without taxonomy associations</h5>
+    <p class="mb-0">You can click &quot;Edit Item&quot; and manually set the topics for each research item.</p>
+
+    <!-- <button
+            class="btn btn-blue ml-0" 
+            type="button" 
+            data-request="{{ __SELF__ }}::onApplyAutomaticTaxonomyOwnItems">
+            Try Automatic Taxonomisation
+        </button> -->
+</div>
+{% endif %}
+
+<div id="expert-profile-research-holder">
+
+
+    {% if claimedItems is not empty %}
+
+    {% endif %}
+
+    {% set counter = 1 %}
+
+    {% for itemRaw in claimedItems %}
+    {% set item = itemRaw._source %}
+
+    {% set itemType = __SELF__.getTypeById(item.type) %}
+    {% partial '@_item-card' item=item counter=counter itemType=itemType %}
+    {% set counter = counter + 1 %}
+
+    {% else %}
+
+    <h5>No Items Found!</h5>
+    <p>This profile doesn't have any research items associated yet!</p>
+
+    {% endfor %}
+
+</div>

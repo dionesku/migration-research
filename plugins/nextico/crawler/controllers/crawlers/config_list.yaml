@@ -1,0 +1,14 @@
+list: $/nextico/crawler/models/crawler/columns.yaml
+modelClass: Nextico\Crawler\Models\Crawler
+title: Crawlers
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'nextico/crawler/crawlers/update/:id'
+
+filter: config_filter.yaml

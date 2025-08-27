@@ -1,0 +1,33 @@
+<div class="container mb-5">
+    <div class="row masonry-holder">
+
+        {% for item in __SELF__.items %}
+
+
+        {% if loop.last and cycle(['odd', 'even'], loop.index) == 'even'  %}
+        {% set colClass = 'col-16' %}
+        {% else %}
+        {% set colClass = 'col-16 col-md-8 mb-4' %}
+        {% endif %}
+
+        <div class="{{ colClass }} masonry-item }}">
+
+            <div class="youtube-video-holder">
+                <iframe width="100%" height="100%" style="min-height: 300px;" src="{{ youtubeEmbedCodeFromWatchUrl(item.video_url) }}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <h3 class="post-list-item-title">
+                <a href="{{ item.video_url}}" target="_blank">{{ item.title }}</a>
+            </h3>
+
+            <div class="post-list-item-body d-inline">The Migration Research Hub is&nbsp;the&nbsp;tool for getting an overview of knowledge on migration. From journal articles to projects to datasets, all types of research are indexed and handily categorised according to th...</div>
+
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+

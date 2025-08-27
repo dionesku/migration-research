@@ -1,0 +1,353 @@
+
+<table>
+    <thead>
+        <tr>
+            <th>Total Results: </th>
+            <th>{{ totalResults }}</th>
+        </tr>
+        
+    </thead>
+    <tbody>
+        <tr>
+            <td>Query: </td>
+            <td>
+                {{ inputParams.query }}
+            </td>
+            
+        </tr>
+        <tr>
+            <td>Selected Types: </td>
+            <td>
+                {{ selectedTypes|join("\n")|nl2br }}
+            </td>
+        </tr>
+        <tr>
+            <td>Selected Years: </td>
+            <td>
+                {{ selectedYears|join("\n")|nl2br }}
+            </td>
+        </tr>
+        <tr>
+            <td>Selected Publishers: </td>
+            <td>
+                {{ selectedPublishers|join("\n")|nl2br }}
+            </td>
+        </tr>
+        <tr>
+            <td>Selected Publications: </td>
+            <td>
+                {{ selectedPublications|join("\n")|nl2br }}
+            </td>
+        </tr>
+        <tr>
+            <td>Selected Topics: </td>
+            <td>
+                {{ selectedTaxonomies|join("\n")|nl2br }}
+            </td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+
+
+
+
+        <tr>
+            <td>Filter Group</td>
+            <td>Stats</td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td>Type</td>
+            <td></td>
+        </tr>
+
+        {% for id, cnt in aggregations.types %}
+        <tr>
+            <td>
+                {{ types[id] }}
+            </td>
+            <td>{{ cnt }}</td>
+        </tr>
+        {% endfor %}
+
+
+
+
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Year</td>
+            <td></td>
+        </tr>
+        {% for year, cnt in aggregations.years %}
+        <tr>
+            <td>
+                {{ year }}
+            </td>
+            <td>{{ cnt }}</td>
+        </tr>
+        {% endfor %}
+
+
+
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Publisher</td>
+            <td></td>
+        </tr>
+        {% for id, cnt in aggregations.publishers %}
+        {% if publishers[id].name is not empty %}
+        <tr>
+            <td>
+                {{ publishers[id].name }}
+            </td>
+            <td>{{ cnt }}</td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+
+
+
+        <tr>
+                <td></td>
+                <td></td>
+            </tr>
+        <tr>
+                <td></td>
+                <td></td>
+            </tr>
+        <tr>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Publication</td>
+                <td></td>
+            </tr>
+            {% for id, cnt in aggregations.publications %}
+            {% if publications[id].name is not empty %}
+            <tr>
+                <td>
+                    {{ publications[id].name }}
+                </td>
+                <td>{{ cnt }}</td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+
+
+            <tr>
+                <td></td>
+                <td></td>
+            </tr>
+        <tr>
+                <td></td>
+                <td></td>
+            </tr>
+        <tr>
+                <td></td>
+                <td></td>
+            </tr>
+
+
+            {% if tree[1] %}
+            <tr>
+                <td>Topics</td>
+                <td></td>
+                <td colspan="3"></td>
+                <td></td>
+            </tr>
+    
+            {% for k, v in tree[1] %}
+            
+            {% if aggregations.taxonomies[v.id] is defined %}
+            <tr>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>{{ v.title }}</strong>
+                </td>
+                <td>
+                    {{ aggregations.taxonomies[v.id] }}
+                </td>
+                <td>
+                    {{ v.title }}
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+    
+            </tr>
+            {% endif %}
+    
+            {% for kk, vv in v.children  %}
+    
+            {% if aggregations.taxonomies[vv.id] is defined %}
+            <tr>
+                <td>
+                    <strong>{{ vv.title }}</strong>
+                </td>
+                <td>
+                    {{ aggregations.taxonomies[vv.id] }}
+                </td>
+                <td></td>
+                <td>{{ vv.title }} </td>
+                <td></td>
+                <td></td>
+    
+            </tr>
+            {% endif %}
+    
+            {% for kkk, vvv in vv.children  %}
+    
+            {% if aggregations.taxonomies[vvv.id] is defined %}
+            <tr>
+                <td>
+                    {{ vvv.title }}
+                </td>
+                <td>
+                    {{ aggregations.taxonomies[vvv.id] }}
+                </td>
+                <td></td>
+                <td></td>
+                <td>{{ vvv.title }}</td>
+                <td></td>
+    
+            </tr>
+            {% endif %}
+    
+    
+            {% endfor %}
+    
+            {% endfor %}
+    
+            {% endfor %}
+    
+    
+            {% endif %}
+    
+    
+    
+            {% for x in 2..4 %}
+    
+            {% for k, v in tree[x] %}
+
+            <tr>
+                <td></td>
+                <td></td>
+            </tr>
+    
+            <tr>
+                <td>{{ v.title }}</td>
+                <td></td>
+                <td colspan="3"></td>
+                <td></td>
+            </tr>
+    
+            
+            {% if aggregations.taxonomies[v.id] is defined %}
+            <tr>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                    <td>
+                        <strong>{{ v.title }}</strong>
+                    </td>
+                    <td>
+                        {{ aggregations.taxonomies[v.id] }}
+                    </td>
+                    <td>{{ v.title }}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+        
+                </tr>
+                {% endif %}
+    
+            {% for kk, vv in v.children  %}
+    
+            {% if aggregations.taxonomies[vv.id] is defined %}
+            <tr>
+                <td>
+                    <strong>{{ vv.title }}</strong>
+                </td>
+                <td>
+                    {{ aggregations.taxonomies[vv.id] }}
+                </td>
+                <td></td>
+                <td>{{ vv.title }} </td>
+                <td></td>
+                <td></td>
+            </tr>
+            {% endif %}
+    
+            {% for kkk, vvv in vv.children  %}
+    
+            {% if aggregations.taxonomies[vvv.id] is defined %}
+            <tr>
+                <td>
+                    {{ vvv.title }}
+                </td>
+                <td>
+                    {{ aggregations.taxonomies[vvv.id] }}
+                </td>
+                <td></td>
+                <td></td>
+                <td>{{ vvv.title }}</td>
+                <td></td>
+    
+            </tr>
+            {% endif %}
+    
+    
+            {% endfor %}
+    
+            {% endfor %}
+    
+            {% endfor %}
+            {% endfor %}
+
+
+
+    </tbody>
+</table>

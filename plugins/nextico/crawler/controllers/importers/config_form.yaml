@@ -1,0 +1,10 @@
+name: Importers
+form: $/nextico/crawler/models/importer/fields.yaml
+modelClass: Nextico\Crawler\Models\Importer
+defaultRedirect: nextico/crawler/importers
+create:
+    redirect: 'nextico/crawler/importers/update/:id'
+    redirectClose: nextico/crawler/importers
+update:
+    redirect: nextico/crawler/importers
+    redirectClose: nextico/crawler/importers

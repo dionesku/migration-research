@@ -1,0 +1,21 @@
+
+.taxonomy-export-link {
+    position: relative;
+    vertical-align: top;
+    display: inline-block;
+    line-height: 22px;
+    cursor: pointer;
+
+    i {
+        font-size: 0.6em;
+        color: #00ade8;
+    }
+
+    span {
+        display: none;
+    }
+}
+
+h2 .taxonomy-export-link {
+    margin-top: -2px;
+}

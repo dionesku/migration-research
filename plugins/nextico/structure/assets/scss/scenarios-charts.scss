@@ -1,0 +1,28 @@
+.scenarios-chart-holder-outer {
+    border: 1px solid #e0e9ec;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+.scenarios-chart-holder {
+    min-height: 500px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+svg text {
+    font-family: 'montserrat', sans-serif;
+    font-size: 14px;
+}
+g.tick text {
+    font-size: 11px;
+}
+.cm-section-title {
+    position: relative;
+    padding-right: 30px;
+
+    i {
+        position: absolute;
+        right: 0;
+        top: 1px;
+        font-size: 16px;
+    }
+}

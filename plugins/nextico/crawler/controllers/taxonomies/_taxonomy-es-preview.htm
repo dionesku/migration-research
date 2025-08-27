@@ -1,0 +1,60 @@
+<h2 style="margin: 0 auto 6px; padding: 0 0 6px;"><?= $this->title ?> Articles</h2>
+<h4 style="margin: 0 auto 10px; padding: 0 0 10px;">Showing top <?= count($this->articles['hits']['hits']); ?> out of <?= $this->articles['hits']['total']; ?> results</h4>
+
+<div style="max-height: 400px; overflow: auto;">
+    <div class="control-list">
+        <table class="table data" data-control="rowlink">
+            <thead>
+                <tr>
+                    <th class="list-checkbox">
+            <div class="checkbox custom-checkbox nolabel">
+                <input type="checkbox" id="checkboxAll" />
+                <label for="checkboxAll"></label>
+            </div>
+            </th>
+            <th class=""><span>Article</span></th>
+            <th ><span>Score</span></th>
+            <th><span>Open Original</span></th>
+            </tr>
+            </thead>
+            <tbody>
+
+                <?php $articleCounter = 1; ?>
+                <?php foreach($this->articles['hits']['hits'] as $article): ?>   
+                <?php $articleSource = $article['_source']; ?>
+                <?php $articleHref = $articleSource['href']; ?>
+
+                <tr>
+                    <td class="list-checkbox nolink">
+                        <div class="checkbox custom-checkbox nolabel">
+                            <input id="article_<?= $articleCounter ?>" type="checkbox" />
+                            <label for="article_<?= $articleCounter ?>">Check</label>
+                        </div>
+                    </td>
+
+                    <td class="nolink">
+                        <h4 style="margin: 0 auto 4px; font-weight: bold;"><?= $articleSource['title']; ?></h4>
+                        <p><?= $articleSource['abstract_text']; ?></p>
+                    </td>
+                    <td class="nolink">
+                        <p><?= $article['_score'] ?></p>
+                    </td>
+                    <td class="nolink">
+
+                        <a href="<?= $articleHref ?>" target="_blank" class="btn btn-primary oc-icon-link">
+                            Open Article
+                        </a>
+                    </td>
+                </tr>
+
+                <?php $articleCounter++; ?>
+                <?php endforeach; ?>
+
+                </body>
+        </table>
+        <div class="list-footer">
+
+        </div>
+    </div>
+</div>
+

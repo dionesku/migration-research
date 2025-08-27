@@ -1,0 +1,30 @@
+{% if __SELF__.items is not empty %}
+<h2 class="cm-tab-title">Resources</h2>
+<ul class="card-columns issue-briefs-list">
+    {% for item in __SELF__.items %}
+
+    <li class="card issue-briefs-list-item">
+        <h4>
+            {% if item.attachment.path %}
+            <a href="{{ item.attachment.path }}" target="_blank">{{ item.title }}</a>
+            {% elseif item.external_link is not empty %}
+            <a href="{{ item.external_link }}" target="_blank">{{ item.title }}</a>
+            {% else %}
+            {{ item.title }}
+            {% endif %}
+
+        </h4>
+        <p>
+            {% if item.authors is not empty %}
+                <strong>Authors: </strong> {{ item.authors }}
+            {% endif %}
+        </p>
+        <div class="post-list-item-body d-inline">{{item.description|strip_tags|truncate(220)}}</div>
+
+    </li>
+
+    {% endfor %}
+</ul>
+
+
+{% endif %}

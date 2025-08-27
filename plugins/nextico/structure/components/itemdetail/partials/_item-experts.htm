@@ -1,0 +1,52 @@
+{% if __SELF__.item.users|length %}
+<div style="margin-top: 40px; padding-top: 40px; border-top: 3px solid #00ade8; ">
+
+    <h3 class="cm-tab-title" style="font-size: 32px;">Experts</h3>
+
+    {% set counter = 1 %}
+
+    {% for user in __SELF__.item.users %}
+
+    {% set expert = user.expertProfile %}
+
+    <div class="cm-list-item expert-list-item" style="border-bottom: 1px solid #e0e9ec; overflow: hidden; padding-bottom: 10px;">
+
+            <a href="{{ expert.profileUrl }}">
+
+                {% if expert.avatar %}
+
+                <img src="{{ expert.avatar.getThumb(156, 156, { mode : 'crop' } ) }}" class="avatar-image" alt="{{ expert.last_name }}, {{ expert.first_name }} {{ expert.middle_name
+                }}" >
+                {% else %}
+                <img src="{{ 'assets/images/avatar-1-large.png'|theme }}" class="avatar-image" alt="{{ expert.last_name }}, {{ expert.first_name }} {{ expert.middle_name
+                }}" >
+                {% endif %}
+                
+                
+
+
+            </a>
+        <h2 class="cm-section-title item-title-holder expert-name-holder">
+            <a href="{{ expert.profileUrl }}">{{ expert.first_name }} {{ expert.middle_name }} {{ expert.last_name }}</a>
+        </h2>
+        {% if expert.url %}
+        <div>
+            <a href="{{ expert.url }}" target="_blank">{{ expert.url|truncate(45) }}</a>
+        </div>
+        {% endif %}
+
+        <span class="cm-list-item-counter">{{ counter }}</span>
+
+        {% if expert.country %}
+        <span class="cm-list-item-type-name">{{ expert.country }}</span>
+        {% endif %}
+    </div>
+
+    {% set counter = counter + 1 %}
+
+    {% endfor %}
+
+
+</div>
+
+{% endif %}

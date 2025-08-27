@@ -1,0 +1,20 @@
+title = "Briefs on Methodological, Ethical and Epistemological Issues"
+url = "/methodological-issue-briefs"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[ContentItemsList]
+type = 1
+==
+{% put darksubheader %}
+<section class="dark-subheader-section mb-5">
+    <div class="folder-element">
+        <h1 class="extra-large text-primary">{{ this.page.title }}</h1>
+    </div>
+    <p>
+       The Methods & Ethics Briefs reflect on a range of methodological, ethical and epistemological questions in migration research, drawing both on concrete issues encountered in individual projects and wider topics in the field. Prepared in response to a call for papers, the briefs on methodological issues complement CrossMigration’s knowledge accumulation reports.
+    </p>
+</section>
+{% endput %}
+
+{% component 'ContentItemsList' %}

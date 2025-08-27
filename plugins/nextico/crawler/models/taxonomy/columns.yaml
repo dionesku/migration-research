@@ -1,0 +1,14 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 80px
+    title:
+        label: 'nextico.crawler::lang.title'
+        type: text
+        searchable: true
+        sortable: true
+    parent_id:
+        label: 'nextico.crawler::lang.parent'
+        type: text

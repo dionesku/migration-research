@@ -1,0 +1,43 @@
+{% set counter = resultsStart %}
+
+{% for expert in experts %}
+
+<div class="cm-list-item expert-list-item">
+
+        <a href="{{ expert.profileUrl }}">{% partial __SELF__ ~ '::_avatar-image' expert=expert %}</a>
+    <h2 class="cm-section-title item-title-holder expert-name-holder">
+        <a href="{{ expert.profileUrl }}">{{ expert.first_name }} {{ expert.middle_name }} {{ expert.last_name }}</a>
+    </h2>
+    {% if expert.url %}
+    <div>
+        <a href="{{ expert.url }}" target="_blank">{{ expert.url|truncate(45) }}</a>
+    </div>
+    {% endif %}
+
+    {% if expert.biography %}
+    <div class="expert-bio-holder">
+        {{ expert.biography|truncate(300, true) }}
+    </div>
+    {% endif %}
+
+
+    <div class="view-more-link-holder">
+        <a href="{{ expert.profileUrl }}">View Profile &raquo;</a>
+    </div>
+
+    <span class="cm-list-item-counter">{{ counter }}</span>
+
+    {% if expert.currentCountry %}
+    <span class="cm-list-item-type-name">{{ expert.currentCountry }}</span>
+    {% endif %}
+</div>
+
+{% set counter = counter + 1 %}
+
+{% else %}
+
+<h3>No Results Found</h3>
+<p>We couldn't find any results for the selected query and filters! <br>Please change the parameters of your search and
+    try again.</p>
+
+{% endfor %}

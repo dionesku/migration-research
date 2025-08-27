@@ -1,0 +1,31 @@
+<script>
+
+    var selectedTypeVariableConfig = {{ selectedTypeVariableConfig|json_encode()|raw }};
+    var scenariosViolinData = {{ chartsData.scenarios_data_raw|json_encode()|raw }};
+    var scenariosMinValue = {{ chartsData.scenarios_min_value }};
+    var scenariosMaxValue = {{ chartsData.scenarios_max_value }};
+    var scenariosList = {{ chartsData.scenarios_list|json_encode()|raw }};
+    var scenariosConfig = {{ chartsData.scenarios_config|json_encode()|raw }};
+    var scenariosBarsData = {{ chartsData.scenarios_medians|json_encode()|raw }};
+
+    var scenariosBarsOptions = {
+        'category': 'scenario', 
+        'mediansMin': {{ chartsData.scenarios_medians_min_value }},
+        'mediansMax': {{ chartsData.scenarios_medians_max_value }}, 
+        'scenariosConfig': {{ chartsData.scenarios_config|json_encode()|raw }}
+    };
+
+    if(typeof jQuery !== 'undefined') 
+    {
+        if(typeof initViolinChart !== 'undefined') 
+        {
+            initViolinChart(scenariosViolinData, scenariosMinValue, scenariosMaxValue, scenariosList, scenariosConfig);
+        }
+
+        if(typeof initColumnChart !== 'undefined') 
+        {
+            initColumnChart(scenariosBarsData, scenariosBarsOptions, selectedTypeVariableConfig)
+        }
+    }
+
+</script>

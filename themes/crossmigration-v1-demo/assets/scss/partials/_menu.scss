@@ -1,0 +1,57 @@
+@import 'variables';
+
+.main-menu {
+    font-size: 16px;
+    padding: 0;
+    margin: 0 auto 14px;
+    font-style: italic;
+
+    .nav-item {
+        display: inline-block;
+        padding: 8px 8px 8px 4px;
+        position: relative;
+
+        &::after {
+            content: "/";
+            position: absolute;
+            right: -4px;
+            top: 8px;
+        }
+    }
+    .nav-item:last-child::after {
+        display: none;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 0;
+        line-height: 1.2;
+    }
+}
+
+.user-main-menu {
+    text-align: right;
+
+    .nav-item:last-child::after {
+        display: none;
+    }
+
+    .nav-link {
+        color: $dark-gray;
+    }
+}
+
+.bg-primary .user-main-menu .nav-item::after, 
+.bg-dark .user-main-menu .nav-item::after {
+    color: $dark-gray;
+}
+
+.user-menu-username {
+    font-size: 16px;
+    margin-top: 58px;
+    margin-right: 8px;
+}
+
+@media (max-width: 992px) {
+    
+}

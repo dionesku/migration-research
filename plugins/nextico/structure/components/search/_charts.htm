@@ -1,0 +1,42 @@
+<script>
+
+    if(typeof initChartTabs !== 'undefined') {
+        initChartTabs();
+    }
+
+    //variant of column-with-rotated-series XY chart for years
+    var chart_years = {{ chart_years|json_encode()|raw }};
+    window.cmcharts = {years: chart_years};
+    if(typeof initBarChart !== "undefined") {
+        initBarChart(window.cmcharts.years);
+    }
+
+    //Variable Radius Pie Chart for document type
+    var chart_documents = {{ chart_documents|json_encode()|raw }};
+    window.cmcharts['chartDocumentsTypes'] = chart_documents;
+    if(typeof initDocumentTypeChart !== "undefined") {
+        initDocumentTypeChart(window.cmcharts.chartDocumentsTypes);
+    }
+
+    //Drill down treemap chart for Publishers
+    var chart_publishers = {{ chart_publishers|json_encode()|raw }};
+    window.cmcharts['chartPublishers'] = chart_publishers;
+    if(typeof initPublishersChart !== "undefined") {
+        initPublishersChart(window.cmcharts.chartPublishers);
+    }
+
+    //Countries map chart for geography tax items
+    var chart_geography = {{ chart_geography|json_encode()|raw }};
+    window.cmcharts['chartGeography'] = chart_geography;
+    if(typeof initGeographyChart !== "undefined") {
+        initGeographyChart(window.cmcharts.chartGeography);
+    }
+
+    //Variant of force directed chart for topic distribution
+    var chart_topics = {{ chart_topics|json_encode()|raw }};
+    window.cmcharts['chartTopics'] = chart_topics;
+    if(typeof initTopicsChart !== "undefined") {
+        initTopicsChart(window.cmcharts.chartTopics);
+    }
+
+</script>

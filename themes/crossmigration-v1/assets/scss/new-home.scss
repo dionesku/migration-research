@@ -1,0 +1,249 @@
+@import 'partials/variables';
+@import 'partials/buttons';
+
+
+.cm-page {
+
+
+    h1 {
+        margin-bottom: 24px;
+        letter-spacing: normal;
+    }
+
+
+    p {
+        letter-spacing: normal;
+        line-height: 1.3;
+
+    }
+
+    .cm-padding-b-t {
+        // padding: 7% 0 12%;
+        padding: 3% 0 7%;
+    }
+
+    .blue-white-link {
+        text-decoration: none;
+        font-size: 26px;
+        padding: 0;
+        margin-top: 8px;
+    }
+
+    .p-spacing {
+        letter-spacing: 1px;
+    }
+
+    .line-p {
+        line-height: 1.2;
+    }
+
+
+
+
+
+
+    .cm-header-footer-hub {
+        h1 {
+            font-family: $montserrat;
+            margin-bottom: 50px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .p-header-font {
+            font-family: $montserrat;
+            font-size: 26px;
+        }
+
+        .blue-white-link {
+            border-bottom: 5px solid $dark-gray;
+            font-family: $montserrat;
+
+            &:hover {
+                border-bottom: 5px solid $light-gray;
+                color: $dark-gray;
+            }
+        }
+
+        .main-menu .nav-item {
+            padding-right: 16px;
+
+            &::after {
+                content: "/";
+                position: absolute;
+                font-size: 32px;
+                font-weight: 900;
+                right: 0px;
+                top: 12px;
+            }
+        }
+    }
+
+
+
+    .cm-about {
+        .container {
+            .row {
+                .padding-t-b {
+                    h3.text-primary {
+                        font-size: 26px;
+                        line-height: 1.5;
+                        margin-bottom: 24px;
+
+                        span {
+                            border-bottom: 5px solid $light-gray;
+                        }
+                    }
+
+                }
+
+            }
+        }
+    }
+
+    .cm-database {
+
+        font-family: $montserrat;
+
+        p {
+            font-size: 20px;
+        }
+
+        .folder-element::before {
+            top: -62px;
+        }
+
+        h1 {
+            margin-bottom: 18px;
+        }
+
+        .blue-white-link {
+            border-bottom: 5px solid $dark-gray;
+
+            &:hover {
+                border-bottom: 5px solid $mid-gray;
+            }
+        }
+
+        .col-margin-b {
+            margin-bottom: 3rem;
+        }
+
+        .folder-element::before {
+            background: url(../images/svg/cm_folder_alb_grosime_02.svg) no-repeat left top;
+        }
+
+        .folder-element {
+            margin-bottom: 0;
+        }
+
+
+
+        @media (min-width: 1200px) {
+            .taxonomy-pr {
+                padding-right: 5rem;
+            }
+
+            .experts-pr {
+                padding-right: 9rem;
+            }
+        }
+
+
+    }
+
+
+    .cm-statistics-submit {
+        font-family: $montserrat;
+        font-size: 20px;
+
+        .email-contribution {
+            margin-top: 40px;
+        }
+
+        .blue-white-link {
+            border-bottom: 5px solid $dark-gray;
+
+            &:hover {
+                border-bottom: 5px solid $light-gray;
+                color: $dark-gray;
+
+            }
+        }
+    }
+
+    .cm-submit {
+        .blue-white-link:hover {
+            color: $blue;
+        }
+
+        @media (min-width: 1200px) {
+            .submit-pr {
+                padding-right: 5rem;
+            }
+
+        }
+    }
+
+
+    .cm-updates {
+        p {
+            margin-bottom: 8%;
+            font-family: $montserrat;
+        }
+    }
+
+    .cm-footer-hub {
+        .logo-footer {
+            background-image: url(../images/svg/mrh_logo-1-white-on-blue.svg);
+            height: 50px;
+            background-position: left;
+            background-repeat: no-repeat;
+            margin-bottom: 28px;
+        }
+
+        .p-montserrat {
+            font-family: $montserrat;
+            font-size: 26px;
+        }
+
+        nav {
+            margin-bottom: 1rem;
+        }
+
+        span {
+            font-size: 18px;
+            margin-right: 5rem;
+        }
+
+        .cm-padding-b-t {
+            padding-bottom: 0;
+            margin-bottom: -2rem;
+        }
+       
+
+    }
+
+    .cm-footer.bg-primary{
+        padding-top: 0;
+    }
+
+
+
+    @media (max-width: 576px) {
+        h1{
+            font-size: 40px;
+        }
+       .blue-white-link {
+            font-size: 23px;
+
+        }
+
+    }
+
+
+
+
+}

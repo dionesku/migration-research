@@ -1,0 +1,10 @@
+name: Projects
+form: $/nextico/structure/models/project/fields.yaml
+modelClass: Nextico\Structure\Models\Project
+defaultRedirect: nextico/structure/projects
+create:
+    redirect: 'nextico/structure/projects/update/:id'
+    redirectClose: nextico/structure/projects
+update:
+    redirect: nextico/structure/projects
+    redirectClose: nextico/structure/projects

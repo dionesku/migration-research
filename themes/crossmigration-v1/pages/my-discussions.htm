@@ -1,0 +1,18 @@
+title = "My Discussions"
+url = "/my-discussions"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[discussions]
+ownDiscussions = 1
+==
+{% put darksubheader %}
+<section class="dark-subheader-section mb-5">
+    <div class="folder-element">
+        <h1 class="extra-large text-primary">My discussions</h1>
+    </div>
+    <p>Below is a list of discussions which you are following or on which you have added a comment.</p>
+</section>
+{% endput %}
+
+{% component 'discussions' %}

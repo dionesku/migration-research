@@ -1,0 +1,55 @@
+title = "My Profile"
+url = "/my-profile/:action?|^edit$"
+layout = "dark-subheader-sidebar"
+description = "Page with the expert profile form to allow use to edit their expert profile"
+is_hidden = 0
+
+[expertProfileForm]
+
+[expertsList]
+
+[imageUploader]
+placeholderText = "Click or drag images to upload"
+maxSize = 20
+fileTypes = ".gif,.jpg,.jpeg,.png"
+imageWidth = 156
+imageHeight = 156
+imageMode = "crop"
+
+[orcidIntegration]
+==
+<?php
+
+use RainLab\User\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
+
+function onInit() {
+
+    $user = Auth::getUser();
+
+    if(empty($user)) {
+        header('Location: /login');
+        exit();
+    }
+
+    $this['profileAction'] = $this->param('action') == 'edit' ? 'edit' : 'view';
+
+    $this->imageUploader->bindModel('avatar', $this->expertProfile);
+    if($this['profileAction'] == 'view') {
+        $expertProfile = $user->expertProfile;
+        if(empty($expertProfile) || empty($expertProfile->full_name)) {
+            $this['profileAction'] = 'edit';
+        }
+        else {
+            $this->components['expertsList']->setProperty('id', $expertProfile->id);
+        }
+    }
+}
+?>
+==
+{% if profileAction == 'edit' %}
+{% component 'expertProfileForm' %}
+{% component 'orcidIntegration' %}
+{% else %}
+{% component 'expertsList' %}
+{% endif %}

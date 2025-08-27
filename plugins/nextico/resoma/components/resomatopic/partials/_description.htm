@@ -1,0 +1,34 @@
+<div class="row">
+
+    {% if __SELF__.topicTwitterThreadUrl is not empty %}
+    <div class="col-16 col-md-10 col-lg-11">
+
+        {{ topic.description|raw|nl2br }}
+    </div>
+    <div class="col-16 col-md-6 col-lg-5">
+
+        {% if __SELF__.twitterHashtag is not empty %}
+        <a href="{{ __SELF__.topicTwitterThreadUrl }}" class="twitter-hashtag-button" data-show-count="false" target="_blank">Tweet #{{ __SELF__.twitterHashtag }}</a>
+        {% else %}
+        <blockquote class="twitter-tweet"><a href="{{ __SELF__.topicTwitterThreadUrl }}" target="_blank"></a></blockquote> 
+        {% endif %}
+
+        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+        <div>
+            <h5 class="my-3">
+                <a href="{{ __SELF__.topicTwitterThreadUrl }}" target="_blank">See discussion on the topic</a>
+            </h5>
+        </div>
+
+        
+    </div>
+    {% else %}
+    <div class="col-16">
+        {{ topic.description|raw|nl2br }}
+    </div>
+    {% endif %}
+</div>
+
+
+

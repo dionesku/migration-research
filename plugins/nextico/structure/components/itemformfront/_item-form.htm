@@ -1,0 +1,68 @@
+
+{{ form_open({
+    'id': 'item-form', 
+    'class': 'validation-form'
+}) }}
+
+<!-- current item id, if available -->
+<input type="hidden" name="Item[id]" value="{{ itemData.id }}">
+
+<!-- current item type -->
+<input type="hidden" name="Item[type]" value="{{ typeId }}">
+
+<!-- current item type -->
+<input type="hidden" name="context" value="{{ context }}">
+
+{% if itemData.publisher.id %}
+<input type="hidden" name="Item[publisher_id]'" value="{{ itemData.publisher.id }}" />
+{% endif %}
+
+
+<!-- generic dark bg header with the title, original title etc. fields -->
+{% partial __SELF__ ~ '::_item-form-header' %}
+
+
+<!-- general form -->
+<div class="container py-1">
+    <div class="row justify-content-left">
+
+        <div class="col-16 col-sm-13">
+
+            {% if typeId != 7 and typeId != 9 and typeId != 13 %}
+            <!-- generic author section -->
+            {% partial __SELF__ ~ '::_section-author' %}
+            {% endif %}
+            
+            
+            <!-- specific item form -->
+            {% partial __SELF__ ~ '::_item-form-' ~ typeId model=model %}
+
+
+            <div class="cm-form-section">
+                <h3 class="cm-section-title">Taxonomy</h3>
+
+                {% partial __SELF__ ~ '::_section-taxonomy-topics' %}
+                {% partial __SELF__ ~ '::_section-taxonomy-others' %}
+                {% partial __SELF__ ~ '::_section-keywords' %}
+            </div>
+
+            <div class="row pb-5">
+                <div class="form-group  col-sm col-xs-8">
+                    <button type="submit" class="btn btn-cm">
+                        <i class="far fa-check-circle"></i>
+                        Submit {{ typeName }}
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{{ form_close() }}
+
+
+<script defer src="{{ [
+    '~/plugins/nextico/structure/assets/js/item-form.js'
+]|theme }}"></script>
+

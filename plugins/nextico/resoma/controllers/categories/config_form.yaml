@@ -1,0 +1,10 @@
+name: Categories
+form: $/nextico/resoma/models/category/fields.yaml
+modelClass: Nextico\Resoma\Models\Category
+defaultRedirect: nextico/resoma/categories
+create:
+    redirect: 'nextico/resoma/categories/update/:id'
+    redirectClose: nextico/resoma/categories
+update:
+    redirect: nextico/resoma/categories
+    redirectClose: nextico/resoma/categories

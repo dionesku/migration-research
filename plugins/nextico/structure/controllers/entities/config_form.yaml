@@ -1,0 +1,10 @@
+name: Entities
+form: $/nextico/structure/models/entity/fields.yaml
+modelClass: Nextico\Structure\Models\Entity
+defaultRedirect: nextico/structure/entities
+create:
+    redirect: 'nextico/structure/entities/update/:id'
+    redirectClose: nextico/structure/entities
+update:
+    redirect: nextico/structure/entities
+    redirectClose: nextico/structure/entities

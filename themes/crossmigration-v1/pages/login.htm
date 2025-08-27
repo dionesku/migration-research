@@ -1,0 +1,26 @@
+title = "Login"
+url = "/login"
+layout = "dark-subheader-sidebar-temp"
+is_hidden = 0
+
+[RainLab\User\Components\Account account]
+redirect = "registration-confirmation"
+paramCode = "code"
+forceSecure = 0
+
+[session]
+security = "guest"
+allowedUserGroups[] = "guest"
+redirect = "my-profile"
+==
+<?php
+function onStart() {
+    $this['body_classes'] = 'header-fixed';
+}
+?>
+==
+{% put darksubheader %}
+
+{% component 'account' %}
+
+{% endput %}

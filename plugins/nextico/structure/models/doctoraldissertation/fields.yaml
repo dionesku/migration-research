@@ -1,0 +1,130 @@
+
+
+tabs: 
+    fields:
+
+        title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.title'
+            span: left
+            type: text
+            placeholder: 'Title of the thesis'
+            cssClass: 'col-sm col-xs-16'
+
+        original_title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_title'
+            span: auto
+            type: text
+            placeholder: 'Original title of the thesis, if different from English'
+            cssClass: 'col-sm col-xs-16'             
+        
+        abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.english_abstract'
+            size: small
+            span: left
+            type: textarea
+            placeholder: "Brief summary of the thesis"
+            cssClass: 'col-sm col-xs-16'
+
+        original_abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_abstract'
+            size: small
+            span: right
+            type: textarea
+            placeholder: 'Original summary of the thesis, if different from English'
+            cssClass: 'col-sm col-xs-16'
+            
+                 
+        year: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.year'
+            type: text 
+            span: auto
+            placeholder: 'Year the thesis was submitted'
+            cssClass: 'col-md col-sm-8 col-xs-16'
+
+        total_number_of_pages:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.pages'
+            span: auto
+            type: text
+            placeholder: 'The number of pages'
+            cssClass: 'col-md col-sm-8 col-xs-16'
+
+        url:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_link'
+            span: full
+            type: text
+            placeholder: 'URL to online document in university repository, if available'
+            cssClass: 'col-16'
+
+        meta_data:
+            type: nestedform
+            usePanelStyles: false
+            tab: 'nextico.structure::lang.main_info'
+            form:
+                fields: 
+
+                    author_first_name:
+                        type: text
+                        label: 'nextico.structure::lang.first_name'
+                        span: left
+                        cssClass: 'col-sm col-xs-16'
+                    author_last_name:
+                        type: text
+                        label: 'nextico.structure::lang.last_name'
+                        span: right
+                        cssClass: 'col-sm col-xs-16'
+
+                    author_university:
+                        type: text
+                        label: 'nextico.structure::lang.university'
+                        comment: 'University where thesis was submitted'
+                        span: left
+                        cssClass: 'col-sm col-xs-16'
+                    author_department:
+                        type: text
+                        label: 'nextico.structure::lang.institute_or_department'
+                        comment: 'University Department or Institute where thesis was submitted'
+                        span: right
+                        cssClass: 'col-sm col-xs-16'
+
+                    supervisors:
+                        type: repeater
+                        label: 'nextico.structure::lang.supervisors'
+                        minItems: 1
+                        prompt: 'Add New Supervisor'
+                        form:
+                            fields:
+                                name:
+                                    label: 'nextico.structure::lang.name'
+                                    span: left
+                                    type: text
+                                    placeholder: 'Name of the supervisor'
+                                    cssClass: 'col-sm col-xs-16'
+
+                                university:
+                                    label: 'nextico.structure::lang.university'
+                                    span: right
+                                    type: text
+                                    placeholder: 'University of the supervisor'
+                                    cssClass: 'col-sm col-xs-16'
+                        
+
+
+        keywords:
+            tab: 'nextico.structure::lang.main_info'
+            span: full
+            mode: relation
+            type: taglist
+            label: 'nextico.structure::lang.keywords'
+            nameFrom: title
+            context: 
+                - import
+                - frontend
+        
+

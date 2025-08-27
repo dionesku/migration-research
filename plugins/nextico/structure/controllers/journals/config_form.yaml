@@ -1,0 +1,10 @@
+name: Journals
+form: $/nextico/structure/models/journal/fields.yaml
+modelClass: Nextico\Structure\Models\Journal
+defaultRedirect: nextico/structure/journals
+create:
+    redirect: 'nextico/structure/journals/update/:id'
+    redirectClose: nextico/structure/journals
+update:
+    redirect: nextico/structure/journals
+    redirectClose: nextico/structure/journals

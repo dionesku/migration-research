@@ -1,0 +1,18 @@
+<p class="lead">
+    Please insert the new password for your CrossMigration account!
+</p>
+
+<form
+    data-request="{{ __SELF__ }}::onResetPassword"
+    data-request-update="'{{ __SELF__ }}::complete': '#partialUserResetForm'"
+    data-request-data="scrollTop: false">
+    
+    <input type="hidden" name="code" class="form-control" id="resetCode" value="{{ __SELF__.code }}">
+
+    <div class="form-group">
+        <label for="resetPassword">New Password</label>
+        <input name="password" type="password" class="form-control" maxlength="32" id="resetPassword" placeholder="Enter a new password, between {{ __SELF__.minPasswordLength }} and 32 characters">
+    </div>
+
+    <button type="submit" class="btn btn-default">Save Password</button>
+</form>

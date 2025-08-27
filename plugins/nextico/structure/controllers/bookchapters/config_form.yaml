@@ -1,0 +1,10 @@
+name: BookChapters
+form: $/nextico/structure/models/bookchapter/fields.yaml
+modelClass: Nextico\Structure\Models\BookChapter
+defaultRedirect: nextico/structure/bookchapters
+create:
+    redirect: 'nextico/structure/bookchapters/update/:id'
+    redirectClose: nextico/structure/bookchapters
+update:
+    redirect: nextico/structure/bookchapters
+    redirectClose: nextico/structure/bookchapters

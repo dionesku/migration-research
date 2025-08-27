@@ -1,0 +1,20 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 80px
+    title:
+        label: 'nextico.structure::lang.title'
+        type: text
+        searchable: true
+        
+    doi: 
+        label: 'nextico.structure::lang.doi'
+        type: text
+        searchable: true
+        
+    record_url:
+        label: 'url'
+        type: text
+        searchable: false

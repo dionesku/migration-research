@@ -1,0 +1,17 @@
+title = "Full<br>Database"
+url = "/search-full"
+layout = "dark-subheader-sidebar"
+meta_title = "Research Database"
+is_hidden = 0
+
+[search]
+perPage = 100
+esIndex = "items_bulk"
+==
+<?php
+function onStart() {
+    $this['body_classes'] = 'header-fixed';
+}
+?>
+==
+{% component 'search' %}

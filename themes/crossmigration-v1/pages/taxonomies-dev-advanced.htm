@@ -1,0 +1,29 @@
+title = "Taxonomy DEV Advanced"
+url = "/taxonomies-dev/:id?/:configId?/:hash?"
+layout = "dark-subheader-sidebar"
+description = "This tool allows fine-tuning the query information related to each taxonomy defined in the system. These information are used in the algorithm of generatig the list of items within the taxonomy. Please select any available taxonomy, related to your experties and level of acces and test your assumptions."
+meta_title = "Taxonomiser"
+is_hidden = 0
+
+[taxonomiesListAdvanced]
+id = "{{ :id }}"
+perPage = 100
+modelClass = "Nextico\\Structure\\Models\\Taxonomy"
+hasType = 1
+detailUri = "taxonomies-dev"
+isDev = 1
+linkToDetails = 1
+
+[session]
+security = "user"
+redirect = "login"
+
+[session session2]
+security = "all"
+allowedUserGroups[] = "taxonomy-editors"
+allowedUserGroups[] = "moderators"
+redirect = "forbidden-403"
+==
+{% component 'taxonomiesListAdvanced' %}
+{% component 'session' %}
+{% component 'session2' %}

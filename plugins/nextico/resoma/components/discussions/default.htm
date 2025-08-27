@@ -1,0 +1,42 @@
+{% put darksubheader %}
+<section class="dark-subheader-section mb-5">
+    {% if user %}
+    <a href="/discussion-new" class="btn btn-discussions">Create a new discussion</a>
+    {% else %}
+    <a href="/login" class="btn btn-discussions">Create a new discussion</a>
+    {% endif %}
+
+</section>
+{% endput %}
+
+
+<ul class="card-columns issue-briefs-list">
+    {% for item in __SELF__.discussions %}
+
+    {% set postUrl = 'discussion'|page({ id: item.id }) %}
+    <li class="card issue-briefs-list-item">
+        <h4>
+            <a href="{{ postUrl }}">
+                {{ item.title }}
+            </a>
+
+        </h4>
+        <div class="post-list-item-body d-inline">
+            {{item.description|strip_tags|truncate(220)}}
+            <a href="{{ postUrl }}">&raquo; read more</a>
+        </div>
+        <br/>
+
+        <div class="post-list-item-body float-left">
+            {% if item.user is not empty %}
+            <strong>Author: </strong> {{ item.user.name }}<br/>
+            {% endif %}
+            <strong>Date:</strong> {{ formatDate(item.created_at) }}
+        </div>
+        <div class="post-list-item-body float-right">
+            <strong>{{ item.participatingUsers.count }}</strong> users<br/>
+            <strong>{{ item.comments.count }}</strong> replies
+        </div>
+    </li>
+    {% endfor %}
+</ul>

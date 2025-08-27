@@ -1,0 +1,54 @@
+<style type="text/css">
+    .bg-light {display: none}
+</style>
+{% put darksubheader %}
+
+
+{{ form_open({
+'data-request': 'onSubmitForm',
+'data-request-flash': true,
+'data-request-data': {
+'scrollTop': false
+}
+}) }}
+
+
+<div class="col-16 col-md-11 col-lg-12">
+    <section class="dark-subheader-section mb-5">
+        <div class="folder-element">
+            <h1 class="extra-large text-primary">{% if discussion.title is not empty %}
+                Edit: {{ discussion.title }}
+                {% else %}
+                New Discussion
+                {% endif %}
+            </h1>
+        </div>
+
+        <p>Author: {{ user.name }} {{ user.surname }}</p>
+
+        <div class="form-group">
+            <input type="hidden" name="discussionId" value="{{ discussion.id }}"/>
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" class="form-control" value="{{ discussion.title }}" placeholder="enter discussion  subject"/>
+        </div>
+
+        <div class="form-group">
+            <label for="template_content">Description</label>
+            <textarea name="content" class="form-control" placeholder="enter discussion description">{{discussion.description}}</textarea>
+        </div>
+
+    </section>
+    <section class="dark-subheader-section mb-5">
+        <br/>
+        <div id="submit-wrapper-contactForm" class="form-group">
+            <button type="submit" data-attach-loading="" class="btn btn-discussions">Start discussion</button>
+        </div>
+        <br/>
+
+    </section>
+</div>
+
+{{ form_close() }}
+{% endput %}
+
+

@@ -1,0 +1,29 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 80px
+        
+    title:
+        label: Title
+        type: text
+        searchable: true
+        sortable: true
+    video:
+        label: 'Video URL'
+        type: text
+        searchable: true
+
+    sort_order: 
+        label: 'Order'
+        type: number
+        sortable: true
+        width: 80px
+
+    created_at:
+        label: 'Created At'
+        type: datetime
+        sortable: true
+
+

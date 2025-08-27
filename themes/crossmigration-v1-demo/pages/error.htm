@@ -1,0 +1,17 @@
+title = "Error page (500)"
+url = "/error"
+layout = "default"
+==
+<?php
+function onStart() 
+{
+    $this['hideNavigation'] = true;    
+}
+?>
+==
+<div class="jumbotron mt-5">
+    <div class="container">
+        <h1>Error</h1>
+        <p>We're sorry, but something went wrong and the page cannot be displayed.</p>
+    </div>
+</div>

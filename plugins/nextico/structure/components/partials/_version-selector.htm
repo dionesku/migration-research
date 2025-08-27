@@ -1,0 +1,31 @@
+
+{% set taxonomy_config = 'taxonomy-configs' %}
+{% set taxonomy_dev = 'taxonomies-dev' %}
+{% set taxonomy_dev_advanced = 'taxonomies-dev-advanced' %}
+
+{% if __SELF__ . property('hasType') == 0 %}
+    {% set taxonomy_config = 'integration-taxonomy-configs' %}
+    {% set taxonomy_dev = 'integration-taxonomies-dev' %}
+    {% set taxonomy_dev_advanced = 'integration-taxonomies-dev-advanced' %}
+{% endif %}
+
+<p class="clearfix" style="margin-bottom: 0;">
+
+    <a href="{{ taxonomy_config|page({'id': selectedTaxonomy.id }) }}" class="blue-border-btn btn-block">View All Configs</a>
+
+    {# 
+    {% if configFormPage %}
+
+    {% if __SELF__.dbConfigData.query %}
+    <a href="{{ taxonomy_dev|page({'id': selectedTaxonomy.id }) }}" target="_blank" class="blue-border-btn btn-block">Old
+        Taxonomiser Version</a>
+    {% endif %}
+
+    {% else %}
+    <a href="{{ taxonomy_dev_advanced|page({'id': selectedTaxonomy.id }) }}" class="blue-border-btn btn-block">Advanced
+        Version</a>
+    {% endif %}
+
+    #}
+
+</p>

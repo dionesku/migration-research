@@ -1,0 +1,115 @@
+
+
+
+<div class="container">
+
+
+<div class="row bg-white">
+    <!-- 
+    <div class="col-sm">
+        {% partial __SELF__ ~ '::partials/_dropdown-select-single' 
+            label='Survey round' 
+            name='waves' 
+            options=scenariosDataStructure.waves
+            tooltip='First or final round of the survey.'
+            %}
+
+    </div>
+    -->
+
+    <div class="col-sm">
+        <!-- TYPE -->
+        {% partial __SELF__ ~ '::partials/_dropdown-select-single' 
+            label='Outcome indicator' 
+            name='types' 
+            options=scenariosDataStructure.types
+            tooltip='Experts estimated 1) the likelihood of future scenarios becoming a reality in 2030, and 2) the number of immigrants in 2030 by scenario and separately for five immigration types.'
+             %}
+    </div>
+    <div class="col-sm">
+        <!-- VARIABLES -->
+        {% partial __SELF__ ~ '::partials/_dropdown-select-single' 
+            label='Inflow type' 
+            name='variables' 
+            options=scenariosDataStructure.variables 
+            tooltip='Type of migration inflow.'
+            %}
+    </div>
+</div>
+
+
+
+<div class="row">
+    <div class="col-16">
+        <ul class="nav nav-tabs" id="expert-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="barcharts-tab" data-toggle="tab" href="#barcharts" role="tab" aria-controls="barcharts" aria-selected="true">Average of expert responses</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" id="violincharts-tab" data-toggle="tab" href="#violincharts" role="tab" aria-controls="violincharts" aria-selected="false">Variation of expert responses</a>
+            </li>
+            
+        </ul>
+    </div>
+
+</div>
+
+
+<div class="row">
+    <div class="col-16">
+        <!-- Tab panes -->
+
+        <div class="scenarios-charts-header-holder mt-4 mb-2">
+            <h2 class="cm-tab-title mb-3 scenarios-charts-title-holder">{{ selectedTypeVariableConfig.label }}</h2>
+            <p class="scenarios-charts-subtitle-holder">{{ selectedTypeVariableConfig.subtitle }}</p>
+        </div>
+
+        <div class="tab-content">
+
+            <div class="tab-pane active" id="barcharts" role="tabpanel" aria-labelledby="barcharts-tab">
+                <div class="cm-tab-section pt-2 pb-2">
+                        
+                        <div class="scenarios-chart-holder-outer">
+                            <h5 class="ml-5 scenarios-charts-unit-holder">{{ selectedTypeVariableConfig.unit|title }}</h5>
+                            <div id="scenarios-bar-chart-holder" class="scenarios-chart-holder">   
+                                                 
+                            </div>
+                            <h5 class="text-center">Scenarios</h5>
+                        </div>
+
+                    </div>
+        </div>
+
+            <div class="tab-pane" id="violincharts" role="tabpanel" aria-labelledby="violincharts-tab">
+                    <div class="cm-tab-section pt-2 pb-2">
+                        
+                            <div class="scenarios-chart-holder-outer">
+                                <h5 class="ml-5 scenarios-charts-unit-holder">{{ selectedTypeVariableConfig.unit|title }}</h5>
+                                <div id="scenarios-violin-chart-holder" class="scenarios-chart-holder">
+
+                                    {% partial __SELF__ ~ '::partials/_charts-init'  %}
+                                
+                                </div>
+                                <h5 class="mt-3 text-center">Scenarios</h5>
+                            </div>                            
+                        
+                        </div>
+            </div>
+
+            
+
+            
+
+        </div>
+
+        <div class="scenarios-charts-footer-holder mt-2 mb-5">
+            {% partial __SELF__ ~ '::partials/_scenarios-chart-footer'  %}
+        </div>
+    </div>
+</div>
+
+
+</div>
+
+

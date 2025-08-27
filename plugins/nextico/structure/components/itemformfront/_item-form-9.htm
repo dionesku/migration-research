@@ -1,0 +1,97 @@
+<!-- section about -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">About</h3>
+    <div class="row">
+        {{ formWidget.renderField('abstract')|raw }}
+        {{ formWidget.renderField('original_abstract')|raw }}
+    </div>
+</div>
+<!-- end section about -->
+
+<!-- section publisher -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">Project Team</h3>
+
+    <div class="cm-pi-persons-holder">
+
+        {% set loopCount = formWidget.model.meta_data.principal_investigators|length ? formWidget.model.meta_data.principal_investigators|length - 1 : 0 %}
+
+        {% for i in 0..loopCount %}
+        {% set investigatorData = formWidget.model.meta_data.principal_investigators[i] %}
+
+        <div class="row pi-person-row">
+            <div class="form-group col-sm col-xs-16">
+                <label>First Name</label>
+                <input type="text" name="Project[meta_data][principal_investigators][{{ i }}][first_name]" value="{{ investigatorData.first_name }}"
+                    placeholder="PI Person First Name" class="form-control" maxlength="255">
+
+            </div>
+            <div class="form-group col-sm col-xs-16">
+                <label>Last Name</label>
+                <input type="text" name="Project[meta_data][principal_investigators][{{ i }}][last_name]" value="{{ investigatorData.last_name }}"
+                    placeholder="PI Person Last Name" class="form-control" maxlength="255">
+
+            </div>
+
+            <div class="form-group col-sm col-xs-16">
+                <label>Role in Project</label>
+                <input type="text" name="Project[meta_data][principal_investigators][{{ i }}][role]" value="{{ investigatorData.role }}"
+                    placeholder="e.g. Principal Investigator, Project Manager" class="form-control" maxlength="255">
+
+            </div>
+            <div class="form-group col-md-1 col-sm-2 col-xs-4 text-right"> <label
+                    class="d-none d-sm-block">&nbsp;</label> <button type="button" class="btn btn-author-remove pb-4">
+                    <i class="far fa-times-circle"></i> <span class="d-inline-block d-sm-none">Remove</span> </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+
+
+    <div class="row">
+        <div class="form-group col">
+            <button type="button" class="btn btn-pi-person-add" data-type="pi-person">
+                <i class="far fa-plus-circle"></i>
+                Person
+            </button>
+        </div>
+        <div class="col-1"></div>
+
+    </div>
+
+
+    <div class="row">
+        {{ formWidget.renderField('publisher_name')|raw }}
+        {{ formWidget.renderField('publisher_url')|raw }}
+    </div>
+    <div class="row">
+        {{ formWidget.renderField('publisher_city')|raw }}
+        {{ formWidget.renderField('publisher_country')|raw }}
+        {{ formWidget.renderField('year')|raw }}
+        {{ formWidget.renderField('end_year')|raw }}
+    </div>
+</div>
+<!-- end section publisher -->
+
+
+<!-- section funding organisation -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">Funding Organisation</h3>
+    <div class="row">
+        {{ formWidget.renderField('funding_organisation_name')|raw }}
+        {{ formWidget.renderField('funding_organisation_url')|raw }}
+        {{ formWidget.renderField('funding_organisation_funding_scheme')|raw }}
+    </div>
+</div>
+<!-- end section funding organisation -->
+
+
+<!-- section reference -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">Reference</h3>
+    <div class="row">
+        {{ formWidget.renderField('url')|raw }}
+    </div>
+</div>
+<!-- end section publisher -->

@@ -1,0 +1,106 @@
+title = "Output"
+url = "/output"
+layout = "dark-subheader-sidebar2"
+is_hidden = 0
+==
+<?php
+function onStart() 
+{
+    $this['pageCssAssets'] = [
+        'assets/scss/cards.scss'
+    ];
+}
+?>
+==
+{% put darksubheader %}
+<section class="dark-subheader-section mb-5">
+    <div class="folder-element">
+        <h1 class="extra-large text-primary">{{ this.page.title }}</h1>
+    </div>
+    <p>
+            The IMISCOE-led Horizon 2020 project, CrossMigration, was responsible for building the Migration Research Hub. Here you can find the project output.
+    </p>
+</section>
+{% endput %}
+
+<section class="cm-page cm-about-pages">
+
+
+<div class="bg-mid-gray c-content text-light pt-5 subheader darksubheader">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-16">
+                <ul class="card-deck card-deck-3 bg-cards output-cards">
+                    <li class="card card-briefs folder-mask">
+                        <h3 class="card-header">
+                            Methods &amp Ethics Briefs
+
+                        </h3>
+                        <div class="card-body">
+                            The Methods & Ethics Briefs reflect on a range of methodological, ethical and epistemological questions in migration research...
+                        </div>
+                        <a href="{{ 'methodological-issue-briefs'|page }}" class="overlay-link"></a>
+                    </li>
+
+                    <li class="card card-indicators folder-mask">
+                        <h3 class="card-header">
+                            Migration Policy Indicators
+                        </h3>
+                        <div class="card-body">
+                            The CrossMigration work package on migration policy indicators collects and analyses available indicators on the widest range of migration policies...
+                        </div>
+                        <a href="{{ 'migration-policy-indicators'|page }}" class="overlay-link"></a>
+                    </li>
+                    <li class="card card-scenarios folder-mask">
+                        <h3 class="card-header">
+                            Migration Scenarios
+                        </h3>
+                        <div class="card-body">
+                            Migration Scenarios are descriptions of alternative future realities of migration (to Europe). This section showcases results...
+                         </div>
+                        <a href="{{ 'migration-scenarios'|page }}" class="overlay-link"></a>      
+                   </li>
+                    <li class="card card-agenda folder-mask">
+                        <h3 class="card-header">
+                            Strategic Research Agenda
+                        </h3>
+                        <div class="card-body">
+                            The Strategic Research Agenda is a result of a collaborative effort of the CrossMigration team led by Prof. Riccardo Pozzo...
+                        </div>
+                        <a href="{{ 'strategic-research-agenda'|page }}" class="overlay-link"></a>     
+                        
+                    </li>
+
+                    <li class="card card-publications folder-mask">
+                        <h3 class="card-header">
+                            Publications
+                        </h3>
+                        <div class="card-body">
+                            Here is a list of publications emerging from the CrossMigration project...
+                        </div>
+                        <a href="{{ 'publications'|page }}" class="overlay-link"></a>                                                    
+                    </li>
+
+                    <li class="card card-studies folder-mask">
+                        <h3 class="card-header">
+                            Textbook of Migration Studies
+                        </h3>
+                        <div class="card-body">
+                            The CrossMigration project mapped existing knowledge on migration and synthesised it in an interactive textbook...
+                        </div>
+                        <a href="{{ 'textbook-migration-studies'|page }}" class="overlay-link"></a>   
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+
+</section>

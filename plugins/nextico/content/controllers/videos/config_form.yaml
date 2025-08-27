@@ -1,0 +1,10 @@
+name: Videos
+form: $/nextico/content/models/video/fields.yaml
+modelClass: Nextico\Content\Models\Video
+defaultRedirect: nextico/content/videos
+create:
+    redirect: 'nextico/content/videos/update/:id'
+    redirectClose: nextico/content/videos
+update:
+    redirect: nextico/content/videos
+    redirectClose: nextico/content/videos

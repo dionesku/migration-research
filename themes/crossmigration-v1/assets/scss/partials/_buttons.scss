@@ -1,0 +1,53 @@
+
+.results-rate-btn-group {
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    padding: 3px;
+    border-radius: 3px;
+    
+    .btn {
+        border: 1px solid #e0e0e0;
+        background: #f0f0f0;
+        color: #000;
+    }
+    
+/*    .btn-success {
+        background-color: #e3f3e3;
+    }
+    
+    .btn-warning {
+        background-color: #fed;
+    }
+    
+    .btn-danger {
+        background-color: #ffd9d9;
+    }*/
+
+
+    .btn-success:hover {
+        color: #fff;
+        background-color: #218838;
+        border-color: #1e7e34;
+    }
+    .btn-warning:hover {
+        color: #212529;
+        background-color: #e0a800;
+        border-color: #d39e00;
+    }
+    
+    .btn-danger:hover {
+        color: #fff;
+        background-color: #c82333;
+        border-color: #bd2130;
+    }
+}
+
+.btn-save-taxonomy-config {
+    color: #fff;
+    border: 1px solid $dark-gray;
+    
+    &:hover {
+        backgrond: #3a3 !important;
+        border: 1px solid #fff;
+    }
+}

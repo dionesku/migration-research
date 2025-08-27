@@ -1,0 +1,32 @@
+
+{% if expertTaxonomyIds is not empty %}
+{% for k, v in expertTaxonomyTree %}
+{% for kk, vv in v %}
+<h5>{{ vv.title }}</h5>
+<ul>
+    {% for kkk, vvv in vv.children %}
+    <li>
+        <h6>{{ vvv.title }}</h6>
+        <ul>
+            {% for kkkk, vvvv in vvv.children %}
+            <li data-taxonomy-id="{{ vvvv.id}}">
+                {% if vvvv.has_page %}
+                <a href="{{ vvvv.taxonomy_url }}">
+                    {{ vvvv.title }}
+                </a>
+                {% else %}
+                {{ vvvv.title }}
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+
+    </li>
+    {% endfor %}
+</ul>
+{% endfor %}
+{% endfor %}
+
+{% else %}
+<h5>No info!</h5>
+{% endif %}

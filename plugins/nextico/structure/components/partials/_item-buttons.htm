@@ -1,0 +1,33 @@
+<tr>
+        <td colSpan="2" class="pt-2">
+
+            {% if userCanClaimItems %}
+
+            {% if userItems[item.id] is defined %}
+            <span id="claim-item-holder-{{item.id}}">
+                {% partial '@_unclaim-item' item=item %}
+            </span>
+            
+            {% else %}
+
+            <span id="claim-item-holder-{{item.id}}">
+                {% partial '@_claim-item' item=item %}
+            </span>
+
+            {% endif %}
+
+            {% endif %}
+
+            {% if userCanEditItems %}
+            <a href="{{ 'item-form'|page(item.type) }}?id={{ item.id }}" class="blue-border-btn">
+                <i class="fa fa-edit"></i> Edit Item
+            </a>
+            {% endif %}
+            
+            {% if userCanDeleteItems %}
+            <a href="#delete-item-{{ item.id }}" class="border-btn red-btn item-delete-link" data-id="{{ item.id }}">
+                <i class="fa fa-times"></i> Delete Item
+            </a>
+            {% endif %}
+        </td>
+    </tr>

@@ -1,0 +1,245 @@
+
+
+tabs: 
+    fields:
+
+        title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.title'
+            span: full
+            type: text
+            placeholder: 'Project Title'
+            cssClass: 'col-sm-8 col-xs-16'
+
+        original_title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_title'
+            span: auto
+            type: text
+            placeholder: 'Journal article original title, if different from English'
+            cssClass: 'col-sm-8 col-xs-16'
+
+        project_acronym:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.project_acronym'
+            span: auto
+            type: text
+            placeholder: 'Project Acronym'
+            cssClass: 'col-sm col-xs-16'
+
+        project_id:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.project_id'
+            span: auto
+            type: text
+            placeholder: 'Project ID'
+            cssClass: 'col-sm col-xs-16'
+            
+
+             
+        
+        abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.english_summary'
+            size: small
+            span: left
+            type: textarea
+            placeholder: 'Summary of the project'
+            cssClass: 'col-sm col-xs-16'
+
+        original_abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_summary'
+            size: small
+            span: right
+            type: textarea
+            placeholder: 'Original summary of the project, if different from English'
+            cssClass: 'col-sm col-xs-16'
+
+
+        
+        # publisher:
+        #     tab: 'nextico.structure::lang.main_info'
+        #     label: 'nextico.structure::lang.pi_institution'
+        #     type: relation
+        #     scope: organisations
+        #     nameFrom: organisation_name
+        #     span: full
+        #     emptyOption: '-- PI Institution --'
+        #     context: 
+        #         - create 
+        #         - update
+
+        publisher:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.pi_institution'
+            type: recordfinder
+            list: $/nextico/structure/models/entity/columns.yaml
+            scope: organisations
+            nameFrom: organisation_name
+            descriptionFrom: label
+            span: full
+            context: 
+                - create 
+                - update
+
+        meta_data:
+            type: nestedform
+            usePanelStyles: false
+            tab: 'nextico.structure::lang.main_info'
+            form:
+                fields: 
+                    principal_investigators:
+                        type: repeater
+                        label: 'nextico.structure::lang.principal_investigators'
+                        minItems: 1
+                        prompt: 'Add New PI Person'
+                        form:
+                            fields:
+                                first_name:
+                                    label: 'nextico.structure::lang.first_name'
+                                    span: left
+                                    type: text
+                                    placeholder: 'PI Person First Name'
+                                    cssClass: 'col-sm col-xs-16'
+                                last_name:
+                                    label: 'nextico.structure::lang.last_name'
+                                    span: right
+                                    type: text
+                                    placeholder: 'PI Person Last Name'
+                                    cssClass: 'col-sm col-xs-16'
+
+                                role:
+                                    label: 'nextico.structure::lang.role'
+                                    span: full
+                                    type: text
+                                    placeholder: 'PI Person Role'
+                                    cssClass: 'col-sm col-xs-16'
+                
+        publisher_name: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.pi_institution'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Institution Name'
+            cssClass: 'col-sm-16 col-xs-16 is-required'
+            
+        publisher_url: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.url'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'PI Institution URL'
+            cssClass: 'col-sm-16 col-xs-16'
+            
+        publisher_city: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.city'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'nextico.structure::lang.city_of_institution'
+            cssClass: 'col-sm col-xs-16'
+            
+        publisher_country: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.country'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'nextico.structure::lang.country_of_institution'
+            cssClass: 'col-sm col-xs-16'
+
+                
+        year:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.start_year'
+            span: auto
+            type: text
+            placeholder: 'Start Year'
+            cssClass: 'col-md col-sm-8 col-xs-16'
+                
+        end_year:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.end_year'
+            span: auto
+            type: text
+            placeholder: 'End Year'
+            cssClass: 'col-md col-sm-8 col-xs-16'
+
+                
+        # funding_organisation:
+        #     tab: 'nextico.structure::lang.main_info'
+        #     label: 'nextico.structure::lang.funding_organisation'
+        #     type: relation
+        #     scope: organisations
+        #     nameFrom: organisation_name
+        #     span: full
+        #     emptyOption: '-- Funding Organisation --'
+        #     context: 
+        #         - create 
+        #         - update
+
+        funding_organisation:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.funding_organisation'
+            type: recordfinder
+            list: $/nextico/structure/models/entity/columns.yaml
+            scope: organisations
+            nameFrom: organisation_name
+            descriptionFrom: label
+            span: full
+            context: 
+                - create 
+                - update
+                
+        funding_organisation_name: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.name'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Funding Organisation Name'
+            cssClass: 'col-md col-xs-16 is-required'
+            
+        funding_organisation_url: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.url'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Funding Organisation URL'
+            cssClass: 'col-md col-xs-16'
+            
+        funding_organisation_funding_scheme: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.funding_scheme'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Funding Scheme'
+            cssClass: 'col-md col-xs-16'
+
+        url:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.url'
+            span: full
+            type: text
+            placeholder: 'URL'
+            cssClass: 'col-sm col-xs-16'
+
+            
+        keywords:
+            tab: 'nextico.structure::lang.main_info'
+            span: full
+            mode: relation
+            type: taglist
+            label: 'nextico.structure::lang.keywords'
+            nameFrom: title
+            context: 
+                - import
+                - frontend
+        
+

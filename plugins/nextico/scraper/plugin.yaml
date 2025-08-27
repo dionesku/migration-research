@@ -1,0 +1,6 @@
+plugin:
+    name: 'nextico.scraper::lang.plugin.name'
+    description: 'nextico.scraper::lang.plugin.description'
+    author: Nextico
+    icon: oc-icon-bug
+    homepage: ''

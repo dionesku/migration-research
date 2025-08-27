@@ -1,0 +1,71 @@
+
+{% if this.param.chart_type is empty %}
+    <ul class="nav nav-tabs text-sans" id="stats-tabs" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link {{ __SELF__.chartTabPersistor == 'stats-years' ? 'active' : '' }}" id="stats-years-tab" data-toggle="tab" href="#stats-years" role="tab" aria-controls="stats-years" aria-selected="true">Years</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ __SELF__.chartTabPersistor == 'stats-types' ? 'active' : '' }}" id="stats-types-tab" data-toggle="tab" href="#stats-types" role="tab" aria-controls="stats-types" aria-selected="false">Types</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ __SELF__.chartTabPersistor == 'stats-topics' ? 'active' : '' }}" id="stats-topics-tab" data-toggle="tab" href="#stats-topics" role="tab" aria-controls="stats-topics" aria-selected="false">Topics</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ __SELF__.chartTabPersistor == 'stats-publishers' ? 'active' : '' }}" id="stats-publishers-tab" data-toggle="tab" href="#stats-publishers" role="tab" aria-controls="stats-publishers" aria-selected="false">Publishers</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ __SELF__.chartTabPersistor == 'stats-countries' ? 'active' : '' }}" id="stats-countries-tab" data-toggle="tab" href="#stats-countries" role="tab" aria-controls="stats-countries" aria-selected="false">Countries</a>
+        </li>
+    </ul>
+{% else %}
+    <style type="text/css">
+        body { margin: 0 !important; padding: 0 !important; }
+        .pt-4 { padding: 0 !important; }
+        .chart-container { margin-bottom: 0 !important; padding: 0 !important; height: 100vh !important; min-height: 100vh !important; }
+    </style>
+{% endif %}
+
+<div class="tab-content">
+    <div class="tab-pane {{ __SELF__.chartTabPersistor == 'stats-years' ? 'active' : '' }}" id="stats-years" role="tabpanel" aria-labelledby="stats-years-tab">
+        <div class="cm-tab-section pt-4">
+            {% if this.param.chart_type is empty %}
+                <h2 class="cm-tab-title">Distribution of results by Year</h2>
+            {% endif %}
+            <div id="years-chart-container" class="chart-container" style="height: {{ (chart_years|length)*35 }}px;"></div>
+        </div>
+    </div>
+    <div class="tab-pane {{ __SELF__.chartTabPersistor == 'stats-types' ? 'active' : '' }}" id="stats-types" role="tabpanel" aria-labelledby="stats-types-tab">
+        <div class="cm-tab-section pt-4">
+            {% if this.param.chart_type is empty %}
+                <h3 class="cm-tab-title">Distribution of results by Type</h3>
+            {% endif %}
+            <div id="documents-chart-container" class="chart-container"></div>
+        </div>
+    </div>
+    <div class="tab-pane {{ __SELF__.chartTabPersistor == 'stats-topics' ? 'active' : '' }}" id="stats-topics" role="tabpanel" aria-labelledby="stats-topics-tab">
+        <div class="cm-tab-section pt-4">
+            {% if this.param.chart_type is empty %}
+                <h3 class="cm-tab-title">Distribution of results by Topic</h3>
+            {% endif %}
+            <div id="packed-circle-chart-container" class="chart-container"></div>
+        </div>
+    </div>
+    <div class="tab-pane {{ __SELF__.chartTabPersistor == 'stats-publishers' ? 'active' : '' }}" id="stats-publishers" role="tabpanel" aria-labelledby="stats-publishers-tab">
+        <div class="cm-tab-section pt-4">
+            {% if this.param.chart_type is empty %}
+                <h3 class="cm-tab-title">Distribution of results by Publisher</h3>
+            {% endif %}
+            <div id="publishers-chart-container" class="chart-container" style="height: {{ (chart_publishers|length)*35 }}px;"></div>
+        </div>
+    </div>
+    <div class="tab-pane {{ __SELF__.chartTabPersistor == 'stats-countries' ? 'active' : '' }}" id="stats-countries" role="tabpanel" aria-labelledby="stats-countries-tab">
+        <div class="cm-tab-section pt-4">
+            {% if this.param.chart_type is empty %}
+                <h3 class="cm-tab-title">Distribution of results by Country</h3>
+            {% endif %}
+            <div id="geography-chart-container" class="chart-container"></div>
+        </div>
+    </div>
+</div>
+
+<div id="charts-holder"></div>

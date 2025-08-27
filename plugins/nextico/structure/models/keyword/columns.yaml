@@ -1,0 +1,11 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 80px
+    title:
+        label: 'nextico.structure::lang.title'
+        type: text
+        searchable: true
+        sortable: true

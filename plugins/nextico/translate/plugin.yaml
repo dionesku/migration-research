@@ -1,0 +1,6 @@
+plugin:
+    name: 'nextico.translate::lang.plugin.name'
+    description: 'nextico.translate::lang.plugin.description'
+    author: NEXTICO
+    icon: oc-icon-language
+    homepage: 'https://nextico.com'

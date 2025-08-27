@@ -1,0 +1,26 @@
+title = "Topics"
+url = "/topics"
+layout = "dark-subheader-sidebar"
+description = "The taxonomy of migration studies systematizes knowledge on migration, making it clearer and more accessible. It is the result of a collaborative approach to knowledge accumulation in migration research."
+meta_title = "Taxonomy <br>System"
+is_hidden = 0
+
+[taxonomiesList]
+perPage = 300
+detailUri = "taxonomies"
+isDev = 0
+linkToDetails = 0
+==
+<?php
+ 
+
+function onStart() 
+{
+    $this['hideNavigation'] = true;    
+}
+?>
+==
+<a href="https://drive.google.com/file/d/1gvgDCvw2G40DO9KFrmOwl2sj3U5z6qRe/view" target="_blank">
+<img src="{{ 'assets/images/taxonomy-infographic-2.png'|theme }}" alt="Taxonomy of Migration Studies" style="width: 100%; margin: -30px -12px 30px;" />
+</a>
+{% component 'taxonomiesList' %}

@@ -1,0 +1,64 @@
+description = "Default blue layout"
+==
+<?php 
+
+use Nextico\Structure\Models\Expert as ExpertModel;
+
+function onStart() {
+    $currentUserExpertProfile = ExpertModel::currentUser()->first();
+    $this->page['currentUserExpertProfile'] = $currentUserExpertProfile;
+}
+
+?>
+==
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{ this.page.title }}</title>
+        <meta name="description" content="{{ this.page.meta_description }}">
+        <meta name="title" content="{{ this.page.meta_title }}">
+        <meta name="author" content="CrossMigration">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        {% partial '_head' %}
+
+    </head>
+    <body id="page-body" class="bg-primary">
+
+        <div style="height: 100vh;">
+            <table class="w-100 h-100">
+                <tr>
+                    <td class="w-100 h-100 align-middle text-center">
+                        <div class="d-inline-block text-left">
+
+
+                        {% partial '_header' %}
+
+
+                            <!-- Content -->
+                            <section id="layout-content" class="bg-primary">
+                                <div class="container">
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-lg-12 col-md-14" style="padding-top: 1rem; padding-bottom: 1rem;">
+                                            {% page %}
+                                        </div>            
+                                    </div>            
+                                </div>            
+
+                            </section>
+
+
+                            {% partial '_footer' %}
+
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        
+
+    </body>
+</html>

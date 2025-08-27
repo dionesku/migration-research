@@ -1,0 +1,17 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 80px
+        
+    title:
+        label: Title
+        type: text
+        searchable: true
+        sortable: true
+    created_at:
+        label: 'crossmigration.blog::lang.created_at'
+        type: text
+        sortable: true
+    

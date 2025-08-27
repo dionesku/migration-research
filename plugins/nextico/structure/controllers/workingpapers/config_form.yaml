@@ -1,0 +1,10 @@
+name: WorkingPapers
+form: $/nextico/structure/models/workingpaper/fields.yaml
+modelClass: Nextico\Structure\Models\WorkingPaper
+defaultRedirect: nextico/structure/workingpapers
+create:
+    redirect: 'nextico/structure/workingpapers/update/:id'
+    redirectClose: nextico/structure/workingpapers
+update:
+    redirect: nextico/structure/workingpapers
+    redirectClose: nextico/structure/workingpapers

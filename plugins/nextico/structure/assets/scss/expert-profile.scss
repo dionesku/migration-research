@@ -1,0 +1,59 @@
+.edit-profile-biography {
+    textarea {
+        min-height: 157px;
+    }
+}
+.expert-role-row {
+    margin-bottom: 20px;
+}
+
+.responsiv-uploader-fileupload {
+    background: url('/themes/crossmigration-v1/assets/images/avatar-1-large.png') no-repeat left center;
+
+    &.is-populated {
+        background: none;
+    }
+    .upload-object h4 {
+        color: #fff !important;
+    }
+
+    .upload-remove-button {
+        color: #f00 !important;
+    }
+
+    .upload-button {
+        &:after {
+            content: "Update profile image";
+            font-family: Montserray, sans-serif;
+            display: block;
+            position: absolute;
+            font-size: 14px;
+            text-align: center;
+            bottom: 12px;
+            left: 24px;
+            right: 24px;
+            color: #fff;
+            z-index: 1000;
+        }
+    }
+
+    
+}
+.expert-consent-checkboxes {
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        margin-top: 0.15rem;
+    }
+    .form-check-label {
+        margin-left: 10px;
+        font-size: 16px;
+
+        small {
+            display: block;
+            font-size: 0.85em;
+            margin-top: 0.2rem;
+        }
+    }
+}
+

@@ -1,0 +1,10 @@
+name: Crawlers
+form: $/nextico/crawler/models/crawler/fields.yaml
+modelClass: Nextico\Crawler\Models\Crawler
+defaultRedirect: nextico/crawler/crawlers
+create:
+    redirect: 'nextico/crawler/crawlers/update/:id'
+    redirectClose: nextico/crawler/crawlers
+update:
+    redirect: nextico/crawler/crawlers
+    redirectClose: nextico/crawler/crawlers

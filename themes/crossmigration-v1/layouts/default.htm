@@ -1,0 +1,55 @@
+description = "Default layout"
+
+[session]
+security = "all"
+redirect = "search"
+==
+<?php 
+
+use Nextico\Structure\Models\Expert as ExpertModel;
+
+function onStart() {
+    $currentUserExpertProfile = ExpertModel::currentUser()->first();
+    $this->page['currentUserExpertProfile'] = $currentUserExpertProfile;
+}
+
+?>
+==
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{ this.page.title }}</title>
+        <meta name="description" content="{{ this.page.meta_description }}">
+        <meta name="title" content="{{ this.page.meta_title }}">
+        <meta name="author" content="CrossMigration">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        {% partial '_head' %}
+
+    </head>
+    <body id="page-body" class="header-fixed">
+
+        {% partial '_header' %}
+
+        
+        <!-- Content -->
+        <section id="layout-content">     
+            
+            {% flash %}
+            <p
+                data-control="flash-message"
+                class="flash-message fade {{ type }}"
+                data-interval="5">
+                {{ message }}
+            </p>
+            {% endflash %}
+            
+            
+            {% page %}
+        </section>
+
+        {% partial '_footer' %}
+
+    </body>
+</html>

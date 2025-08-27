@@ -1,0 +1,63 @@
+plugin:
+    name: 'nextico.crawler::lang.plugin.name'
+    description: 'nextico.crawler::lang.plugin.description'
+    author: Nextico
+    icon: oc-icon-cogs
+    homepage: ''
+permissions:
+    manage_sources:
+        tab: 'nextico.crawler::lang.plugin.name'
+        label: 'nextico.crawler::lang.manage_sources'
+    manage_articles:
+        tab: 'nextico.crawler::lang.plugin.name'
+        label: 'nextico.crawler::lang.manage_articles'
+    manage_taxonomies:
+        tab: 'nextico.crawler::lang.plugin.name'
+        label: 'nextico.crawler::lang.manage_taxonomies'
+    manage_keywords:
+        tab: 'nextico.crawler::lang.plugin.name'
+        label: 'nextico.crawler::lang.manage_keywords'
+    manage_wos_items:
+        tab: 'nextico.crawler::lang.plugin.name'
+        label: 'nextico.crawler::lang.manage_wos_items'
+    manage_importers:
+        tab: 'nextico.crawler::lang.plugin.name'
+        label: 'nextico.crawler::lang.manage_importers'
+navigation:
+    main-menu-item:
+        label: 'nextico.crawler::lang.plugin.name'
+        url: nextico/crawler/crawlers
+        icon: icon-gears
+        permissions:
+            - manage_sources
+        sideMenu:
+            side-menu-item4:
+                label: 'nextico.crawler::lang.html_sources'
+                url: nextico/crawler/sources
+                icon: icon-th-list
+                permissions:
+                    - manage_sources
+            side-menu-item2:
+                label: 'nextico.crawler::lang.api_crawlers'
+                url: nextico/crawler/crawlers
+                icon: icon-sitemap
+                permissions:
+                    - manage_sources
+            side-menu-item:
+                label: 'WoS Items'
+                url: nextico/crawler/wositems
+                icon: icon-list-alt
+                permissions:
+                    - manage_wos_items
+            side-menu-item3:
+                label: Importers
+                url: nextico/crawler/importers
+                icon: icon-file-excel-o
+                permissions:
+                    - manage_importers
+            side-menu-item5:
+                label: 'DOI Files'
+                url: nextico/crawler/doifiles
+                icon: icon-list-alt
+                permissions:
+                    - manage_importers

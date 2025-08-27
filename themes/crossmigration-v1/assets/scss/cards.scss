@@ -1,0 +1,308 @@
+
+@import 'partials/variables';
+
+ul.card-deck {
+    padding: 0;
+    
+    .card {
+        flex: 1 0 45%;
+        margin-bottom: 24px;
+    }
+}
+ul.card-deck-3 {
+    .card {
+        flex: 1 0 30%;
+    }
+}
+
+.bg-cards {
+    .card {
+        border-radius: 0;
+        border: 0px none;
+        background: $blue;
+        color: #fff;
+    }
+
+    .card-header {
+        background-color: $dark-gray;
+        background-repeat: no-repeat;
+        background-position:  center center;
+        background-size: cover;
+        border-radius: 0;
+        border: 0px none;
+        font-size: 58px;
+        font-weight: 900;
+        padding: 50px 30px 40px;
+    }
+
+    .card:hover {
+        cursor: pointer;
+        background: $dark-gray;
+
+        .card-header {
+            color: $blue;
+        }
+    }
+    .card-disabled:hover {
+        cursor: initial;
+        background: $blue;
+
+        .card-header {
+            color: #fff;
+        }
+    }
+
+    .card-database {
+        .card-header {
+            background-image: url(../images/cards/bg-database.jpg);
+        }
+    }
+    .card-output {
+        .card-header {
+            background-image: url(../images/cards/bg-output.jpg);
+        }
+    }
+    .card-taxonomy {
+        .card-header {
+            background-image: url(../images/cards/bg-taxonomy.jpg);
+        }
+    }
+    .card-experts {
+        .card-header {
+            background-image: url(../images/cards/bg-experts.jpg);
+        }
+    }
+
+    .card-briefs {
+        .card-header {
+            background-image: url(../images/cards/bg-briefs.jpg);
+        }
+    }
+    .card-indicators {
+        .card-header {
+            background-image: url(../images/cards/bg-indicators.jpg);
+        }
+    }
+    .card-scenarios {
+        .card-header {
+            background-image: url(../images/cards/bg-scenarios.jpg);
+        }
+    }
+    .card-agenda {
+        .card-header {
+            background-image: url(../images/cards/bg-agenda.jpg);
+        }
+    }
+    .card-publications {
+        .card-header {
+            background-image: url(../images/cards/bg-publications.jpg);
+        }
+    }
+    .card-studies {
+        .card-header {
+            background-image: url(../images/cards/bg-studies.jpg);
+        }
+    }
+
+    
+}
+.card-deck-3 {
+    .card-header {
+        font-size: 26px;
+    }
+}
+.icon-cards {
+    .card-body {
+        padding-left: 130px;
+        background-repeat: no-repeat;
+        background-position: left top;
+        background-size: 120px auto;
+    }
+
+    .card-database {
+        .card-body {
+            background-image: url(../images/elemente-cross/icoane/data_alb.svg);
+        }
+    }
+    .card-output {
+        .card-body {
+            background-image: url(../images/elemente-cross/icoane/output_alb.svg);
+        }
+    }
+    .card-taxonomy {
+        .card-body {
+            background-image: url(../images/elemente-cross/icoane/taxo_alb.svg);
+        }
+    }
+    .card-experts {
+        .card-body {
+            background-image: url(../images/elemente-cross/icoane/expert_alb.svg);
+        }
+    }
+}
+
+.icon-cards.policy-indicators-cards {
+
+    font-family: $montserrat;
+    font-size: 18px;
+    border-bottom: none;
+    
+    .card-briefs {
+        position: relative;
+        min-height: 120px;
+        border: none;
+
+        &.folder-mask::after {
+            left: 30px;
+            background-image: url(../images/elemente-cross/cm_masca_folder-1-black.svg);
+        }
+    }
+    
+    a {
+        color: $dark-gray;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 30px 20px 10px 110px;
+        background: #fff;
+        border: none;
+
+        &::before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 16px;
+            bottom: 0;
+            left: 0;
+            width: 110px;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: auto 80px;
+        }
+
+        &.icon-migration-policy-indicators-citizenshiphtm::before {
+            background-image: url(../images/icons/citizenship.png);
+        }
+        &.icon-migration-policy-indicators-admissionhtm::before {
+            background-image: url(../images/icons/admission.png);
+        }
+        &.icon-migration-policy-indicators-integrationhtm::before {
+            background-image: url(../images/icons/integration.png);
+        }
+        &.icon-migration-policy-indicators-emigrationdiaspora-policieshtm::before {
+            background-image: url(../images/icons/emigration.png);
+        }
+        &.icon-migration-policy-indicators-governancehtm::before {
+            background-image: url(../images/icons/governance.png);
+        }
+        &.icon-migration-policy-indicators-irregular-expulsion-and-return-policieshtm::before {
+            background-image: url(../images/icons/irregular-migration.png);
+        }
+        
+        &:hover, 
+        &.active {
+            background: $blue;
+            color: #fff;
+        }
+    }
+
+    
+}
+
+.overlay-link {
+    z-index: 200;
+}
+
+@media (min-width: 1200px) {
+    .output-cards {
+        .card-header {
+            min-height: 160px;
+        }
+    }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+    .output-cards {
+        .card-header {
+            min-height: 190px;
+        }
+    }
+}
+@media (max-width: 991px) {
+    .bg-cards {
+        .card-header {
+            font-size: 44px;
+        }
+    }
+    ul.card-deck-3 {        
+        .card {
+            flex: 1 0 45%;
+        }
+    }
+    .output-cards {
+        .card-header {
+            font-size: 26px;
+            min-height: 160px;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    ul.card-deck {        
+        .card {
+            flex: 1 0 95%;
+        }
+    }
+
+    ul.card-deck.policy-indicators-cards {  
+        flex-flow: row wrap;
+        font-size: 14px;
+        border-bottom: none;
+        
+        .card-briefs {
+            min-height: 100px;
+        }
+              
+        .card {
+            flex: 1 0 45%;
+            margin: 8px;
+        }
+
+        a {
+            padding: 14px 6px 0px 70px;
+    
+            &::before {
+                top: 10px;
+                width: 70px;
+                background-size: auto 50px;
+            }
+        }
+    }
+}
+
+@media (max-width: 430px) {
+
+    ul.card-deck.policy-indicators-cards {  
+
+        font-size: 12px;
+
+        .card-briefs {
+            min-height: 120px;
+        }
+        
+        a {
+            padding: 70px 6px 0px 6px;
+    
+            &::before {
+                top: -30px;
+                width: 60px;
+                background-size: auto 50px;
+            }
+        }
+    }
+}
+

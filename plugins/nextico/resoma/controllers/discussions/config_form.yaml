@@ -1,0 +1,10 @@
+name: Discussions
+form: $/nextico/resoma/models/discussion/fields.yaml
+modelClass: Nextico\Resoma\Models\Discussion
+defaultRedirect: nextico/resoma/discussions
+create:
+    redirect: 'nextico/resoma/discussions/update/:id'
+    redirectClose: nextico/resoma/discussions
+update:
+    redirect: nextico/resoma/discussions
+    redirectClose: nextico/resoma/discussions

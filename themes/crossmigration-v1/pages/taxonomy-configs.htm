@@ -1,0 +1,23 @@
+title = "Taxonomy Configs"
+url = "/taxonomy-configs/:id"
+layout = "dark-subheader-sidebar-large"
+is_hidden = 0
+
+[taxonomyConfigsList]
+id = "{{ :id }}"
+modelClass = "Nextico\Structure\Models\Taxonomy"
+isDev = 1
+
+[session]
+security = "user"
+redirect = "login"
+
+[session session2]
+security = "all"
+allowedUserGroups[] = "taxonomy-editors"
+allowedUserGroups[] = "moderators"
+redirect = "forbidden-403"
+==
+{% component 'taxonomyConfigsList' %}
+{% component 'session' %}
+{% component 'session2' %}

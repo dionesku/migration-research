@@ -1,0 +1,32 @@
+fields:
+    title:
+        label: 'nextico.crawler::lang.title'
+        span: full
+        type: text
+    doi_code:
+        label: 'nextico.crawler::lang.doi_code'
+        span: full
+        type: text
+    original_url:
+        label: 'nextico.crawler::lang.original_url'
+        span: full
+        type: text
+    abstract_text:
+        label: 'nextico.crawler::lang.abstract_text'
+        size: small
+        span: full
+        type: textarea
+    body_text:
+        label: 'nextico.crawler::lang.body_text'
+        size: large
+        span: full
+        type: textarea
+    publish_date:
+        label: 'nextico.crawler::lang.publish_date'
+        mode: datetime
+        span: auto
+        type: datepicker
+    source_id:
+        label: 'nextico.crawler::lang.source'
+        span: auto
+        type: text

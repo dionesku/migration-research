@@ -1,0 +1,16 @@
+title = "Do you have a question?"
+url = "/feedback"
+layout = "dark-subheader-sidebar"
+description = "Are you interested in what research has to say on a certain topic? Have you already consulted the Migration Research Hub guides and still can't find what you’re looking for? Is something not working correctly? Please contact us using this form."
+is_hidden = 0
+
+[contactForm]
+==
+{% put darksubheader %}
+<div class="folder-element">
+    <h1 class="extra-large">{{ this.page.title }}</h1>
+    <p>{{ this.page.description }}</p>
+</div>
+{% endput %}
+
+{% component 'contactForm' %}

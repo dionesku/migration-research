@@ -1,0 +1,9 @@
+{% if expert.avatar %}
+
+<img src="{{ expert.avatar.getThumb(158, 158, { mode : 'crop' } ) }}" class="avatar-image" alt="{{ expert.last_name }}, {{ expert.first_name }} {{ expert.middle_name
+}}" >
+{% else %}
+<img src="{{ 'assets/images/avatar-1-large.png'|theme }}" class="avatar-image" alt="{{ expert.last_name }}, {{ expert.first_name }} {{ expert.middle_name
+}}" >
+{% endif %}
+

@@ -1,0 +1,51 @@
+
+<div class="cm-footer bg-primary" style="padding-bottom: 1rem;">
+    <div class="container">
+
+        <div class="row justify-content-left">
+            <div class="col col-sm-13">
+
+                <nav class="navbar navbar-expand-lg navbar-dark navbar-footer-cm">
+
+                    <a class="navbar-brand partners-logo" href="{{ 'home'|page }}">CrossMigration Partners</a>
+                </nav>
+                
+                <div class="row">
+                    <div class="col-md-10 col-sm-12 footer-newhome2">
+                        <p class="eu-credit-text">This project has received funding from the European Union’s Horizon 2020 research and innovation programme under the grant agreements Ares(2017) 5627812-770121</p>
+
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<p class="back-to-top-holder">
+    <a href="#top" class="back-to-top">back to top</a>
+</p>
+
+<div class="backdrop-overlay"></div>
+
+<!-- Scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+
+<script src="{{ [
+    '~/themes/crossmigration-v1/assets/vendor/twbs/bootstrap/dist/js/bootstrap.min.js',
+]|theme }}"></script>
+
+
+<script src="https://unpkg.com/simplebar@latest/dist/simplebar.js"></script>
+
+<script src="{{ [
+    '~/themes/crossmigration-v1/assets/vendor/selectize-bootstrap-4-style-master/dist/js/selectize/standalone/selectize.min.js',
+    '~/themes/crossmigration-v1/assets/vendor/selectize-bootstrap-4-style-master/plugins/remove_button/plugin.js',
+    'assets/js/scripts.js',
+]|theme }}"></script>
+
+
+{% framework extras %}
+{% scripts %}

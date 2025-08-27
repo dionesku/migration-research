@@ -1,0 +1,16 @@
+title = "My Submissions"
+url = "/my-submissions"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[mySubmissions]
+perPage = 500
+
+[session]
+security = "user"
+allowedUserGroups[] = "experts"
+allowedUserGroups[] = "taxonomy-editors"
+allowedUserGroups[] = "moderators"
+redirect = "login"
+==
+{% component 'mySubmissions' %}

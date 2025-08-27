@@ -1,0 +1,123 @@
+
+
+{{ form_open({
+    'method': 'post',
+    'url': '/taxonomies-dev/' ~ selectedTaxonomy.id,
+    'id': 'search-customisation-form', 
+    'class': 'validation-form search-config-form ' ~ (editableConfig ? 'editable' : 'locked')
+}) }}
+
+
+<input type="hidden" name="initialPageHash" value="{{ initialPageHash }}">
+<input type="hidden" name="top20AutomaticScore" value="{{ avg20 }}">
+
+<div class="cm-form-section">    
+    <h3 class="cm-section-title">Main Query</h3>
+
+    <div class="form-group">
+
+        <textarea class="form-control query-input" name="query" rows="3">{{ inputData.query|lower }}</textarea>
+    </div>
+</div>
+
+
+<div class="cm-form-section keyword-form-section">    
+    <h3 class="cm-section-title">Keywords</h3>
+
+
+    {% set kwdIndex = 0 %}
+
+    {% for keyword in inputData.keywords %}
+
+    {% if keyword %}
+    <div class="form-group form-check keyword-form-group">
+        <input type="checkbox" 
+               class="form-check-input" 
+               name="kwc[]" 
+               {{ (kwdIndex in inputData.keywordsChecked or inputData.keywordsChecked is empty ? 'checked="checked"' : '') }}
+               value="{{ kwdIndex }}">
+
+               <input type="text" class="form-control keyword-input" name="kw[]" value="{{ keyword }}">
+    </div>
+
+    {% set kwdIndex = kwdIndex + 1 %}
+
+    {% endif %}
+    {% endfor %}
+    
+    {% if inputData.keywords is empty %}
+    
+    <div class="form-group form-check keyword-form-group">
+        <input type="checkbox" 
+               class="form-check-input" 
+               name="kwc[]" 
+               checked="checked"
+               value="0">
+
+               <input type="text" class="form-control keyword-input" name="kw[]" value="">
+    </div>
+    
+    {% endif %}
+
+</div>
+
+
+<div class="row pb-5">
+    <div class="form-group  col-sm col-xs-8">
+        <a href="#add-new-keyword" class="btn btn-cm new-keyword-btn">
+            <i class="far fa-plus-circle"></i>
+            Add new keyword
+        </a>
+    </div>
+</div>
+
+<div class="row p-2 pb-1 fixed-bottom bg-dark text-right">
+
+    <div class="container-fluid">
+
+
+        <div class="row justify-content-center">
+                <div class="col-lg-11 col-md-10 text-left text-light">
+                    <!--
+                    <p style="font-size: 18px; margin: 10px auto;"><strong>Automatic score: </strong><br>
+                    Top 20: <strong>{{ avg20 }}</strong>% | Top 50: <strong>{{ avg50 }}</strong>% | Top 100: <strong>{{ avg100 }}</strong>%</p>
+                    -->
+                    
+                    {% partial '@_version-selector' %}
+                    
+            </div>
+        
+
+            <div class="col-lg-3 col-md-4">
+ 
+                        
+                <!--
+                {% if editableConfig %}
+                
+                
+                 <button type="button" class="btn btn-cm btn-fixed-footer-primary btn-block">
+                    <i class="far fa-check-circle"></i>
+                    Update
+                </button>
+                <button type="button" class="btn btn-cm btn-fixed-footer-success btn-save-taxonomy-config btn-block">
+                    <i class="far fa-save"></i>
+                    Save Config
+                </button>
+                
+                {% else %}
+                
+                <button type="button" class="btn btn-cm btn-fixed-footer-primary btn-block">
+                    <i class="far fa-copy"></i>
+                    Duplicate
+                </button>
+                
+                {% endif %}
+            -->
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+{{ form_close() }}

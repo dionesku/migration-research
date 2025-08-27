@@ -1,0 +1,124 @@
+
+
+tabs: 
+    fields:
+
+        title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.title'
+            span: left
+            type: text
+            placeholder: 'Title of the policy brief'
+            cssClass: 'col-sm col-xs-16'
+
+        original_title:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_title'
+            span: auto
+            type: text
+            placeholder: 'Original title of the policy brief, if different from English'
+            cssClass: 'col-sm col-xs-16'            
+        
+        abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.english_abstract'
+            size: small
+            span: left
+            type: textarea
+            placeholder: "Short summary of the policy brief"
+            cssClass: 'col-sm-8 col-xs-16'
+
+        original_abstract:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_abstract'
+            size: small
+            span: right
+            type: textarea
+            placeholder: 'Original summary of the policy brief, if different from English'
+            cssClass: 'col-sm-8 col-xs-16'
+            
+        year: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.year'
+            type: text 
+            span: auto
+            placeholder: 'Year the brief was issued'
+            cssClass: 'col-sm-8 col-xs-16'
+
+        item_number:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.policy_brief_number'
+            span: auto
+            type: text
+            placeholder: 'Number of brief or paper, if applicable'
+            cssClass: 'col-sm-8 col-xs-16'
+
+        publisher:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.publisher'
+            type: recordfinder
+            list: $/nextico/structure/models/entity/columns.yaml
+            scope: organisations
+            nameFrom: organisation_name
+            descriptionFrom: label
+            span: full
+            context: 
+                - create 
+                - update
+                
+        publisher_name: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.name'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Publisher Name'
+            cssClass: 'col-sm col-xs-16 is-required'
+            
+        publisher_url: 
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.url'
+            type: text 
+            context: 
+                - frontend
+            placeholder: 'Publisher URL'
+            cssClass: 'col-sm col-xs-16'
+
+
+        issn:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.issn'
+            span: auto
+            type: text
+            placeholder: 'ISSN Code, if applicable'
+            cssClass: 'col-sm col-xs-16'
+
+        url:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.original_link'
+            span: full
+            type: text
+            placeholder: 'URL to the online document'
+            cssClass: 'col-sm col-xs-16'
+
+        language:
+            tab: 'nextico.structure::lang.main_info'
+            label: 'nextico.structure::lang.language'
+            span: auto
+            type: dropdown
+            placeholder: 'Please Select -'
+            cssClass: 'col-sm col-xs-16'
+
+            
+        keywords:
+            tab: 'nextico.structure::lang.main_info'
+            span: full
+            mode: relation
+            type: taglist
+            label: 'nextico.structure::lang.keywords'
+            nameFrom: title
+            context: 
+                - import
+                - frontend
+        
+

@@ -1,0 +1,19 @@
+columns:
+    id:
+        label: id
+        type: number
+        width: 80px
+
+    total_items:
+        label: total_items
+        type: number
+        width: 140px
+
+    title:
+        label: title
+        type: text
+    
+    created_at:
+        label: created_at
+        type: datetime
+        width: 200px

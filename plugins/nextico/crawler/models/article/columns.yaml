@@ -1,0 +1,20 @@
+columns:
+    id:
+        label: ID
+        type: number
+        searchable: true
+        sortable: true
+    title:
+        label: 'nextico.crawler::lang.title'
+        type: text
+        searchable: true
+    source_id:
+        label: 'nextico.crawler::lang.source'
+        type: text
+        searchable: true
+        sortable: true
+    doi_code:
+        label: 'nextico.crawler::lang.doi_code'
+        type: text
+        searchable: true
+        sortable: true

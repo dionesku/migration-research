@@ -1,0 +1,40 @@
+[viewBag]
+==
+<!-- Scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+
+<script src="{{ [
+    'assets/vendor/twbs/bootstrap/dist/js/bootstrap.min.js',
+]|theme }}"></script>
+
+
+<script src="https://unpkg.com/simplebar@latest/dist/simplebar.js"></script>
+
+<script src="{{ [
+    'assets/vendor/selectize-bootstrap-4-style-master/dist/js/selectize/standalone/selectize.js',
+    'assets/vendor/selectize-bootstrap-4-style-master/plugins/remove_button/plugin.js',
+    'assets/vendor/selectize-bootstrap-4-style-master/plugins/deselect_item/plugin.js',
+    'assets/vendor/readmore-js/readmore.js',
+    'assets/js/page-tabs.js', 
+    'assets/js/scripts.js'
+]|theme }}"></script>
+
+
+<script defer src="/plugins/nextico/structure/assets/amcharts4/core.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/charts.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/plugins/forceDirected.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/maps.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/geodata/worldHigh.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/themes/dataviz.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/themes/animated.js"></script>
+
+
+{% if pageJsAssets %}
+<script src="{{ pageJsAssets|theme }}"></script>
+{% endif %}
+
+
+{% framework extras %}
+{% scripts %}

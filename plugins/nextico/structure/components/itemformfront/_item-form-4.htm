@@ -1,0 +1,51 @@
+<!-- section about -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">About</h3>
+    <div class="row">
+            {{ formWidget.renderField('abstract')|raw }}
+            {{ formWidget.renderField('original_abstract')|raw }}
+    </div>
+</div>
+<!-- end section about -->
+
+<!-- section volume -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">Volume</h3>
+    <div class="row">
+        {{ formWidget.renderField('parent_data_title')|raw }}
+        {{ formWidget.renderField('parent_data_original_title')|raw }}
+    </div>
+    <div class="row">
+        {{ formWidget.renderField('edition')|raw }}
+        {{ formWidget.renderField('page_numbers')|raw }}
+        {{ formWidget.renderField('year')|raw }}
+    </div>
+</div>
+<!-- end section volume -->
+
+<!-- section publisher -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">Publisher</h3>
+    <div class="row">
+        {{ formWidget.renderField('publisher_name')|raw }}
+        {{ formWidget.renderField('location')|raw }}
+        {{ formWidget.renderField('publisher_url')|raw }}
+    </div>
+</div>
+<!-- end section publisher -->
+
+<!-- section reference -->
+<div class="cm-form-section">
+    <h3 class="cm-section-title">Reference</h3>
+    <div class="row">
+        {{ formWidget.renderField('doi')|raw }}
+        {{ formWidget.renderField('url')|raw }}
+        {{ formWidget.renderField('isbn')|raw }}
+    </div>
+    <div class="row">
+        {{ formWidget.renderField('access_type')|raw }}
+        {{ formWidget.renderField('language')|raw }}
+        {{ formWidget.renderField('online_publication_date')|raw }}
+    </div>
+</div>
+<!-- end section publisher -->

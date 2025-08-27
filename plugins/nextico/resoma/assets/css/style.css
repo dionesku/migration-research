@@ -1,0 +1,33 @@
+.btn-discussions {
+    font-style: normal;
+    font-weight: bold;
+    border-bottom: 2px solid #ffffff;
+    color: #00ade8;
+    padding: 0px 0px 3px 0px;
+    margin: 0px;
+}
+
+.btn-discussions:hover {
+    font-style: normal;
+    font-weight: bold;
+    border-bottom: 2px solid #00ade8;
+    padding: 0px 0px 3px 0px;
+    margin: 0px;
+    color: #ffffff;
+}
+
+a.comment-link {
+    font-size: 1.3em;
+    color: #000000;
+    font-weight: bold;
+    padding: 0px 10px;
+}
+
+.comment-links-container {
+    position: absolute;
+    right: 0px;
+}
+
+.text-italic {
+    font-style: italic;
+}

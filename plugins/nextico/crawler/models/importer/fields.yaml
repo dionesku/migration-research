@@ -1,0 +1,51 @@
+tabs:
+
+    fields:
+
+        title:
+            label: Title
+            span: auto
+            type: text
+            tab: Settings
+
+        items_type:
+            label: Items Type
+            span: auto
+            type: dropdown
+            tab: Settings
+
+        import_file:
+            label: File to Import
+            mode: file
+            useCaption: true
+            span: full
+            type: fileupload
+            tab: Settings
+
+        mappings:
+            label: 'Map Database fields to XLS columns'
+            span: full
+            type: nestedform
+            tab: Mappings
+            context:
+                - update
+
+        data_preview:
+            span: full
+            path: $/nextico/crawler/models/importer/_data_preview.htm
+            type: partial
+            tab: 'Data Preview'
+            context:
+                - update
+
+        items_crawled_preview:
+            span: full
+            path: $/nextico/crawler/models/importer/_items_crawled_preview.htm
+            type: partial
+            tab: 'Items Crawled'
+            context:
+                - update
+                - preview
+
+
+

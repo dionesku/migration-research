@@ -1,0 +1,10 @@
+name: Posts
+form: $/crossmigration/blog/models/post/fields.yaml
+modelClass: Crossmigration\Blog\Models\Post
+defaultRedirect: crossmigration/blog/posts
+create:
+    redirect: 'crossmigration/blog/posts/update/:id'
+    redirectClose: crossmigration/blog/posts
+update:
+    redirect: crossmigration/blog/posts
+    redirectClose: crossmigration/blog/posts

@@ -1,0 +1,15 @@
+list: $/nextico/structure/models/integrationtaxonomy/columns.yaml
+modelClass: Nextico\Structure\Models\IntegrationTaxonomy
+title: IntegrationTaxonomies
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: false
+recordsPerPage: 200
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'nextico/structure/integrationtaxonomies/update/:id'
+
+showTree: true
+treeExpanded: true

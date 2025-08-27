@@ -1,0 +1,22 @@
+{% if __SELF__.items is not empty %}
+<ul class="card-columns issue-briefs-list">
+    {% for item in __SELF__.items %}
+    
+    <li class="card issue-briefs-list-item">
+        <h4>
+            {% if item.attachment.path %}
+            <a href="{{ item.attachment.path }}" target="_blank">{{ item.title }}</a>
+            {% else %}
+            {{ item.title }}
+            {% endif %}
+        
+        </h4>
+        <p>
+            <strong>Authors: </strong> {{ item.authors }}
+        </p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<h4 class="alert alert-primary">No Items Found!</h4>
+{% endif %}

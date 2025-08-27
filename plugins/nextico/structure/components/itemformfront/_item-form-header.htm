@@ -1,0 +1,81 @@
+<div class="bg-dark text-light py-5">
+
+    <div class="container">
+        <div class="row justify-content-left">
+
+            <div class="col-16 col-sm-13">
+
+
+                                       <div class="folder-element">
+
+
+                            <div class="dropdown">
+                                <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    {{ typeName }}
+                                </a>
+
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+
+                                    {% for itemId, item in __SELF__.itemTypes %}
+
+                                    <a class="dropdown-item" 
+                                       data-request="{{ __SELF__}}::onRefresh" 
+                                       data-request-data="'Item[type]': '{{ itemId }}', 'scrollTop': false"
+                                       href="/item-form/{{ itemId }}">{{ item.name }}</a>
+
+                                    {% endfor %}
+
+                                </div>
+                            </div>
+
+
+                            {% if __SELF__.selectedType.description %}
+                            <p>{{ __SELF__.selectedType.description }}</p>
+                            
+                            {% endif %}
+
+                        </div>
+                        
+                        <p class="required-field-info" style="font-size: 15px; margin: -2rem auto 1.5rem;">Mandatory fields are marked with a blue dot</p>
+                
+
+
+                <div class="row">
+
+                    <!-- Book - add Book Type selector -->
+                    {% if typeId in [3] %}
+                    {{ formWidget.renderField('book_type')|raw }}
+                    {% endif %}
+
+                    {{ formWidget.renderField('title')|raw }}
+
+                    <!-- Project, Data Set -->
+                    {% if typeId in [9] %}
+                    {{ formWidget.renderField('original_title')|raw }}
+                    {{ formWidget.renderField('project_acronym')|raw }}
+                    {{ formWidget.renderField('project_id')|raw }}
+
+                    <!-- Data Set -->
+                    {% elseif typeId in [10] %}
+                    {{ formWidget.renderField('original_title')|raw }}
+                    {{ formWidget.renderField('dataset_id')|raw }}
+
+                    {% else %} 
+                    {{ formWidget.renderField('original_title')|raw }}
+                    
+                    {% endif %}
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+
+
+
+    </div>
+
+</div>

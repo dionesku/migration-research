@@ -1,0 +1,13 @@
+title = "Resoma Topic"
+url = "/resoma-topic/:id"
+layout = "resoma"
+is_hidden = 0
+
+[resomaTopic]
+id = "{{ :id }}"
+
+[resomaPublications]
+topicId = "{{ :id }}"
+
+==
+{% component 'resomaTopic' %}

@@ -1,0 +1,213 @@
+@import 'partials/variables';
+@import 'partials/buttons';
+
+
+.cm-page2 {
+    .font-montserrat {
+        font-family: $montserrat;
+    }
+
+    .extra-large {
+        font-size: 64px;
+        line-height: 60px;
+        font-weight: 900;
+    }
+
+    .font-about {
+        font-size: 20px;
+        font-weight: 600;
+
+        span {
+            border-bottom: 4px solid $light-gray;
+            line-height: 1.5;
+        }
+    }
+
+    .cm-header-footer-hub {
+
+        letter-spacing: normal;
+
+        .font-spacing {
+            p {
+                letter-spacing: normal;
+            }
+
+
+        }
+
+        h3 {
+            font-size: 26px;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        .img-parteneri {
+            background-image: url(../images/svg/logo-imiscoe.svg);
+            height: 55px;
+            background-position: left;
+            background-repeat: no-repeat;
+            margin-left: -10px;
+        }
+
+        .font-italic {
+            font-size: 18px;
+        }
+
+        ul {
+            li {
+                list-style: none;
+                margin-bottom: 7px;
+            }
+        }
+
+        .blue-white-link {
+            border-bottom: 5px solid $dark-gray;
+            font-family: $montserrat;
+            font-size: 26px;
+            padding-bottom: 4px;
+
+            &:hover {
+                border-bottom: 4px solid $blue;
+            }
+        }
+
+        .contact-twitter-email {
+            a {
+                font-size: 18px;
+                font-family: $caslon;
+                border-bottom: 2px solid $dark-gray;
+            }
+        }
+    }
+
+
+
+
+
+    .cm-team {
+        a {
+            font-size: 21px;
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+
+        h3 {
+            a {
+                border-bottom: 4px solid $blue;
+
+                &:hover {
+                    border-bottom: 4px solid $light-gray;
+                }
+            }
+        }
+
+        ul {
+            li {
+                list-style: none;
+                font-size: 18px;
+                line-height: 1.1;
+
+            }
+
+            a {
+                font-size: 18px;
+
+                &:hover {
+                    color: $dark-gray;
+                }
+            }
+        }
+
+        .folder-element {
+
+            padding: 2% 2% 0;
+
+        }
+
+
+    }
+
+    .cm-updates {
+        .folder-element {
+            padding: 2%;
+
+        }
+    }
+
+
+
+    .cm-partners {
+        .partners-line-height {
+            line-height: 5;
+
+            p {
+                display: inline-block;
+            }
+
+            img {
+                opacity: 1;
+            }
+        }
+
+    }
+
+    .cm-updates,
+    .cm-team,
+    .cm-partners {
+        .folder-element::before {
+            background: url(../images/svg/cm_folder_alb_lung_grosime_005.svg) no-repeat left top;
+        }
+    }
+
+
+
+    .cm-about-taxonomy {
+      
+
+        a {
+            font-size: 26px;
+            font-family: $montserrat;
+            border-bottom: 5px solid;
+            color: $blue;
+
+            &:hover {
+
+                text-decoration: none;
+                border-bottom: 5px solid $dark-gray;
+            }
+        }
+
+        i {
+            font-size: 14px;
+        }
+    }
+
+    .cm-taxonomy {
+        p{
+            font-size: 20px;
+            font-weight: 600;
+        }
+    }
+
+
+
+    .cm-footer {
+        span {
+            font-size: 18px;
+            margin-right: 6rem;
+        }
+
+        padding-bottom: 0;
+        padding-top: 0;
+    }
+
+
+    .footer-newhome2 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}

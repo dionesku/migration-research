@@ -1,0 +1,33 @@
+fields:
+    title:
+        label: 'Publication Title'
+        span: full
+        type: text
+    attachment:
+        label: Attachment
+        type: fileupload
+        mode: file
+        span: left
+    external_link:
+        label: External Link
+        type: text
+        span: right
+    topic:
+        label: Topic
+        type: relation
+        span: full
+        nameFrom: title
+        emptyOption: '-- None --'
+    authors:
+        label: Authors
+        span: full
+        type: text
+    description:
+        label: 'Publication Description'
+        size: large
+        span: full
+        type: richeditor
+    status:
+        label: Status
+        span: auto
+        type: switch

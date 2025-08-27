@@ -1,0 +1,15 @@
+<input type="hidden" name="viewType" value="{{ searchViewType }}">
+
+
+{% if searchViewType == 'list' %}
+<a href="#view-stats" data-request="{{ __SELF__ }}::onSearch" data-request-data="viewType: 'stats'" class="view-search-stats blue-white-link mr-2">
+    view stats
+</a>
+{% else %}
+<a href="#view-results" data-request="{{ __SELF__ }}::onSearch" data-request-data="viewType: 'list'" class="view-search-stats blue-white-link mr-2">
+    view items
+</a>
+{% endif %}
+<a href="#export-stats" class="export-filters blue-white-link">
+    export stats
+</a>

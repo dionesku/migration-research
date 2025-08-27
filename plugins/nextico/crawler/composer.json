@@ -1,0 +1,25 @@
+{
+  "name": "nextico/crawler",
+  "description": "CrossMigration Crawler",
+  "keywords": [
+    "october",
+    "excel",
+    "plugin"
+  ],
+  "authors": [
+    {
+      "name": "Dragos Ionescu",
+      "email": "dragos.ionescu@nextico.ro"
+    }
+  ],
+  "require": {
+    "php": ">=7.0.0", 
+    "elasticsearch/elasticsearch": "~6.0",
+    "campo/random-user-agent": "^1.3",
+    "box/spout": "^2.7"
+  },
+  "autoload": {
+    "psr-4": {
+    }
+  }
+}

@@ -1,0 +1,10 @@
+name: Topics
+form: $/nextico/resoma/models/topic/fields.yaml
+modelClass: Nextico\Resoma\Models\Topic
+defaultRedirect: nextico/resoma/topics
+create:
+    redirect: 'nextico/resoma/topics/update/:id'
+    redirectClose: nextico/resoma/topics
+update:
+    redirect: nextico/resoma/topics
+    redirectClose: nextico/resoma/topics

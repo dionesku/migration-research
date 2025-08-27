@@ -1,0 +1,16 @@
+{% set currentYear = __SELF__.currentYear %}
+
+{% if __SELF__.topics.currentYearTopics is not empty %}
+<h3>{{ currentYear }} Topics</h3>
+<div style="padding: 14px 24px; background-color: #f0f9fc; margin-bottom: 50px;">
+    {% partial "@partials/topics-list.htm" topics=__SELF__.topics.currentYearTopics %}
+</div>
+{% endif %}
+
+{% if __SELF__.topics.olderTopics is not empty %}
+
+{% if __SELF__.topics.currentYearTopics is not empty %}
+<h3>Previous Topics</h3>
+{% endif %}
+{% partial "@partials/topics-list.htm" topics=__SELF__.topics.olderTopics %}
+{% endif %}

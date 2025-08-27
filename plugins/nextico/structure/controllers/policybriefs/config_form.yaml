@@ -1,0 +1,10 @@
+name: PolicyBriefs
+form: $/nextico/structure/models/policybrief/fields.yaml
+modelClass: Nextico\Structure\Models\PolicyBrief
+defaultRedirect: nextico/structure/policybriefs
+create:
+    redirect: 'nextico/structure/policybriefs/update/:id'
+    redirectClose: nextico/structure/policybriefs
+update:
+    redirect: nextico/structure/policybriefs
+    redirectClose: nextico/structure/policybriefs

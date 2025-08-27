@@ -1,0 +1,62 @@
+{% put darksubheader %}
+<div class="folder-element">
+    <h1>{{ selectedTaxonomy.title }}</h1>
+    <h5>{{ selectedTaxonomy.taxonomy_code }}</h5>
+    
+    {% if selectedTaxonomy.description %}
+    <p>{{ selectedTaxonomy.description|raw }}</p>
+    {% endif %}
+</div>
+{% endput %}
+
+{% set taxonomy_dev_advanced = 'taxonomies-dev-advanced' %}
+
+{% if hasType == 0 %}
+    {% set taxonomy_dev_advanced = 'integration-taxonomies-dev-advanced' %}
+{% endif %}
+
+<div id="search-results-holder">
+    {% if taxonomyConfigs is empty %} 
+    <h2>No taxonomy configs submitted yet!</h2>
+    <p>
+        <a href="{{ taxonomy_dev_advanced|page({'id': selectedTaxonomy.id }) }}" target="_blank">New taxonomy config!</a>
+    </p>
+    {% else %}
+    <p>
+        <a href="{{ taxonomy_dev_advanced|page({'id': selectedTaxonomy.id }) }}" target="_blank">New taxonomy config!</a>
+    </p>
+    <table class="table table-bordered table-striped tax-config-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>By</th>
+                {# <th>Top 20 Automatic Score</th> #}
+                <th>Created At</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for taxonomyConfig in taxonomyConfigs %}
+            <tr>
+                <td>{{ taxonomyConfig.id }}</td>
+                <td>{{ taxonomyConfig.user.name }}</td>
+                {# <td>{{ taxonomyConfig.config_data.top20AutomaticScore }}%</td> #}
+                <td>{{ taxonomyConfig.created_at }}</td>
+                <td>
+                    <a href="{{ taxonomy_dev_advanced|page({ 'id': selectedTaxonomy.id, 'configId': taxonomyConfig.id, 'hash': taxonomyConfig.hash }) }}">Preview</a>
+                </td>
+            </tr>
+            <tr class="tax-config-params">
+                <td colspan="4">
+                    <p>{{ taxonomyConfig.advanced_search_query }}</p>
+                    {# <p>{{ taxonomyConfig.hashStringArray.0 }}</p>
+                    <p>{{ taxonomyConfig.hashStringArray.1 }}</p>
+                    <p>{{ taxonomyConfig.hashStringArray.2 }}</p>
+                    <p>{{ taxonomyConfig.hashStringArray.3 }}</p> #}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>

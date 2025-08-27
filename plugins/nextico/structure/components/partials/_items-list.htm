@@ -1,0 +1,33 @@
+{% set counter = resultsStart %}
+
+{% for itemRaw in items %}
+
+{% set item = itemRaw._source %}
+{% set itemType = __SELF__.getTypeById(item.type) %}
+
+
+{% partial '@_item-card' item=item counter=counter itemType=itemType %}
+
+
+{% set counter = counter + 1 %}
+
+{% else %}
+
+    <h3>No Results Found</h3>
+    <p>We couldn't find any results for the selected query and filters! <br>Please change the parameters of your search and try again.</p>
+
+{% endfor %}
+
+<script>
+
+    if(typeof _altmetric !== 'undefined') {
+        _altmetric.embed_init();
+    }
+    if(typeof __dimensions_embed !== 'undefined') {
+        __dimensions_embed.addBadges();
+    }
+
+    if(typeof $ != 'undefined' && typeof $.fn.readmore != 'undefined') {
+        $('.expandable-text-holder').readmore();
+    }
+</script>

@@ -1,0 +1,5 @@
+title: Categories
+modelClass: Nextico\Resoma\Models\Category
+nameFrom: title
+toolbar:
+    buttons: reorder_toolbar

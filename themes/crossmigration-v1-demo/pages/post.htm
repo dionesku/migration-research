@@ -1,0 +1,16 @@
+title = "Posts"
+url = "/posts/:slug"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[post]
+==
+<?php
+ 
+function onStart() 
+{
+    $this['hideNavigation'] = true;    
+}
+?>
+==
+{% component 'post' %}

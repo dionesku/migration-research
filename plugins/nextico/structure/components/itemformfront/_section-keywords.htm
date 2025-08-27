@@ -1,0 +1,11 @@
+<div class="row keywords-input-holder">
+    <div class="form-group is-required col">
+        <label for="Form-field-Item-keywords">Keywords</label>
+        <input type="text" 
+               name="Item[keywords]" 
+               id="Form-field-Item-keywords" 
+               value="{{ itemData.keywordsData|join(',') }}"
+               value="" 
+               placeholder="Enter keyword phrases separated by comma" class="form-control">
+    </div>
+</div>

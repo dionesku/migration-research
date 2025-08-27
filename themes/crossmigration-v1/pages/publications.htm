@@ -1,0 +1,22 @@
+title = "Publications"
+url = "/publications"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[ContentItemsList]
+type = 2
+==
+{% put darksubheader %}
+
+<div class="folder-element">
+    <div class="col-16">
+        <h1 class="extra-large">{{ this.page.title }}</h1>
+    </div>
+    <div class="col-16">
+        <p>Here is a list of publications emerging from the CrossMigration project.</p>
+    </div>
+</div>
+
+{% endput %}
+
+{% component 'ContentItemsList' %}

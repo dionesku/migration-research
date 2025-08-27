@@ -1,0 +1,98 @@
+@import 'variables';
+
+.tree-list {
+    list-style: none;
+    margin-bottom: 1.3rem;
+    padding-left: 0;
+    
+    
+    &, h3, h4 {
+        font-family: $caslon;
+    }  
+    
+    h3 {
+        padding-left: 1.25rem;
+        background: url(../../images/triangle-down.png) no-repeat 1px 4px;
+        background-size: 12px 10px;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 26px;
+        color: $blue;
+    }
+    h4 {
+        font-size: 21px;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+        font-weight: normal;
+        color: $blue;
+    }
+
+    a {
+        color: $dark-gray;
+
+        &:hover {
+            color: $blue;
+        }
+    }
+    span {
+        color: $dark-gray;
+
+    }
+
+}
+.tree-list-holder {
+    margin-left: -20px;
+}
+.tree-list-holder > .tree-list {
+    padding-left: 0;
+    margin-left: 0;
+}
+.tree-list-level-2-holder {
+    padding-left: 70px;
+}
+.tree-list-final {
+    /*font-family: $montserrat;*/
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    color: $blue;
+    line-height: 1.32;
+    
+    li {
+        margin-top: 1px;
+        margin-bottom: 1px;
+    }
+    
+    li:before {
+        display: inline; 
+        content: "\00BB";
+        color: $blue;
+        margin-right: 5px;
+    }
+}
+
+.tree-list-collapsible {
+    h3 {
+        cursor: pointer;
+    }
+}
+
+.tree-list-section {
+    
+    .cm-section-title {
+        text-transform: capitalize;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 2rem; // 30px
+        border-bottom: 4px solid $blue;
+        padding-right: 30px;
+        line-height: 22px;
+    }
+    
+    
+}
+
+.taxonomy-code {
+    font-style: normal;
+}

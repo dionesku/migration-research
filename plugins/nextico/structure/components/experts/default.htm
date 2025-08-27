@@ -1,0 +1,16 @@
+{% partial __SELF__ ~ '::_' ~ __SELF__.viewType ~ '-view' %}
+
+{% if __SELF__.viewType == 'list' %}
+
+{% put bluebarExperts %}
+    <div class="stats-bar-holder">
+        {% partial __SELF__ ~ '::_stats-bar'  %}
+    </div>
+{% endput %}
+
+{% put sidebar %}
+<div id="sidebar-form-holder sidebar-experts-form-holder">
+    {% partial __SELF__ ~ '::_experts-filters'  %}
+</div>
+{% endput %}
+{% endif %}

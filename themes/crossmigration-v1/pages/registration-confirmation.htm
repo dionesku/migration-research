@@ -1,0 +1,19 @@
+title = "Registration Confirmation"
+url = "/registration-confirmation"
+layout = "dark-subheader-sidebar"
+description = "Registration successful!"
+is_hidden = 0
+
+[session]
+security = "guest"
+allowedUserGroups[] = "guest"
+redirect = "my-profile"
+==
+{% put darksubheader %}
+<div class="folder-element">
+    <h1 class="extra-large">{{ this.page.title }}</h1>
+    <p>{{ this.page.description }}</p>
+</div>
+{% endput %}
+
+<p>Please check your email and click the confirmation link to activate your account! </p>

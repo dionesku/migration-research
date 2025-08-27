@@ -1,0 +1,111 @@
+{% put darksubheader %}
+<div class="folder-element">
+    <h1 class="extra-large">{{ this.page.meta_title|raw }}</h1>
+    <p>{{ this.page.description }}</p>
+</div>
+{% endput %}
+
+
+{% if __SELF__.property('hasType') == 1 %}
+
+    <div class="row p-2 pb-1 fixed-bottom bg-dark text-right">
+        <div class="container">
+            <div class="row">
+                <div class="col-16 col-sm-6 col-md-5 col-lg-4">
+                    <a href="/taxonomy-download" target="_blank" class="btn btn-primary">Download the full Taxonomy <i class="fa fa-download"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cm-section tree-list-section">
+        <h2 class="cm-section-title taxonomies-section-title">Topics {% partial '@_taxonomy-export-link' typeId=1 %}</h2>
+        <div class="tree-list-holder">
+            {% for k, v in __SELF__.taxonomiesTree[1] %}
+                <div class="tree-list tree-list-collapsible tree-list-level-1">
+                    <h3><span class="collapse-toggle">{{ v.title }}</span> {% partial '@_taxonomy-export-link' taxonomyId=v.id %}</h3>
+                    <div class="tree-list-level-2-holder">
+                        <div class="row">
+                            {% for kk, vv in v.children %}
+                                {% partial __SELF__ ~ '::_sub-tree' vv=vv %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% for x in 2..4 %}
+        {% for k, v in __SELF__.taxonomiesTree[x] %}
+            <div class="cm-section tree-list-section">
+                <h2 class="cm-section-title taxonomies-section-title">
+                    {{ v.title }} {% partial '@_taxonomy-export-link' typeId=x %}
+                </h2>
+                <div class="tree-list-level-2-holder">
+                    <div class="row">
+                        {% for kk, vv in v.children %}
+                            {% partial __SELF__ ~ '::_sub-tree' vv=vv %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+{% elseif __SELF__.property('hasType') == 0 %}
+
+    <div class="row p-2 pb-1 fixed-bottom bg-dark text-right">
+        <div class="container">
+            <div class="row">
+                <div class="col-16 col-sm-6 col-md-5 col-lg-4">
+                    <a href="/integration-taxonomy-download" target="_blank" class="btn btn-primary">Download the full Taxonomy <i class="fa fa-download"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% for x, taxonomy in __SELF__.taxonomiesTree %}
+        {% for k, v in taxonomy %}
+            <div class="cm-section tree-list-section tree-list-collapsible">
+                <h2 class="cm-section-title taxonomies-section-title" style="margin-bottom: 10px;">
+                    {{ v.title }} {% partial '@_integration-taxonomy-export-link' taxonomyId=v.id typeId='' %}
+                </h2>
+                <div class="tree-list-holder">
+                    <div class="tree-list-level-2-holder">
+                        <div class="row">
+                            <div class="tree-list-level-3-holder">
+                                <ul class="tree-list tree-list-level-3 tree-list-final tree-list-id-{{ vv.id }}">
+                                    {% for kk, vv in v.children %}
+                                        <li data-id="{{ vv.id }}">
+                                            {% if linkToTopicDetails %}
+                                                {% if isDev %}
+                                                    <a href="{{ 'integration-taxonomies-dev-advanced'|page({ id: vv.id}) }}">
+                                                        {{ vv.title }}
+                                                    </a>
+                                                {% else %}
+                                                    {% if vv.has_page %}
+                                                        <a href="{{ vv.taxonomy_url }}">
+                                                            {{ vv.title }}
+                                                        </a>
+                                                    {% else %}
+                                                        {{ vv.title }}
+                                                    {% endif %}
+                                                {% endif %}
+                                            {% else %}
+                                                <span>
+                                                    {{ vv.title }}
+                                                </span>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+{% endif %}

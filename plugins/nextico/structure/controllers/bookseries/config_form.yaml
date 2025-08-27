@@ -1,0 +1,10 @@
+name: BookSeries
+form: $/nextico/structure/models/bookseries/fields.yaml
+modelClass: Nextico\Structure\Models\BookSeries
+defaultRedirect: nextico/structure/bookseries
+create:
+    redirect: 'nextico/structure/bookseries/update/:id'
+    redirectClose: nextico/structure/bookseries
+update:
+    redirect: nextico/structure/bookseries
+    redirectClose: nextico/structure/bookseries

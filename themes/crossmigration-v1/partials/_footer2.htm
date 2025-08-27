@@ -1,0 +1,128 @@
+[viewBag]
+==
+<div class="bg-primary  text-light pt-4 pb-4 cm-header-footer-hub cm-footer footer-about-pages">
+    <div class="container">
+        <div class="row cm-padding-b-t justify-content-left align-items-start">
+
+            <div class="col-16 col-md-8 col-lg-10">
+                <div class="navbar-header-cm mb-3">
+                    <a class="navbar-brand" href="{{ 'home'|page }}">CrossMigration</a>
+                </div>
+
+
+
+                <h3 class="text-light font-weight-bold pb-4 mt-1" style="font-size: 24px;">Bringing migration research under one roof.</h3>
+                <span class="font-italic funded-led-by"> Funded by</span>
+                <span class="font-italic funded-led-by">Led by</span>
+                <nav class="navbar navbar-expand-lg navbar-dark navbar-footer-cm">
+
+                    <a class="navbar-brand partners-logo" href="https://www.imiscoe.org" target="_blank">Partners</a>
+                </nav>
+
+
+
+                <p class="eu-credit-text">
+                    This project was made possible thanks to funding from the European Union’s Horizon 2020 research and
+                    innovation programme under grant agreement Ares(2017) 5627812-77012.
+                </p>
+                <div class="partners-footer">
+                    <p class="paragraph-footer2 mt-5 mb-0">
+                        Partners
+                    </p>
+                    <span class="icon-partners"> </span>
+                 
+                </div>
+
+
+
+
+            </div>
+
+
+
+            <div class="col-16 col-md-8 col-lg-6">
+                <nav class="">
+                    <ul class="main-menu main-menu-social">
+                        <li>
+                            <a class="nav-link blue-white-link" href="https://twitter.com/migreshub/with_replies" target="_blank">Twitter </a>
+                        </li>
+                        <li>
+                            <a class="nav-link blue-white-link" href="https://www.facebook.com/migrationresearchhub" target="_blank">Facebook</a>
+                        </li>
+                        <li>
+                            <a class="nav-link blue-white-link" href="https://www.youtube.com/channel/UCmZiEJmjyOnJ4Sellf9jguA" target="_blank">Youtube</a>
+                        </li>
+
+                    </ul>
+                </nav>
+                <nav class="">
+
+<ul class="main-menu">
+                        <li>
+                            <a class="nav-link blue-white-link" href="{{ 'about'|page }}">About</a>
+                        </li>
+                        <li>
+                            <a class="nav-link blue-white-link" href="{{ 'feedback'|page }}">Feedback</a>
+                        </li>
+                        <li>
+                            <a class="nav-link blue-white-link" href="{{ 'help'|page }}">Help</a>
+                        </li>
+                        <li>
+                            <a class="nav-link blue-white-link" href="{{ 'content-stats'|page }}">Analytics</a>
+                        </li>
+                        <li>
+                            <a class="nav-link blue-white-link" target="_blank" href="https://migrationresearch.com/storage/app/media/20220323%20-%20Updated%20privacy%20statement%20MRH-1.pdf">Privacy Statement</a>
+                        </li>
+            
+                    </ul>
+
+                </nav>
+
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+
+<a href="{{ 'feedback'|page }}" target="_blank" class="btn btn-float btn-feedback">Ask us</a>
+
+<!-- Scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+
+<script src="{{ [
+    'assets/vendor/twbs/bootstrap/dist/js/bootstrap.min.js',
+]|theme }}"></script>
+
+
+<script src="https://unpkg.com/simplebar@latest/dist/simplebar.js"></script>
+
+<script src="{{ [
+    'assets/vendor/selectize-bootstrap-4-style-master/dist/js/selectize/standalone/selectize.js',
+    'assets/vendor/selectize-bootstrap-4-style-master/plugins/remove_button/plugin.js',
+    'assets/vendor/selectize-bootstrap-4-style-master/plugins/deselect_item/plugin.js',
+    'assets/vendor/readmore-js/readmore.js',
+    'assets/js/page-tabs.js', 
+    'assets/js/scripts.js'
+]|theme }}"></script>
+
+
+<script defer src="/plugins/nextico/structure/assets/amcharts4/core.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/charts.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/plugins/forceDirected.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/maps.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/geodata/worldHigh.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/themes/dataviz.js"></script>
+<script defer src="/plugins/nextico/structure/assets/amcharts4/themes/animated.js"></script>
+
+
+{% if pageJsAssets %}
+<script src="{{ pageJsAssets|theme }}"></script>
+{% endif %}
+
+
+{% framework extras %}
+{% scripts %}

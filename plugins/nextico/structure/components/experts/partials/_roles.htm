@@ -1,0 +1,23 @@
+
+<ul class="expert-profile-roles-list">
+
+
+{% for k, v in expert.meta_data.roles %}
+
+{% set roleParts = [] %}
+{% if v.type is not empty and __SELF__.roleTypes[v.type] is not empty %} {% set roleParts = roleParts|merge([__SELF__.roleTypes[v.type]]) %} {% endif %}
+{% if v.city is not empty %} {% set roleParts = roleParts|merge([v.city]) %} {% endif %}
+{% if v.country is not empty %} {% set roleParts = roleParts|merge([v.country]) %} {% endif %}
+
+<li>
+    <h5>{{ v.organisation }}</h5>
+    <p>{{ roleParts is not empty ? (roleParts|join(', ') ~ '<br>')|raw : ''}}
+        {{ v.role }}</p>
+    
+</li>
+{% else %}
+<li>
+    <h5>No info!</h5>
+</li>
+{% endfor %}
+</ul> 

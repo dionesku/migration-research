@@ -1,0 +1,10 @@
+name: Videos
+form: $/nextico/resoma/models/video/fields.yaml
+modelClass: Nextico\Resoma\Models\Video
+defaultRedirect: nextico/resoma/videos
+create:
+    redirect: 'nextico/resoma/videos/update/:id'
+    redirectClose: nextico/resoma/videos
+update:
+    redirect: nextico/resoma/videos
+    redirectClose: nextico/resoma/videos

@@ -1,0 +1,22 @@
+title = "Strategic Research Agenda"
+url = "/strategic-research-agenda"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[ContentItemsList]
+type = 3
+==
+{% put darksubheader %}
+<section class="dark-subheader-section mb-5">
+    <div class="folder-element">
+        <h1 class="extra-large text-primary">{{ this.page.title }}</h1>
+    </div>
+    <p>
+    The Strategic Research Agenda is a result of a collaborative effort of the CrossMigration team led by Prof.
+    Riccardo Pozzo. It provides a recommendation for funding agencies regarding under-researched and highly-
+    relevant topics in the field of migration studies.
+    </p>
+</section>
+{% endput %}
+
+{% component 'ContentItemsList' %}

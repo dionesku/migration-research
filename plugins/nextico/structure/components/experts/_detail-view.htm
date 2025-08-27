@@ -1,0 +1,177 @@
+{% put darksubheader %}
+
+
+<div class="folder-element">
+
+    <div class="expert-name-holder-extra-large {{ (expert.avatar is not empty ? 'has-avatar-image' : '') }}">
+
+        {% partial __SELF__ ~ '::_avatar-image' %}
+
+        <h1 class="extra-large text-primary">{{ expert.first_name }} {{ expert.middle_name }}<br>
+            <span class="expert-last-name">{{ expert.last_name }}</span>
+        </h1>
+        {% if expert.url %}
+        <p><a href="{{ expert.url }}" target="_blank">{{ expert.url|truncate(45) }}</a></p>
+        {% endif %}
+    </div>
+
+    
+
+</div>
+
+<div class="expert-biography-holder">{{ expert.biography|truncate(500, true) }}</div>
+
+<div class="bio-card-holder">
+        <div class="mb-4">
+    
+            <table class="table cm-list-table cm-experts-table">
+                <tbody>
+
+                    <tr>
+                        <td colspan="2" style="font-family: 'Montserrat', Roboto, Helvetica, sans-serif; padding-bottom: 24px;">Migration Reasearch Hub ID: <strong>{{ expert.id }}</strong></td>
+                    </tr>
+    
+                    {% if expert.meta_data.orcid %}
+                    <tr>
+                        <td class="dt">ORCID</td>
+                        <td class="dd">
+                            <a href="{{ expert.meta_data.orcid }}" target="_blank">{{ expert.meta_data.orcid }}</a>
+                        </td>
+                    </tr>
+                    {% endif %}
+    
+                    {% if expert.meta_data.linkedin %}
+                    <tr>
+                        <td class="dt">LinkedIN</td>
+                        <td class="dd">
+                                <a href="{{ expert.meta_data.linkedin }}" target="_blank">{{ expert.meta_data.linkedin }}</a>
+                        </td>
+                    </tr>
+                    {% endif %}
+    
+                    {% if expert.meta_data.twitter %}
+                    <tr>
+                        <td class="dt">Twitter</td>
+                        <td class="dd">
+                            <a href="{{ expert.meta_data.twitter }}" target="_blank">{{ expert.meta_data.twitter }}</a>
+                            
+                        </td>
+                    </tr>
+                    {% endif %}
+    
+                    {% if expert.meta_data.researcher_id %}
+                    <tr>
+                        <td class="dt">Researcher ID</td>
+                        <td class="dd">
+                            {{ expert.meta_data.researcher_id }}
+                        </td>
+                    </tr>
+                    {% endif %}
+    
+                    {% if expert.meta_data.research_gate %}
+                    <tr>
+                        <td class="dt">Research Gate</td>
+                        <td class="dd">
+                            <a href="{{ expert.meta_data.research_gate }}" target="_blank">{{ expert.meta_data.research_gate }}</a>
+                        </td>
+                    </tr>
+                    {% endif %}
+    
+                    
+    
+                </tbody>
+            </table>
+    
+    
+        </div>
+    
+    </div>
+
+    
+
+{% endput %}
+
+{# % partial __SELF__ ~ '::_imiscoe-profile' % #}
+
+
+{% put bluebarTabs %}
+
+<div class="row">
+        {% if isCurrentUserProfile %}
+        <div class="col-16 col-md-4 order-first order-md-last ">
+                <div class="text-center">
+                    <a href="{{ 'my-profile'|page({action: 'edit'}) }}" class="profile-edit-link blue-white-link mx-2">
+                        Edit Profile
+                    </a> 
+                    <a href="{{ 'update-account'|page(false) }}" class="profile-edit-link blue-white-link mx-2">
+                        Edit Account
+                    </a> 
+                </div>
+            </div>
+        {% endif %}
+
+    <div class="col-16 col-md-12 order-last order-md-first">
+        <ul class="nav nav-tabs" id="expert-tabs" role="tablist">
+
+            {% for tabKey, tab in __SELF__.tabs %}
+
+            {%  if not tab.onlyCurrentUser or isCurrentUserProfile %}
+            <li class="nav-item">
+                <a class="nav-link {{ tabKey == __SELF__.activeTab ? 'active' : '' }}" id="{{ tabKey }}-tab" data-toggle="tab" href="#{{ tabKey }}" role="tab" aria-controls="{{ tabKey }}" aria-selected="true">{{ tab.title }}</a>
+              </li>
+              {% endif %}
+
+            {% endfor %}
+
+          </ul>
+    </div>
+    
+</div>
+
+    
+{% endput %}
+
+{% if not __SELF__.expert.public %}
+    {% partial '@_expert-alert-box' %}
+    {% endif %}
+
+<!-- Nav tabs -->
+
+      
+      <!-- Tab panes -->
+      <div class="tab-content">
+
+
+        {% for tabKey, tab in __SELF__.tabs %}
+
+            {%  if not tab.onlyCurrentUser or isCurrentUserProfile %}
+
+            <div class="tab-pane {{ tabKey == __SELF__.activeTab ? 'active' : '' }}" id="{{ tabKey }}" role="tabpanel" aria-labelledby="{{ tabKey }}-tab">
+                <div class="cm-tab-section">
+
+                    <h3 class="cm-tab-title">{{ tab.title }}</h3>
+                    {% partial __SELF__ ~ '::partials/_' ~ tabKey %}
+                </div>
+            </div>
+
+              {% endif %}
+
+            {% endfor %}
+
+      </div>
+
+      <!-- Modal placeholder -->
+<div id="taxonomy-modal-holder"></div>
+
+<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/altmetric_badges-dae2a658e53c442cd84f4390def938db5569f7911cfa1aa78d8970054ec2f48f.js"></script>
+<script async src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>
+
+
+
+
+
+
+
+
+    
+

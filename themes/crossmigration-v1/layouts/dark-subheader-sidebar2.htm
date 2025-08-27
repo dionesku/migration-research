@@ -1,0 +1,83 @@
+description = "Default layout with Sidebar"
+
+[session]
+security = "all"
+redirect = "search"
+==
+<?php 
+
+use Nextico\Structure\Models\Expert as ExpertModel;
+
+function onStart() {
+    $currentUserExpertProfile = ExpertModel::currentUser()->first();
+    $this->page['currentUserExpertProfile'] = $currentUserExpertProfile;
+}
+
+?>
+==
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>{{ (this.page.meta_title ? this.page.meta_title : this.page.title)|strip_tags() }}</title>
+    <meta name="description" content="{{ this.page.meta_description }}">
+    <meta name="title" content="{{ this.page.meta_title }}">
+    <meta name="author" content="CrossMigration">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% partial '_head' %}
+    <link href="{{ [
+        'assets/scss/new-home1.scss'
+      ]|theme }}" rel="stylesheet">
+
+      {% if pageCssAssets %}
+      <link href="{{ pageCssAssets|theme }}" rel="stylesheet">
+      {% endif %}
+
+</head>
+
+{% set mainCol = 'col-16 col-sm-10 col-md-10 col-lg-12' %}
+{% set mainColContent = 'col-16 col-sm-10 col-md-10 col-lg-12' %}
+
+{% if not placeholder('sidebar') %}
+{% set mainColContent = 'col-16' %}
+{% endif %}
+
+{% set sideCol = 'col-16 col-sm-6 col-md-6 col-lg-4' %}
+
+
+<body id="page-body" class="bg-primary {{ body_classes }}">
+
+    {% partial '_header' %}
+
+<!-- Content -->
+<section id="layout-content">
+
+    {% if placeholder('darksubheader') %}
+
+    <div class="bg-dark text-light pt-4 subheader darksubheader">
+
+        <div class="container">
+            <div class="row justify-content-left">
+                <div class="col-16 col-sm-10 col-md-10 col-lg-12">
+                    {% placeholder darksubheader %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+
+    {% page %}
+
+
+</section>
+
+
+
+    {% partial '_footer2' %}
+
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+description = "Default layout with Sidebar"
+
+[session]
+security = "all"
+redirect = "search"
+
+[languagePicker]
+forceUrl = 0
+
+[staticPage]
+useContent = 1
+==
+<?php
+use Nextico\Structure\Models\Expert as ExpertModel;
+
+function onStart() {
+    $currentUserExpertProfile = ExpertModel::currentUser()->first();
+    $this->page['currentUserExpertProfile'] = $currentUserExpertProfile;
+}
+?>
+==
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>{{ (meta_title ? meta_title : (this.page.meta_title ? this.page.meta_title : this.page.title))|strip_tags() }}</title>
+    <meta name="description" content="{{ this.page.meta_description }}">
+    <meta name="title" content="{{ this.page.meta_title }}">
+    <meta name="author" content="CrossMigration">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% partial '_head' %}
+
+    {% if pageCssAssets %}
+      <link href="{{ pageCssAssets|theme }}" rel="stylesheet">
+      {% endif %}
+
+</head>
+
+{% set mainCol = 'col-16 col-md-11 col-lg-12' %}
+{% set mainColContent = 'col-16 col-md-11 col-lg-12' %}
+
+{% if not placeholder('sidebar') %}
+{% set mainColContent = 'col-16' %}
+{% endif %}
+
+{% set sideCol = 'col-16 col-md-5 col-lg-4' %}
+
+<body id="page-body" class="bg-primary {{ body_classes }}">
+
+    {% partial '_header' %}
+
+
+    <!-- Content -->
+    <section id="layout-content">
+
+        {% flash %}
+        <p data-control="flash-message" class="flash-message fade {{ type }}" data-interval="5">
+            {{ message }}
+        </p>
+        {% endflash %}
+
+
+        {% if placeholder('searchFormOpen') %}
+        {% placeholder searchFormOpen %}
+        {% endif %}
+
+
+        {% if placeholder('darksubheader') %}
+        
+        <div class="bg-dark text-light pt-4 subheader darksubheader">
+
+            <div class="container">
+                <div class="row justify-content-left">
+
+                        <div class="{{ mainCol }}">
+                                {% placeholder darksubheader %}
+                            </div>
+
+
+
+
+                </div>
+            </div>
+            {% if placeholder('searchQueryField') %}
+            <div class="text-light pt-1 pb-3 subheader darksubheader search-field-holder-outer fixable fixable-1 fixable-primary">
+
+                <div class="container">
+                    <div class="row justify-content-left">
+                        <div class="{{ mainCol }}">
+                            {% placeholder searchQueryField %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+        {% if placeholder('darksubheaderFull') %}
+        
+        <div class="bg-dark text-light pt-4 subheader darksubheader">
+
+            <div class="container">
+                <div class="row justify-content-left">
+
+                    <div class="col-16">
+                        {% placeholder darksubheaderFull %}
+                    </div>
+
+
+
+
+                </div>
+            </div>
+        
+        </div>
+        {% endif %}
+
+
+        {% if placeholder('darkfullsubheader') %}
+        
+        <div class="bg-dark text-light pt-2 pb-4 subheader darksubheader">
+
+            <div class="container">
+                <div class="row justify-content-left">
+
+                    <div class="col-16">
+                        {% placeholder darkfullsubheader %}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        {% endif %}
+
+        {% if placeholder('bluebar') %}
+            <div class="bg-primary stats-bar fixable fixable-2 fixable-primary">
+                <div class="container">
+                    <div class="row justify-content-left stats-bar-row">
+                        <div class="{{ mainCol }}">
+                            {% placeholder bluebar %}
+                        </div>
+
+                        {% if this.page.url != "/chords" %}
+                            <div class="{{ sideCol }}">
+                                <p class="filters-reset-holder side-button-holder">
+                                    {% partial '@_side-buttons' %}
+                                </p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        {% if placeholder('bluebarExperts') %}
+            <div class="bg-primary stats-bar fixable fixable-2 fixable-primary">
+                <div class="container">
+                    <div class="row justify-content-left stats-bar-row">
+                        <div class="{{ mainCol }}">
+                            {% placeholder bluebarExperts %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            {% endif %}
+
+            {% if placeholder('bluebarTabs') %}
+            <div class="bg-primary tabs-bar">
+                <div class="container">
+                    <div class="row justify-content-left">
+                        <div class="col-16">
+                            {% placeholder bluebarTabs %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        
+
+        <div class="bg-light">
+            <div class="container py-5">
+                <div class="row justify-content-left">
+
+                    <div class="{{ mainColContent }}">
+                        <div class="pr-md-5">
+                            {% page %}
+                        </div>
+                        
+                    </div>
+
+                    {% if placeholder('sidebar') %}
+                    <div id="main-sidebar" class="main-sidebar {{ sideCol }} mb-5 order-first order-md-last">
+
+                        <a href="#show-filters" class="btn btn-block btn-m0 btn-sm mb-3 d-md-none text-center show-filters-button">SHOW FILTERS <i class="fa fa-filter"></i></a>
+
+                        {% placeholder sidebar %}
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        {% if placeholder('searchFormClose') %}
+        {% placeholder searchFormClose %}
+        {% endif %}
+
+    </section>
+
+    {% partial '_footer2' %}
+
+</body>
+
+</html>

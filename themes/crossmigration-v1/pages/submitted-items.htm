@@ -1,0 +1,263 @@
+title = "Submitted Items"
+url = "/submitted-items"
+layout = "dark-subheader"
+is_hidden = 0
+==
+<?php
+use October\Rain\Support\Facades\Config;
+use Nextico\Structure\Models\ItemBase as ItemBaseModel;
+use Nextico\Structure\Models\Book as BookModel;
+
+function onStart() {
+
+    $frontItemTypes = ItemBaseModel::getTypesFrontend()->pluck('id');
+    $submittedItems = ItemBaseModel::where('source_type', 1)
+        ->whereIn('type', $frontItemTypes)
+        ->with('taxonomies')
+        ->with('keywords')
+        ->orderBy('created_at', 'DESC')
+        ->get();
+
+    $parentIds = $submittedItems->pluck('parent_id')->toArray();
+
+    foreach($submittedItems as $k => $v) {
+        if(in_array($v->id, $parentIds)) {
+            unset($submittedItems[$k]);
+        }
+
+        $v->book_type = Config::get('nextico.structure::book_types.' . $v->book_type);
+        $v->access_type = Config::get('nextico.structure::access_types.' . $v->access_type);
+        $v->language = Config::get('nextico.structure::language_codes.' . $v->language);
+    }
+
+    $this->page['submittedItems'] = $submittedItems;
+    $this->page['parentIds'] = $parentIds;
+
+    //dd($submittedItems[0]->attributes);
+
+    // skip these fields from automatic iteration
+    $this->page['skipFields'] = [
+        'id',
+        'parent_id',
+        'type',
+        'title',
+        'original_title',
+        'abstract',
+        'original_abstract',
+        'table_of_contents',
+        'doi',
+        'url',
+        'parent_entity',
+        'publisher_id',
+        'funding_organisation_id',
+        'status',
+        'created_at',
+        'updated_at',
+        'scopus_type',
+        'scopus_subtype',
+        'unpaywall_genre',
+        'scopus_id',
+        'imported_data',
+        'source_item_id',
+        'scopus_pii',
+        'crawler_id',
+        'source_type',
+        'created_ip',
+        'updated_ip',
+        '_authors',
+    ];
+
+
+
+
+}
+?>
+==
+{% put darksubheader %}
+<div class="folder-element">
+    <h1>{{ this.page.title }}</h1>
+</div>
+{% endput %}
+
+
+{% if this.page.submittedItems is empty %}
+<h2>No items submitted yet</h2>
+
+<p style="padding-left: 25px; margin-top: -25px;">
+    <a href="{{ 'submit-item'|page }}" class="btn btn-cm border border-primary">Submit an item</a>
+</p>
+
+{% else %}
+
+<p style="padding-left: 25px; margin-top: -25px;">
+    <a href="{{ 'submit-item'|page }}" class="btn btn-cm border border-primary">Submit an item</a>
+</p>
+
+{% set counter = 1 %}
+
+{% for item in this.page.submittedItems %}
+
+{% set itemType = item.getTypeById(item.type) %}
+
+<div class="cm-list-item card">
+    <h2 class="cm-section-title item-title-holder">{{ item.title }}</h2>
+
+    <table class="table cm-list-table table-striped">
+        <tbody>
+
+            <tr>
+                <td class="dt">Item ID</td>
+                <td class="dd">
+                    {{ item.id }}
+                </td>
+            </tr>
+
+            <tr>
+                <td class="dt">Created on</td>
+                <td class="dd">
+                    {{ item.created_at }}
+                </td>
+            </tr>
+
+            {% if item.doi %}
+            <tr>
+                <td class="dt">DOI</td>
+                <td class="dd">
+                    <a href="https://doi.org/{{ item.doi }}" target="_blank" title="{{ item.title }}">{{ item.doi }}</a>
+                </td>
+            </tr>
+            {% endif %}
+
+
+            {% if item.score_percent %}
+            <tr>
+                <td class="dt">Score</td>
+                <td class="dd">
+                    <strong>{{ item.score_percent }}%</strong>
+                </td>
+            </tr>
+            {% endif %}
+
+            {% if itemType.name %}
+            <tr>
+                <td class="dt">Type</td>
+                <td class="dd">{{ itemType.name }}</td>
+            </tr>
+            {% endif %}
+
+            {% if item.parent is not empty %}
+
+            {% set parentItemType = item.parent.getTypeById(item.parent.type) %}
+
+            <tr>
+                <td class="dt">{{ parentItemType.name }}</td>
+                <td class="dd">{{ item.parent.title }}</td>
+            </tr>
+            {% endif %}
+
+            {% if item.publisher|length %}
+            <tr>
+                <td class="dt">Publisher</td>
+                <td class="dd">{{ item.publisher.organisation_name }}</td>
+            </tr>
+            {% endif %}
+
+
+            {% if item.url %}
+            <tr>
+                <td class="dt">URL</td>
+                <td class="dd">
+                    <a href="{{ item.url }}" target="_blank" title="{{ item.url }}">{{ item.url }}</a>
+                </td>
+            </tr>
+            {% endif %}
+
+            {% if item.authors|length %}
+            <tr>
+                <td class="dt">Authors</td>
+                <td class="dd">
+                {% for author in item.authors %}
+                
+                {% if author.type == 1 %}
+                {{ author.first_name }} {{ author.last_name }}, 
+                {% else %}
+                {{ author.organisation_name }}{{ (author.url is not empty ? ' (' ~ author.url ~ ')' : '') }}, 
+                {% endif %}
+                {{ author.getEntityRoleName(author.pivot.entity_role) }}<br>
+                
+                {% endfor %}
+                </td>
+            </tr>
+            {% endif %}
+
+
+            {% if item.abstract %}
+            <tr>
+                <td class="dt">Abstract</td>
+                <td class="dd item-abstract-holder">{{ item.abstract|nl2br }}</td>
+            </tr>
+            {% endif %}
+
+            {% if item.original_abstract %}
+            <tr>
+                <td class="dt">Original Abstract</td>
+                <td class="dd item-abstract-holder">{{ item.original_abstract|nl2br }}</td>
+            </tr>
+            {% endif %}
+
+            {% if item.table_of_contents %}
+            <tr>
+                <td class="dt">Table of contents</td>
+                <td class="dd item-abstract-holder">{{ item.table_of_contents|nl2br }}</td>
+            </tr>
+            {% endif %}
+
+            {% for itemKey, itemAttribute in item.attributes %}
+
+            {% if itemKey not in this.page.skipFields and itemAttribute is not empty %}
+            <tr>
+                <td class="dt">{{ itemKey|replace({'_': ' '})|capitalize }}</td>
+                <td class="dd">{{ itemAttribute }}</td>
+            </tr>
+            {% endif %}
+
+            {% endfor %}
+            
+            
+            <!-- taxonomies -->
+            {% if item.taxonomies is not empty %}
+            <tr>
+                <td class="dt">Taxonomy</td>
+                <td class="dd">
+                    {% for itemTaxonomy in item.taxonomies %}
+                    {{ itemTaxonomy.title|upper }} <br>
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endif %}
+            
+            <!-- keywords -->
+            {% if item.keywords is not empty %}
+            <tr>
+                <td class="dt">Keywords</td>
+                <td class="dd">
+                    {% for itemKeyord in item.keywords %}
+                    {{ itemKeyord.title }} <br>
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endif %}
+
+
+        </tbody>
+    </table>
+
+    <span class="cm-list-item-counter">{{ counter }}</span>
+
+</div>
+
+{% set counter = counter + 1 %}
+
+{% endfor %}
+
+{% endif %}

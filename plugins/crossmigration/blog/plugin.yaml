@@ -1,0 +1,17 @@
+plugin:
+    name: 'crossmigration.blog::lang.plugin.name'
+    description: 'crossmigration.blog::lang.plugin.description'
+    author: Crossmigration
+    icon: oc-icon-book
+    homepage: ''
+navigation:
+    main-menu-item:
+        label: Posts
+        url: crossmigration/blog/posts
+        icon: icon-file-text
+        permissions:
+            - manage_posts
+permissions:
+    manage_posts:
+        tab: 'crossmigration.blog::lang.blog'
+        label: 'crossmigration.blog::lang.manage_posts'

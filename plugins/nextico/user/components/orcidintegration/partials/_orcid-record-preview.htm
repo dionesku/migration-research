@@ -1,0 +1,155 @@
+<div class="text-left">
+
+    {% if data.errorMessage is not empty %}
+
+    <div class="mr-lg-3 alert alert-danger text-sans">
+        {{ data.errorMessage|raw }}
+    </div>
+
+    {% else %}
+
+
+    <h2 class="">Import ORCID data</h2>
+    <div class="alert alert-primary mb-5 mr-lg-3 text-sans">
+        Please review the information below and click &quot;IMPORT ORCID DATA&quot; button if you want to import it to your CrossMigration Expert Profile! <br>
+<hr>
+        {% partial __SELF__ ~ '::partials/_import-orcid-button' %}
+    </div>
+
+    <input type="hidden" name="expert-orcid-id" value="{{ orcidId }}">
+
+    <div class="mb-4">
+            <h3 class="cm-expert-section-title">Profile</h3>
+            <div class=" ml-3 ml-sm-5">
+                <div class="row">
+                    <div class="col-16 col-md-6 col-lg-4">
+                        <div class="row">
+                            <div class="col-4 col-md-16">
+                                First Name:
+                            </div>
+                            <div class="col col-md-16">
+                                <h5>{{ data.profile.first_name }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-16 col-md-6 col-lg-4">
+                        <div class="row">
+                            <div class="col-4 col-md-16">
+                                    Last Name:
+                            </div>
+                            <div class="col col-md-16">
+                                <h5>{{ data.profile.last_name }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    
+            </div>
+            
+        </div>
+    
+    
+    
+        <div class="mb-4">
+            <h3 class="cm-expert-section-title">Roles</h3>
+            <ul class="expert-profile-roles-list ml-3 ml-sm-5">
+    
+                {% set counter = 1 %}
+                {% for k, v in data.roles %}
+                <li>
+                    <h5>{{ v.organisation }}</h5>
+    
+                    {% set roleArray = [] %}
+    
+                    {% if __SELF__.roleTypes[v.type] is not empty %}
+                    {% set roleArray = roleArray|merge([__SELF__.roleTypes[v.type]]) %}
+                    {% endif %}
+    
+                    {% if v.city is not empty %}
+                    {% set roleArray = roleArray|merge([v.city]) %}
+                    {% endif %}
+    
+                    {% if v.country is not empty %}
+                    {% set roleArray = roleArray|merge([v.country]) %}
+                    {% endif %}
+    
+                    <p>{{ roleArray|join(', ') }}<br>
+                        {{ v.role }}</p>
+    
+                </li>
+                {% else %}
+                <li>
+                    <h5>No info!</h5>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    
+        <div class="mb-4">
+            <h3 class="cm-expert-section-title">Research</h3>
+    
+            <div class=" ml-3 ml-sm-5">
+            {% for item in data.items %}
+    
+            <div class="cm-list-item cm-list-item-{{ item.id }} card layer-1" 
+                data-item_doi="{{ item.doi }}"
+                data-item_id="{{ item.id }}">
+            <h2 class="cm-section-title item-title-holder">
+                {% if item.doi is not empty %}
+                    <a href="https://doi.org/{{ item.doi }}" target="_blank">{{ item.title|raw }}</a>
+                {% else %}
+                    {{ item.title|raw }}
+                {% endif %}
+            </h2>
+            
+            <table class="table cm-list-table">
+                <tbody>
+        
+                <tr>
+                        <td class="dt">DOI</td>
+                        <td class="dd">{{ item.doi }}</td>
+                    </tr>
+        
+                    {% if item.year %}
+                    <tr>
+                        <td class="dt">Year</td>
+                        <td class="dd">{{ item.year }}</td>
+                    </tr>
+                    {% endif %}
+        
+                </tbody>
+            </table>
+        
+        
+            <span class="cm-list-item-counter">{{ counter }}</span>
+        
+            {% if item.type_name %}
+            <span class="cm-list-item-type-name">{{ item.type_name }}</span>
+            {% endif %}    
+        
+        </div>
+    
+        {% set counter = counter + 1 %}
+    
+            {% else %}
+    
+            <h5>No DOIs found in your ORCID Record</h5>
+            {% endfor %}
+    
+        </div>
+    
+        </div>
+
+        
+        <div class="alert alert-primary mt-5 mb-4">
+                
+                {% partial __SELF__ ~ '::partials/_import-orcid-button' %}
+            </div>
+        
+    {% endif %}
+
+
+
+    
+
+</div>

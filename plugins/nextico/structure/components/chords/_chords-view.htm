@@ -1,0 +1,22 @@
+<h3 class="cm-tab-title">Relationships and overlapping</h3>
+<div id="relationships-chart-container" class="chart-container">
+    <div class="chart-placeholder">
+        <h3>To see the relationship between topics select minimum 2 and maximum 30 topics from the filters on the right and click Apply Filters</h3>
+    </div>
+</div>
+{% if chordsProcessedData.chordsData|length %}
+    <script>
+
+        //Variant of zoomable sunburst chart for topic distribution
+        //variant of column-with-rotated-series XY chart for years
+
+        window.cmcharts = {
+            chordsData: {{ chordsProcessedData.chordsData|json_encode()|raw }}
+        };
+        // console.table(window.cmcharts.chordsData); 
+        if(typeof initRelationshipsChart !== "undefined") {
+            initRelationshipsChart(window.cmcharts.chordsData);
+        }
+
+    </script>
+{% endif %}

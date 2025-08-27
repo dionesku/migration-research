@@ -1,0 +1,251 @@
+1.0.1:
+    - 'Initialize plugin.'
+1.0.2:
+    - 'Created table nextico_structure_items'
+    - builder_table_create_nextico_structure_items.php
+1.0.3:
+    - 'Created table nextico_structure_entities'
+    - builder_table_create_nextico_structure_entities.php
+1.0.4:
+    - 'Created table nextico_structure_taxonomies'
+    - builder_table_create_nextico_structure_taxonomies.php
+1.0.5:
+    - 'Created table nextico_structure_keywords'
+    - builder_table_create_nextico_structure_keywords.php
+1.0.6:
+    - 'Created table nextico_structure_keyword_taxonomy'
+    - builder_table_create_nextico_structure_keyword_taxonomy.php
+1.0.8:
+    - 'Created table nextico_structure_item_taxonomy'
+    - builder_table_create_nextico_structure_item_taxonomy.php
+1.0.9:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items.php
+1.0.10:
+    - 'Created table nextico_structure_item_keyword'
+    - builder_table_create_nextico_structure_item_keyword.php
+1.0.11:
+    - 'Created table nextico_structure_entity_taxonomy'
+    - builder_table_create_nextico_structure_entity_taxonomy.php
+1.0.12:
+    - 'Created table nextico_structure_entity_item'
+    - builder_table_create_nextico_structure_entity_item.php
+1.0.13:
+    - 'Created table nextico_structure_entity_keyword'
+    - builder_table_create_nextico_structure_entity_keyword.php
+1.0.14:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities.php
+1.0.15:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items2.php
+1.0.16:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities2.php
+1.0.18:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities3.php
+1.0.19:
+    - 'Updated table nextico_structure_taxonomies'
+    - builder_table_update_nextico_structure_taxonomies.php
+1.0.20:
+    - 'Seed the taxonomies table with the taxonomy_codes'
+    - seeder1020.php
+1.0.21:
+    - 'Add Index on DOI code field in items table'
+    - migration1021.php
+1.0.22:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items_2.php
+1.0.23:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items3.php
+1.0.24:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items3a.php
+1.0.25:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities2a.php
+1.0.26:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items_3b.php
+1.0.27:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items_4.php
+1.0.28:
+    - 'Created table nextico_structure_items_index_data'
+    - builder_table_create_nextico_structure_items_index_data.php
+1.0.29:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items_3.php
+1.0.30:
+    - 'Updated table nextico_structure_items_index_data'
+    - builder_table_update_nextico_structure_items_index_data.php
+1.0.31:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items5.php
+1.0.32:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities4.php
+1.0.33:
+    - 'Updated table nextico_structure_keywords'
+    - builder_table_update_nextico_structure_keywords.php
+1.0.34:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities5.php
+1.0.35:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items6.php
+1.0.36:
+    - 'Updated table nextico_structure_keywords'
+    - builder_table_update_nextico_structure_keywords2.php
+1.0.37:
+    - 'Created table nextico_structure_taxonomy_config'
+    - builder_table_create_nextico_structure_taxonomy_config.php
+1.0.38:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items7.php
+1.0.39:
+    - 'Add eISBN field after ISBN'
+    - migration1039.php
+1.0.40:
+    - 'Created table nextico_structure_experts'
+    - builder_table_create_nextico_structure_experts.php
+1.0.41:
+    - 'Created table nextico_structure_expert_keyword'
+    - builder_table_create_nextico_structure_expert_keyword.php
+1.0.42:
+    - 'Updated table nextico_structure_experts'
+    - builder_table_update_nextico_structure_experts.php
+1.0.43:
+    - 'Updated table nextico_structure_experts'
+    - builder_table_update_nextico_structure_experts_2.php
+1.0.44:
+    - 'Updated table nextico_structure_experts'
+    - builder_table_update_nextico_structure_experts3.php
+1.0.45:
+    - 'Updated table nextico_structure_experts'
+    - builder_table_update_nextico_structure_experts4.php
+1.0.46:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items40.php
+1.0.47:
+    - 'Add indexes to entity_item and items tables for speed improvements'
+    - migration1047.php
+1.0.48:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items_5.php
+1.0.49:
+    - 'Updated table nextico_structure_taxonomy_config'
+    - builder_table_update_nextico_structure_taxonomy_config.php
+1.0.50:
+    - 'Updated table nextico_structure_experts'
+    - builder_table_update_nextico_structure_experts50.php
+1.0.51:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items_6.php
+1.0.52:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items8.php
+1.0.53:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities6.php
+1.0.54:
+    - 'Updated table nextico_structure_taxonomy_config'
+    - builder_table_update_nextico_structure_taxonomy_config2.php
+1.0.55:
+    - 'Created table nextico_structure_items_log'
+    - builder_table_create_nextico_structure_items_log.php
+1.0.56:
+    - 'Updated table nextico_structure_items add front_submitted field'
+    - builder_table_update_nextico_structure_items_7.php
+1.0.57:
+    - 'Created table nextico_structure_eurlib_items'
+    - builder_table_create_nextico_structure_eurlib_items.php
+1.0.58:
+    - 'Updated table nextico_structure_items add citations_count field'
+    - builder_table_update_nextico_structure_items_8.php
+1.0.59:
+    - 'Updated table nextico_structure_eurlib_items'
+    - builder_table_update_nextico_structure_eurlib_items.php
+1.0.60:
+    - 'Updated table nextico_structure_eurlib_items'
+    - BuilderTableUpdateNexticoStructureEurlibItems2.php
+1.0.61:
+    - 'Updated table nextico_structure_items add wos_id'
+    - builder_table_update_nextico_structure_items_061.php
+1.0.62:
+    - 'Updated table nextico_structure_eurlib_items add parent and publisher fields'
+    - builder_table_update_nextico_structure_eurlib_items_062.php
+1.0.63:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities_063.php
+1.0.64:
+    - 'Updated table nextico_structure_keywords add unique to title'
+    - builder_table_update_nextico_structure_keywords_064.php
+1.0.65:
+    - 'Updated table nextico_structure_taxonomies add has_page field'
+    - builder_table_update_nextico_structure_taxonomies_065.php
+1.0.66:
+    - 'Updated table nextico_structure_experts add meta_data field'
+    - builder_table_update_nextico_structure_experts_066.php
+1.0.67:
+    - 'Created table nextico_structure_expert_taxonomy'
+    - builder_table_create_nextico_structure_expert_taxonomy_067.php
+1.0.68:
+    - 'Updated table nextico_structure_experts add user_id field'
+    - builder_table_update_nextico_structure_experts_068.php
+1.0.69:
+    - 'Updated table nextico_structure_items add soft-delete support'
+    - builder_table_update_nextico_structure_items_069.php
+1.0.70:
+    - 'Created table nextico_structure_verification_items'
+    - builder_table_create_nextico_structure_verification_items_070.php
+1.0.71:
+    - 'Created table nextico_structure_item_user'
+    - builder_table_create_nextico_structure_item_user_071.php
+1.0.72:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items_072.php
+1.0.73:
+    - 'Updated table nextico_structure_items add layer_1 field'
+    - builder_table_update_nextico_structure_items_073.php
+1.0.74:
+    - 'Updated table nextico_structure_experts'
+    - builder_table_update_nextico_structure_experts_074.php
+1.0.75:
+    - 'Updated table nextico_structure_entities'
+    - builder_table_update_nextico_structure_entities_075.php
+1.0.76:
+    - 'Index on crawler_id for nextico_structure_items'
+    - migration1076.php
+1.0.77:
+    - 'Created table nextico_structure_orcid_log'
+    - builder_table_create_nextico_structure_orcid_log_077.php
+1.0.78:
+    - 'Updated table nextico_structure_taxonomies'
+    - builder_table_update_nextico_structure_taxonomies_078.php
+1.0.79:
+    - 'Seed the taxonomies table with the corresponding slugs'
+    - seeder1079.php
+1.0.80:
+    - 'Updated table nextico_structure_items'
+    - builder_table_update_nextico_structure_items_080.php
+1.0.81:
+    - 'Updated table nextico_structure_experts'
+    - builder_table_update_nextico_structure_experts_081.php
+1.0.82:
+    - 'Add index  on wos_id for nextico_structure_items'
+    - migration1082.php
+1.0.83:
+    - 'Add index on nextico_structure_items_log.user_id'
+    - migration1083.php
+1.0.84:
+    - 'Add index on nextico_structure_items created_at column'
+    - migration1084.php
+1.0.85:
+    - 'Updated table nextico_structure_taxonomies'
+    - builder_table_update_nextico_structure_taxonomies_085.php
+1.0.86:
+    - 'Created table nextico_structure_items_import_log'
+    - builder_table_create_nextico_structure_items_import_log.php

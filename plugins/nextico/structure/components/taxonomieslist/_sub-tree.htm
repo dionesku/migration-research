@@ -1,0 +1,39 @@
+{% set childrenList = vv.children %}
+
+{% set childrenList = childrenList.sortBy('title_stripped') %}
+
+<div class="tree-list tree-list-collapsible tree-list-level-2 col-16 {{ (vv.id == 239 ? 'col-md-16' : 'col-md-7') }}">
+    <h4>
+        <span class="collapse-toggle">{{ vv.title }}</span> 
+        {% if vv.has_page %}
+            <a href="{{ vv.taxonomy_url }}" class="icon-link"><i class="fa fa-link"></i></a>
+        {% endif %}
+    </h4>
+    <div class="tree-list-level-3-holder">
+        <ul class="tree-list tree-list-level-3 tree-list-final tree-list-id-{{ vv.id }}">
+            {% for kkk, vvv in childrenList %}
+                <li data-id="{{ vvv.id }}">
+                    {% if linkToTopicDetails %}
+                        {% if isDev %}
+                            <a href="taxonomies-dev/{{ vvv.id }}">
+                                {{ vvv.title }}
+                            </a>
+                        {% else %}
+                            {% if vvv.has_page %}
+                                <a href="{{ vvv.taxonomy_url }}">
+                                    {{ vvv.title }}
+                                </a>
+                            {% else %}
+                                {{ vvv.title }}
+                            {% endif %}
+                        {% endif %}
+                    {% else %}
+                        <span>
+                            {{ vvv.title }}
+                        </span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

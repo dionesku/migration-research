@@ -1,0 +1,41 @@
+
+<div class="cm-form-section">
+        <h3 class="cm-sub-section-title">Topics</h3>
+    
+        <div class="row">
+    
+            {% for k, v in __SELF__.taxonomiesTree[1] %}
+    
+    
+    
+            <div class="form-group  col-md-8 col-xs-16">
+                <label for="Form-field-Expert-topics-{{ v.id }}">{{ str_words(v.title, 2)|lower }}</label>
+                <select name="Expert[topics][]" id="Form-field-Expert-topics-{{ v.id }}" multiple="multiple" class="form-control cm-select-item-topics" placeholder="Click to make your selections...">
+    
+    
+                    {% for kk, vv in v.children %}
+    
+                    <optgroup label="{{ vv.title }}">
+    
+                        {% for kkk, vvv in vv.children %}
+                        <option 
+                            value="{{ vvv.id }}"
+                            {{ (vvv.id in expertProfileArray.topics) ? 'selected' : '' }}
+                            >{{ vvv.title }}</option>
+                        {% endfor %}
+    
+    
+                    </optgroup>
+    
+                    {% endfor %}
+    
+    
+                </select>
+            </div>
+    
+    
+            {% endfor %}
+    
+    
+        </div>
+    </div>

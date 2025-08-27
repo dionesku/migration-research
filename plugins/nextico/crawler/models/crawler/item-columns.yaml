@@ -1,0 +1,43 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 120px
+    crawler_id:
+        label: Crawler ID
+        type: number
+        width: 80px
+        sortable: false
+
+    type_name:
+        label: Type
+        type: text
+        searchable: false
+        sortable: false
+        width: 140px
+
+    layer_1:
+        label: Layer 1
+        type: text
+        searchable: false
+        sortable: true
+        width: 60px
+
+    preview_link:
+        label: Front Link
+        type: partial
+        path: ~/plugins/nextico/crawler/models/crawler/_front-item-link.htm
+        searchable: false
+        sortable: false
+        
+
+    title:
+        label: 'nextico.structure::lang.title'
+        type: partial
+        path: ~/plugins/nextico/crawler/models/crawler/_title-and-abstract.htm
+        searchable: false
+        sortable: false
+        
+
+        

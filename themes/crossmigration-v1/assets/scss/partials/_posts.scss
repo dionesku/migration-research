@@ -1,0 +1,112 @@
+
+
+.post-list-item-meta {
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 4px;
+    margin: 9px 0px 6px;
+}
+
+.post-list-item-body {
+    margin-bottom: 12px;
+
+    p {
+        font-size: 20px;
+        margin-bottom: 0;
+    }
+}
+.post-list-read-more {
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: normal;
+}
+.post-list-item-image {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.post-body {
+    p {
+        margin-bottom: 2rem;
+    }
+    img {
+        max-width: 100%;
+    }
+}
+
+
+
+/*Start Updates*/
+
+.folder-mask {
+    position: relative;
+
+    &:after {
+        content: "";
+        display: block;
+        position: absolute;
+        top: -1px;
+        right: -1px;
+        left: 44px;
+        z-index: 100;
+        height: 30px;
+        background: url(../images/elemente-cross/cm_masca_folder-1.svg) no-repeat left bottom;
+        background-size: auto 50px;
+    }
+}
+
+.bg-mid-gray .folder-mask:after {
+    background-image: url(../images/elemente-cross/cm_masca_folder_gri.svg);
+}
+
+.bg-mid-gray {
+    background-color: $mid-gray;
+}
+
+.post-list-item-date {
+    text-align: right;
+    position: relative;
+}
+
+.post-list-item-title {
+    margin-bottom: 18px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    a {
+        color: $blue;
+    }
+}
+
+.post-list-read-more {
+    a {
+        font-size: 21px;
+        font-style: normal;
+        border-bottom: 2px solid $dark-gray;
+        color: $blue;
+
+        &:hover {
+            text-decoration: none;
+            border-bottom: 2px solid $mid-gray;
+        }
+    }
+}
+
+.post-list-item-body {
+
+    p {
+        font-size: 20px;
+        font-weight: 400;
+        display: inline;
+        letter-spacing: 0.5px;
+    }
+}
+
+.cm-updates {
+    .folder-element::before {
+        background-image: url('../images/svg/cm_folder_alb_lung_grosime_005.svg')
+    }
+}
+
+/*END Updates*/

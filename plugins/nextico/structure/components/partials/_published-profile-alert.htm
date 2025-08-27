@@ -1,0 +1,23 @@
+{% if isCurrentUserProfile %}
+<div class="cm-publish-alert">
+    <div class="row align-items-center">
+        <div class="col">
+                Your expert profile is published! It is visible and can be accessed from the <a href="{{ 'experts'|page(false) }}" target="_blank">Experts</a> page!
+        </div>
+        <div class="col-lg-5 col-xl-4 text-left text-lg-right">
+
+                <a href="#unpublish-profile" 
+                    data-request="{{ __SELF__ }}::onUnpublishProfile" 
+                    data-request-data="scrollTop: false" 
+                    data-request-flash="20" 
+                    class="btn-publish-profile">Unpublish Profile</a>
+
+
+                
+        </div>
+    </div>
+        
+        
+    </div>
+
+        {% endif %}

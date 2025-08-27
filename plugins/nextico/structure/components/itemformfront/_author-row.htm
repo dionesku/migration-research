@@ -1,0 +1,68 @@
+
+{% if author.type == 2 %}
+
+<div class="row">
+    <input type="hidden" name="Item[authors][type][]" value="2">
+    <input type="hidden" name="Item[authors][first_name][]" value="">
+    <input type="hidden" name="Item[authors][last_name][]" value="">
+    <div class="form-group col-sm col-xs-16">
+        <label for="Form-field-Item-organisation_name">Organisation Name</label>
+        <input type="text" name="Item[authors][organisation_name][]" id="" value="{{ author.organisation_name }}" placeholder="Organisation Name" class="form-control" maxlength="255">
+    </div>
+    <div class="form-group col-sm col-xs-16">
+        <label for="Form-field-Item-last_name">Organisation URL</label>
+        <input type="text" name="Item[authors][url][]" id="" value="{{ author.url }}" placeholder="Organisation URL" class="form-control" maxlength="255">
+    </div>
+    <div class="form-group col-sm col-xs-12">
+        <label for="Form-field-Item-author_role">Organisation Role</label>
+        <select name="Item[authors][entity_role][]" id="Form-field-Item-author_role" class="form-control cm-select-item-author-role">
+            <option value="" disabled selected>Please Select -</option>
+        {% for roleId, roleName in authorRoles %}
+            <option value="{{ roleId }}" {{ (roleId == author.pivot_entity_role) ? 'selected' : '' }}>{{ roleName }}</option>            
+        {% endfor %}
+        </select>
+    </div>
+    <div class="form-group col-md-1 col-sm-2 col-xs-4 text-right">
+        <label class="d-none d-sm-block">&nbsp;</label>
+        <button type="button" class="btn btn-author-remove">
+            <i class="far fa-times-circle"></i>
+            <span class="d-inline-block d-sm-none">Remove Organisation</span>
+        </button>
+    </div>
+</div>
+
+{% else %}
+
+<div class="row">
+    <input type="hidden" name="Item[authors][type][]" value="1">
+    <input type="hidden" name="Item[authors][organisation_name][]" value="">
+    <input type="hidden" name="Item[authors][url][]" value="">
+    <div class="form-group col-sm col-xs-16">
+        <label for="Form-field-Item-first_name">First Name</label>
+        <input type="text" name="Item[authors][first_name][]" id="" value="{{ author.first_name }}" placeholder="Author First Name" class="form-control" maxlength="255">
+    </div>
+    <div class="form-group col-sm col-xs-16">
+        <label for="Form-field-Item-last_name">Last Name</label>
+        <input type="text" name="Item[authors][last_name][]" id="" value="{{ author.last_name }}" placeholder="Author Last Name" class="form-control" maxlength="255">
+    </div>
+    <div class="form-group col-sm col-xs-12">
+        <label for="Form-field-Item-author_role">Author Role</label>
+        <select name="Item[authors][entity_role][]" id="Form-field-Item-author_role" class="form-control cm-select-item-author-role">
+            <option value="" disabled selected>Please Select -</option>
+        {% for roleId, roleName in authorRoles %}
+            <option value="{{ roleId }}" {{ (roleId == author.pivot_entity_role) ? 'selected' : '' }}>{{ roleName }}</option>            
+        {% endfor %}
+        </select>
+    </div>
+    <div class="form-group col-md-1 col-sm-2 col-xs-4 text-right">
+        <label class="d-none d-sm-block">&nbsp;</label>
+        <button type="button" class="btn btn-author-remove pb-4">
+            <i class="far fa-times-circle"></i>
+            <span class="d-inline-block d-sm-none">Remove Author</span>
+        </button>
+    </div>
+</div>
+
+
+
+{% endif %}

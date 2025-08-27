@@ -1,0 +1,21 @@
+columns:
+    id:
+        label: ID
+        type: number
+        sortable: true
+        width: 120px
+        
+    entity_icon:
+        label: ''
+        type: partial
+        path: ~/plugins/nextico/structure/models/entity/_entity_icon.htm
+        width: 40px
+        class: 'text-center'
+        
+    display_name:
+        label: 'nextico.structure::lang.name'
+        type: text
+        searchable: true
+        
+        
+    

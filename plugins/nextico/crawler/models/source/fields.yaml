@@ -1,0 +1,93 @@
+tabs:
+    fields:
+        title:
+            label: 'nextico.crawler::lang.source_title'
+            span: full
+            required: 1
+            type: text
+            commentAbove: 'nextico.crawler::lang.source_title_comment'
+            tab: 'Source Parser'
+        list_url:
+            label: 'nextico.crawler::lang.source_url'
+            span: auto
+            required: 1
+            type: text
+            commentAbove: 'nextico.crawler::lang.source_url_comment'
+            tab: 'Source Parser'
+        page_parameter:
+            label: 'nextico.crawler::lang.page_parameter'
+            span: auto
+            type: text
+            commentAbove: 'nextico.crawler::lang.page_parameter_comment'
+            tab: 'Source Parser'
+        start_page_id:
+            label: 'nextico.crawler::lang.start_page_id'
+            span: auto
+            default: '1'
+            type: number
+            tab: 'Source Parser'
+        end_page_id:
+            label: 'nextico.crawler::lang.end_page_id'
+            span: auto
+            type: number
+            tab: 'Source Parser'
+        list_crawl_pattern:
+            label: 'nextico.crawler::lang.source_crawl_pattern'
+            span: full
+            type: text
+            commentAbove: 'nextico.crawler::lang.list_parse_pattern_comment'
+            tab: 'Source Parser'
+
+
+        items_type_id:
+            label: 'nextico.crawler::lang.items_type'
+            span: full
+            type: dropdown
+            emptyOption: '-- None --'
+            commentAbove: 'nextico.crawler::lang.items_type_comment'
+            tab: 'Item Parser'
+
+        items_parent_id:
+            label: 'nextico.crawler::lang.items_parent'
+            span: full
+            type: dropdown
+            emptyOption: '-- None --'
+            commentAbove: 'nextico.crawler::lang.items_parent_comment'
+            tab: 'Item Parser'
+            dependsOn: items_type_id
+
+
+        child_list_crawler_id:
+            label: 'nextico.crawler::lang.child_list_crawler'
+            span: full
+            type: dropdown
+            emptyOption: '-- None --'
+            commentAbove: 'nextico.crawler::lang.child_list_crawler_comment'
+            tab: 'Item Parser'
+            
+
+        params:
+            label: 'nextico.crawler::lang.item_parse_config'
+            prompt: 'Add new item'
+            span: full
+            type: repeater
+            tab: 'Item Parser'
+            form:
+                fields:
+                    item_field:
+                        label: 'nextico.crawler::lang.item_field'
+                        span: left
+                        required: 1
+                        type: text
+                        comment: 'nextico.crawler::lang.item_field_comment'
+                    item_html_path:
+                        label: 'nextico.crawler::lang.item_html_path'
+                        span: right
+                        required: 1
+                        type: text
+                        comment: 'nextico.crawler::lang.item_html_path_comment'
+        list_parse_preview:
+            span: full
+            path: $/nextico/crawler/models/source/_list_parse_preview.htm
+            type: partial
+            tab: 'nextico.crawler::lang.source_articles_list_preview'

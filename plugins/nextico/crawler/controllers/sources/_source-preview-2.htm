@@ -1,0 +1,38 @@
+<h1 style="margin: 0 auto 10px; padding: 0 0 10px;">Source Preview</h1>
+
+<div style="max-height: 400px; overflow: auto;">
+    <div class="control-list">
+        <table class="table data" data-control="rowlink">
+            <thead>
+                <tr>
+                    
+            <th class=""><span>Title</span></th>
+            <th class="">URL</th>
+  
+            </tr>
+            </thead>
+            <tbody>
+
+                <?php $articleCounter = 1; ?>
+                <?php foreach($processedArticles as $article): ?>            
+                <?php $articleHref = $article->attr('href'); ?>
+
+                <tr>
+
+                    <td class="nolink">
+                        <?= $article->text(); ?>
+                    </td>
+                    <td class="nolink"><a href="<?= $articleHref ?>" target="_blank"><?= $articleHref ?></a></td>
+                </tr>
+
+                <?php $articleCounter++; ?>
+                <?php endforeach; ?>
+
+                </body>
+        </table>
+        <div class="list-footer">
+
+        </div>
+    </div>
+</div>
+

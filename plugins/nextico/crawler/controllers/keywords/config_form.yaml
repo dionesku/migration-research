@@ -1,0 +1,10 @@
+name: Keywords
+form: $/nextico/crawler/models/keyword/fields.yaml
+modelClass: Nextico\Crawler\Models\Keyword
+defaultRedirect: nextico/crawler/keywords
+create:
+    redirect: 'nextico/crawler/keywords/update/:id'
+    redirectClose: nextico/crawler/keywords
+update:
+    redirect: nextico/crawler/keywords
+    redirectClose: nextico/crawler/keywords

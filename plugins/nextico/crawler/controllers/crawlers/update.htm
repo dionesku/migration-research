@@ -1,0 +1,103 @@
+<?php Block::put('breadcrumb') ?>
+    <ul>
+        <li><a href="<?= Backend::url('nextico/crawler/crawlers') ?>">Crawlers</a></li>
+        <li><?= e($this->pageTitle) ?></li>
+    </ul>
+<?php Block::endPut() ?>
+
+<?php if (!$this->fatalError): ?>
+
+    <?= Form::open(['class' => 'layout']) ?>
+
+        <div class="layout-row">
+            <?= $this->formRender() ?>
+        </div>
+    
+        <div class="form-buttons">
+            <div class="loading-indicator-container">
+                <button
+                    type="submit"
+                    data-request="onSave"
+                    data-request-data="redirect:0"
+                    data-hotkey="ctrl+s, cmd+s"
+                    data-load-indicator="<?= e(trans('backend::lang.form.saving')) ?>"
+                    class="btn btn-primary">
+                    <?= e(trans('backend::lang.form.save')) ?>
+                </button>
+                <button
+                    type="button"
+                    data-request="onSave"
+                    data-request-data="close:1"
+                    data-hotkey="ctrl+enter, cmd+enter"
+                    data-load-indicator="<?= e(trans('backend::lang.form.saving')) ?>"
+                    class="btn btn-default">
+                    <?= e(trans('backend::lang.form.save_and_close')) ?>
+                </button>
+                
+                <!-- <button
+                    type="button"
+                    data-request="onCrawlPreview" 
+                    data-request-data="crawlerId:<?= $formModel->id; ?>"
+                    data-load-indicator="<?= e(trans('nextico.crawler::lang.preview_source_data')) ?>" 
+                    class="btn btn-outline-success">
+                    <?= e(trans('nextico.crawler::lang.preview_source_data')) ?>
+                </button> -->
+                
+                <button
+                    type="button"
+                    data-request="onCrawlPreview" 
+                    data-request-data="parseData: true, crawlerId: <?= $formModel->id; ?>" 
+                    data-load-indicator="<?= e(trans('nextico.crawler::lang.preview_parsed_data')) ?>" 
+                    class="btn btn-outline-success">
+                    <?= e(trans('nextico.crawler::lang.preview_parsed_data')) ?>
+                </button>
+                
+                <!-- <button
+                    type="button"
+                    data-request="onCrawlPreview" 
+                    data-request-data="parseData: true, importData: true, crawlerId: <?= $formModel->id; ?>" 
+                    data-load-indicator="<?= e(trans('nextico.crawler::lang.import_data')) ?>" 
+                    class="btn btn-outline-info">
+                    <?= e(trans('nextico.crawler::lang.import_data')) ?>
+                </button>
+
+                <button
+                    type="button"
+                    data-request="onDeleteCrawledItems" 
+                    data-request-data="crawlerId: <?= $formModel->id; ?>" 
+                    data-request-confirm="Delete all items inserted by this crawler?" 
+                    data-load-indicator="<?= e(trans('nextico.crawler::lang.delete_crawler_items')) ?>" 
+                    class="btn btn-danger">
+                    <?= e(trans('nextico.crawler::lang.delete_crawler_items')) ?>
+                </button> -->
+
+                <!--
+                <button
+                    type="button"
+                    data-request="onCrawlPreview" 
+                    data-request-data="parseData: true, fullCrawl: true, importData: true" 
+                    data-load-indicator="<?= e(trans('nextico.crawler::lang.full_crawl')) ?>" 
+                    class="btn btn-danger">
+                    <?= e(trans('nextico.crawler::lang.full_crawl')) ?>
+                </button>
+                -->
+                
+                <button
+                    type="button"
+                    class="oc-icon-trash-o btn-icon danger pull-right"
+                    data-request="onDelete"
+                    data-load-indicator="<?= e(trans('backend::lang.form.deleting')) ?>"
+                    data-request-confirm="<?= e(trans('backend::lang.form.confirm_delete')) ?>">
+                </button>
+
+                <span class="btn-text">
+                    <?= e(trans('backend::lang.form.or')) ?> <a href="<?= Backend::url('nextico/crawler/crawlers') ?>"><?= e(trans('backend::lang.form.cancel')) ?></a>
+                </span>
+            </div>
+        </div>
+    <?= Form::close() ?>
+
+<?php else: ?>
+    <p class="flash-message static error"><?= e(trans($this->fatalError)) ?></p>
+    <p><a href="<?= Backend::url('nextico/crawler/crawlers') ?>" class="btn btn-default"><?= e(trans('backend::lang.form.return_to_list')) ?></a></p>
+<?php endif ?>

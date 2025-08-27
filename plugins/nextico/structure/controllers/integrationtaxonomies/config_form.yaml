@@ -1,0 +1,10 @@
+name: IntegrationTaxonomies
+form: $/nextico/structure/models/integrationtaxonomy/fields.yaml
+modelClass: Nextico\Structure\Models\IntegrationTaxonomy
+defaultRedirect: nextico/structure/integrationtaxonomies
+create:
+    redirect: 'nextico/structure/integrationtaxonomies/update/:id'
+    redirectClose: nextico/structure/integrationtaxonomies
+update:
+    redirect: nextico/structure/integrationtaxonomies
+    redirectClose: nextico/structure/integrationtaxonomies

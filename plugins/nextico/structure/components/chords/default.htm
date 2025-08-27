@@ -1,0 +1,38 @@
+
+{% put darksubheader %}
+
+<div class="folder-element">
+    <h1 class="extra-large text-primary">Topics Overlapping <br>Analysis</h1>
+    <p>Select multiple taxonomy topics to see how they overlap in terms of associated research items.</p>
+</div>
+
+{% endput %}
+
+{% put searchFormOpen %}
+    {{ form_open({
+        'id': 'search-form', 
+        'data-request': __SELF__ ~ '::onSearch',
+        'data-request-flash': true
+    }) }}
+{% endput %}
+
+{% put searchFormClose %}
+    {{ form_close() }}
+{% endput %}
+
+{% put bluebar %}
+<div class="stats-bar-holder">
+    {% partial __SELF__ ~ '::_stats-bar'  %}
+</div>
+{% endput %}
+
+{% put sidebar %}
+<div id="sidebar-form-holder">
+    {% partial __SELF__ ~ '::_search-form'  %}
+</div>
+
+{% endput %}
+
+<div id="charts-holder">
+    {% partial __SELF__ ~ '::_' ~ __SELF__.viewType ~ '-view' %}
+</div>

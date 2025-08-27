@@ -1,0 +1,185 @@
+fields:
+    first_name:
+        label: 'nextico.structure::lang.first_name'
+        span: left
+        type: text
+        cssClass: 'col-sm col-xs-16'   
+        placeholder: 'Your Frst Name' 
+        required: true
+
+    last_name:
+        label: 'nextico.structure::lang.last_name'
+        span: right
+        type: text
+        cssClass: 'col-sm col-xs-16'    
+        placeholder: 'Your Last Name' 
+        required: true
+
+    url:
+        label: 'nextico.structure::lang.url'
+        span: full
+        type: text
+        cssClass: 'col-16'
+        placeholder: 'Your web URL' 
+
+    biography:
+        label: 'nextico.structure::lang.biography'
+        size: small
+        span: full
+        type: textarea
+        context: frontend
+        cssClass: 'col-16 edit-profile-biography' 
+        placeholder: 'Your biography info' 
+
+    biography:
+        label: 'nextico.structure::lang.biography'
+        size: small
+        span: full
+        type: richeditor
+        context: 
+            - create
+            - update
+
+
+    meta_data:
+            type: nestedform
+            usePanelStyles: false
+            tab: 'nextico.structure::lang.main_info'
+            form:
+                fields: 
+
+                    orcid:
+                        type: text
+                        label: 'nextico.structure::lang.orcid'
+                        span: auto
+                        cssClass: 'col-sm col-xs-16'
+
+                    linkedin:
+                        type: text
+                        label: 'nextico.structure::lang.linkedin'
+                        span: auto
+                        cssClass: 'col-sm col-xs-16'
+
+                    researcher_id:
+                        type: text
+                        label: 'nextico.structure::lang.researcher_id'
+                        span: auto
+                        cssClass: 'col-sm col-xs-16'
+
+                    research_gate:
+                        type: text
+                        label: 'nextico.structure::lang.research_gate'
+                        span: auto
+                        cssClass: 'col-sm col-xs-16'
+
+                    twitter:
+                        type: text
+                        label: 'nextico.structure::lang.twitter'
+                        span: auto
+                        cssClass: 'col-sm col-xs-16'
+
+                    roles:
+                        type: repeater
+                        label: 'nextico.structure::lang.roles'
+                        minItems: 1
+                        prompt: 'Add New Role'
+                        form:
+                            fields:
+                                organisation:
+                                    label: 'nextico.structure::lang.organisation'
+                                    span: left
+                                    type: text
+                                    placeholder: 'Name of the supervisor'
+                                    cssClass: 'col-sm col-xs-16'
+
+                                type:
+                                    label: 'nextico.structure::lang.university'
+                                    span: right
+                                    type: dropdown
+                                    options: getRoleOrganisationTypeOptions
+                                    cssClass: 'col-sm col-xs-16'
+
+                                city:
+                                    label: 'nextico.structure::lang.city'
+                                    span: left
+                                    type: text
+                                    placeholder: 'Organisation City'
+                                    cssClass: 'col-sm col-xs-16'
+
+                                country:
+                                    label: 'nextico.structure::lang.country'
+                                    span: right
+                                    type: text
+                                    placeholder: 'Organisation Country'
+                                    cssClass: 'col-sm col-xs-16'
+
+                                role:
+                                    label: 'nextico.structure::lang.role'
+                                    span: full
+                                    type: text
+                                    cssClass: 'col-sm col-xs-16'
+
+                                    
+    city:
+        label: 'nextico.structure::lang.city'
+        span: auto
+        type: text
+    country:
+        label: 'nextico.structure::lang.country'
+        span: auto
+        type: text
+    current_employer:
+        label: 'nextico.structure::lang.current_employer'
+        span: auto
+        type: text
+    function:
+        label: 'nextico.structure::lang.function'
+        span: auto
+        type: text
+    discipline:
+        label: 'nextico.structure::lang.discipline'
+        span: full
+        type: text
+
+    projects:
+        label: 'nextico.structure::lang.projects'
+        size: small
+        span: full
+        type: textarea
+
+    imiscoe_url:
+        label: 'nextico.structure::lang.imiscoe_url'
+        span: auto
+        type: text
+    imiscoe_id:
+        label: 'nextico.structure::lang.imiscoe_id'
+        span: auto
+        type: text
+
+    accept_email_contact:
+        label: 'Agree With Being Contacted Per Email'
+        type: checkbox
+        default: true
+
+    accept_feature_on_other_platforms:
+        label: 'Profile Featured On Other Platforms'
+        type: checkbox
+        default: true
+        
+    avatar: 
+        label: 'nextico.structure::lang.avatar'
+        type: fileupload
+        mode: image
+        imageHeight: 260
+        imageWidth: 260
+        thumbOptions:
+            mode: crop
+            offset:
+                - 0
+                - 0
+            quality: 90
+            sharpen: 0
+            interlace: false
+            extension: auto
+
+

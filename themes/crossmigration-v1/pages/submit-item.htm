@@ -1,0 +1,141 @@
+title = "Submit Item"
+url = "/submit-item"
+layout = "dark-subheader-sidebar-temp"
+description = "Submit items to the Research Database"
+is_hidden = 0
+
+[itemFormFront]
+
+[session]
+security = "user"
+redirect = "login"
+
+[session session2]
+security = "all"
+allowedUserGroups[] = "experts"
+allowedUserGroups[] = "moderators"
+redirect = "forbidden-403"
+==
+<?php
+use Nextico\Structure\Models\ItemBase as ItemModel;
+
+function onStart() {
+$this->page->itemTypes =  ItemModel::getTypesFrontend()->pluck('name', 'id')->toArray();
+}
+?>
+==
+{% component 'session' %}
+{% component 'session2' %}
+
+{% put darksubheader %}
+
+<div class="folder-element">
+
+    <h1 class="extra-large text-primary">Submit items to the Research Database</h1>
+</div>
+
+
+                <div class="row" style="margin-bottom: 2rem;">
+                    <div class="col-md-11 col-sm-13">
+                        <h4 style="color: #fff; font-size: 25px;">Submit using DOI</h4>
+                    </div>
+                   
+                   <div class="col col-sm-13">
+                        <p style="font-size: 16px;"><br/>Paste in a single DOI link or upload a CSV file with a list of DOIs (<a href="https://migrationresearch.com/storage/app/media/DOI_upload_example.csv" target="_blank">example</a>). If you submit a file, you will receive a report over email, after the upload is finalized.</p>
+                        <br/>
+                   </div>
+   
+
+                    <div class="col-16 mb-4">
+
+
+
+                        {{ form_open({
+                            'id': 'item-doi-form', 
+                            'class': 'validation-form',
+                            'data-request': 'onDoiSearch', 
+                            'data-request-data': {
+                                'redirectToItemForm': true
+                            }
+                        }) }}
+
+                        <div class="row align-items-end">
+                            <div class="col-12">
+                                <h4 style="color: #fff; font-size: 21px;">Paste a single DOI</h4>
+                                <div class="search-query-holder">
+                                        <input type="text" class="form-control text-white" name="doi" placeholder="If you already know the DOI, type-in and hit Enter to search" style="border-bottom: 1px solid #fff;" />
+                                </div>
+                            </div>
+                            <div class="col-4 text-right">
+                                <button type="submit" class="btn doi-submit-btn btn-upload">Upload</button>
+                            </div>
+                        </div>
+
+                        {{ form_close() }}
+
+                    </div>
+                    <div class="col-16 mb-4">
+
+
+                        {{ form_open({
+                            'id': 'item-bulk-doi-form', 
+                            'class': 'validation-form',
+                            'data-request': 'onBulkDoiSubmit', 
+                            'data-request-data': {
+                                'redirectToItemForm': false
+                            }, 
+                            'data-request-files': true
+                        }) }}
+                        <div class="row align-items-end">
+                            <div class="col-12">
+                                <h4 style="color: #fff; font-size: 21px;">Upload a list of DOIs (.csv)</h4>
+                                <div class="custom-file" id="custom-file">
+                                    <input type="file" class="custom-file-input" name="bulk-doi-file" id="bulk-doi-file"
+                                        aria-describedby="fileHelp">
+                                    <label class="custom-file-label" for="bulk-doi-file">
+                                        Select file...
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-4 text-right">
+                                <button type="submit" class="btn bulk-dois-submit-btn btn-upload">Upload</button>
+                            </div>
+                            <br/>
+                             <div class="col col-sm-13">
+                             <p style="font-size: 16px;"><br/><u>Instructions</u>
+                             <li>the file should be in CSV format;</li>
+                             <li>the file should only contain DOI numbers listed in one column;</li>
+                             <li>one DOI number per cell;</li>
+                             <li>there should be no extra text or symbols (<a href="https://migrationresearch.com/storage/app/media/DOI_upload_example.csv" target="_blank">see example</a>).</li>
+                            </p>
+                             </div>
+                        </div>
+
+                        {{ form_close() }}
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-11 col-sm-13">
+                        <h4 style="color: #fff; font-size: 25px;">Submit manually</h4>
+                    </div>
+                    
+                    <div class="col col-sm-13">
+                        <p style="font-size: 16px;"><br/>Submit an item by filling in the form. Please chose the type of item you want to submit.</p>
+                   </div>
+                    
+                    <div class="col-md-16">
+                        <ul class="nav cm-navbar-large cm-horizontal-navbar cm-submit-item-menu" style="margin-top: 0.5rem;">
+                            {% for itemId, itemName in this.page.itemTypes %}
+                            <li class="nav-item">
+                                <a class="cm-nav-link" href="/item-form/{{ itemId }}">{{ itemName }}</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+
+                </div>
+
+{% endput %}

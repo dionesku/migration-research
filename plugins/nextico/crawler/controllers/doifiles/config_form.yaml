@@ -1,0 +1,10 @@
+name: DoiFiles
+form: $/nextico/crawler/models/doifile/fields.yaml
+modelClass: Nextico\Crawler\Models\DoiFile
+defaultRedirect: nextico/crawler/doifiles
+create:
+    redirect: 'nextico/crawler/doifiles/update/:id'
+    redirectClose: nextico/crawler/doifiles
+update:
+    redirect: nextico/crawler/doifiles
+    redirectClose: nextico/crawler/doifiles

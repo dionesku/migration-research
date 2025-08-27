@@ -1,0 +1,11 @@
+
+{% set faviconUrl = 'assets/images/favicon/cross_favicon_32-2.png'|theme %}
+{% set faviconUrl_72 = 'assets/images/favicon/cross_favicon_72-1.png'|theme %}
+{% set faviconUrl_144 = 'assets/images/favicon/cross_favicon_144-1.png'|theme %}
+
+<link rel="icon" href="{{ faviconUrl }}" type="image/png"/>
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ faviconUrl_144 }}">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ faviconUrl_144 }}">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="{{ faviconUrl_72 }}">
+<link rel="apple-touch-icon-precomposed" href="{{ faviconUrl_144 }}">
+<!--[if IE]><link rel="shortcut icon" href="{{ faviconUrl }}" type="image/x-icon"/><![endif]-->

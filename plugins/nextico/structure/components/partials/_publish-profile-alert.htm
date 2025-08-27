@@ -1,0 +1,33 @@
+{% if isCurrentUserProfile and (not __SELF__.expert.public or __SELF__ == 'expertProfileForm') %}
+<div class="cm-publish-alert">
+    <div class="row align-items-center">
+        <div class="col">
+            Your expert profile is not published, which means it's not visible on the <a
+                href="{{ 'experts'|page(false) }}" target="_blank">Experts</a> page.
+        </div>
+        <div class="col-lg-5 col-xl-4 text-left text-lg-right">
+
+
+                {% if __SELF__ == 'expertProfileForm' %}
+           
+            
+            <button type="submit"
+            data-request="{{ __SELF__ }}::onSaveProfile" 
+            data-request-data="'Expert[public]': 1, scrollTop: false" 
+            data-request-flash="true"
+            class="btn-publish-profile">Publish Profile</button>
+                        
+            {% else %}
+            <a href="#publish-profile" data-request="{{ __SELF__ }}::onPublishProfile"
+                data-request-data="scrollTop: false" 
+                data-request-flash="true"
+                class="btn-publish-profile">Publish Profile</a>
+            
+            {% endif %}
+        </div>
+    </div>
+
+
+</div>
+
+{% endif %}

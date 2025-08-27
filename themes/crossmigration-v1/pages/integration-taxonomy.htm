@@ -1,0 +1,19 @@
+title = "Integration taxonomy"
+url = "/integration-taxonomies/:taxonomy_id"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[search]
+taxonomy_id = "{{ :taxonomy_id }}"
+modelClass = "Nextico\Structure\Models\IntegrationTaxonomy"
+perPage = 100
+esIndex = "items"
+showOnlyStats = 0
+==
+<?php
+function onStart() {
+    $this['body_classes'] = 'header-fixed';
+}
+?>
+==
+{% component 'search' %}

@@ -1,0 +1,18 @@
+keywords:
+    label: 'Keywords'
+    view:
+        list:
+            columns:
+                title:
+                    label: Title
+                    defaultFrom: title
+        toolbarButtons: add|remove|create|delete
+    manage:
+        form:
+          fields:
+              title:
+                  label: Title
+                  span: full
+                  type: text
+
+

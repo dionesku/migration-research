@@ -1,0 +1,9 @@
+authors: 
+    label: Authors
+    view: 
+        list: $/nextico/structure/models/entity/columns.yaml
+        toolbarButtons: create|add|delete
+        showSearch: true
+    manage:
+        form: $/nextico/structure/models/entity/fields.yaml
+        

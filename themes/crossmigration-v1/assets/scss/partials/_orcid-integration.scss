@@ -1,0 +1,25 @@
+.btn-orcid-auth {
+    padding: 12px 36px;
+    font-size: 1.2rem;
+    font-style: normal;
+    border: 1px solid $blue;
+    color: $blue;
+
+    &:hover {
+        background: #fff;
+        color: #A6CE39;
+    }
+}
+.text-orcid {
+    color: #A6CE39;
+}
+.orcid-id {
+    display: inline-block;
+    vertical-align: text-bottom;
+    width: 1.2em;
+    height: 1.2em;
+    background: #fff url(../images/ORCID-iD_icon-vector.svg) no-repeat center center;
+    background-size: contain;
+    text-indent: -10000px;
+    overflow: hidden;
+}

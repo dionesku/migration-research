@@ -1,0 +1,25 @@
+columns:
+    id:
+        label: ID
+        type: number
+        searchable: true
+        sortable: true
+        width: 70px
+    wos_id:
+        label: wos_id
+        type: text
+        width: 190px
+    doi:
+        label: doi
+        type: text
+        width: 210px
+    type:
+        label: type
+        type: number
+        width: 40px
+    title:
+        label: title
+        type: text
+    created_at:
+        label: created_at
+        type: datetime

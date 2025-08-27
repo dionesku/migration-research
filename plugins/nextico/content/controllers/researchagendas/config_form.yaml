@@ -1,0 +1,10 @@
+name: ResearchAgendas
+form: $/nextico/content/models/item/fields.yaml
+modelClass: Nextico\Content\Models\ResearchAgenda
+defaultRedirect: nextico/content/researchagendas
+create:
+    redirect: 'nextico/content/researchagendas/update/:id'
+    redirectClose: nextico/content/researchagendas
+update:
+    redirect: nextico/content/researchagendas
+    redirectClose: nextico/content/researchagendas

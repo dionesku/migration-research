@@ -1,0 +1,10 @@
+name: Taxonomies
+form: $/nextico/structure/models/taxonomy/fields.yaml
+modelClass: Nextico\Structure\Models\Taxonomy
+defaultRedirect: nextico/structure/taxonomies
+create:
+    redirect: 'nextico/structure/taxonomies/update/:id'
+    redirectClose: nextico/structure/taxonomies
+update:
+    redirect: nextico/structure/taxonomies
+    redirectClose: nextico/structure/taxonomies

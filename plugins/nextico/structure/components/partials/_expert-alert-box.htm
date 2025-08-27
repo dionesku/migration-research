@@ -1,0 +1,16 @@
+{% if isCurrentUserProfile %}
+<div class="{{ __SELF__.expert.public ? 'position-fixed fixed-bottom bg-dark cm-publish-alert-bar-published' : 'alert-warning cm-publish-alert-bar-unpublished' }} cm-publish-alert-bar">
+            
+    <div class="public-profile-alert-holder container">
+            {% if __SELF__.expert.public %}
+            {% partial '@_published-profile-alert' %}
+            {% else %}
+            {% partial '@_publish-profile-alert' %}
+            {% endif %}
+    </div>
+
+
+</div>
+{% endif %}
+
+

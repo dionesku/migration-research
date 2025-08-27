@@ -1,0 +1,6 @@
+plugin:
+    name: 'nextico.user::lang.plugin.name'
+    description: 'nextico.user::lang.plugin.description'
+    author: Nextico
+    icon: oc-icon-users
+    homepage: ''

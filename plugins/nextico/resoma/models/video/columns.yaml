@@ -1,0 +1,18 @@
+columns:
+    id:
+        label: id
+        type: number
+        width: 50px
+    title:
+        label: title
+        type: text
+    video_url:
+        label: video_url
+        type: text
+    status:
+        label: status
+        type: text
+        width: 50px
+    created_at:
+        label: created_at
+        type: datetime

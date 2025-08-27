@@ -1,0 +1,36 @@
+
+<div class="row row-flush">
+    <div class="col-md-3">
+        <div class="list-header">
+
+            <div data-control="toolbar">
+                <a href="<?= Backend::url('nextico/structure/taxonomies/create') ?>" class="btn btn-primary oc-icon-plus"><?= e(trans('nextico.structure::lang.create_taxonomy')) ?></a>
+
+  <button
+                        class="btn btn-default"
+                        data-request="onImport"
+                        data-stripe-load-indicator>
+                        Import
+                    </button> <!-- -->
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>
+
+
+<div class="row row-flush">
+    <?php foreach(Config::get('nextico.structure::taxonomy_types') as $typeId => $type): ?>
+    <div class="col-md-3" style="padding: 0 1px !important;">
+        <div class="list-header">
+            <h2><?= $type['name']; ?></h2>
+        </div>
+
+        <?= $this->listRender($type['key']) ?>
+    </div>
+    <?php endforeach; ?>
+
+</div>

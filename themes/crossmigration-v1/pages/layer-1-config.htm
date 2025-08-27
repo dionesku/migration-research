@@ -1,0 +1,17 @@
+title = "Layer 1 Config"
+url = "/layer-one-config"
+layout = "dark-subheader-sidebar"
+is_hidden = 0
+
+[layerOneConfig]
+
+[session]
+security = "user"
+redirect = "login"
+
+[session session2]
+security = "all"
+allowedUserGroups[] = "moderators"
+redirect = "forbidden-403"
+==
+{% component 'layerOneConfig' %}

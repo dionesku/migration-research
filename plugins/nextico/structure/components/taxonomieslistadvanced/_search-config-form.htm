@@ -1,0 +1,68 @@
+
+{% set formAction = __SELF__ . property('hasType') == 0 ? '/integration-taxonomies-dev/' : '/taxonomies-dev/' %}
+
+{{ form_open({
+    'method': 'post',
+    'url': formAction ~ selectedTaxonomy.id,
+    'id': 'search-customisation-form', 
+    'class': 'validation-form search-config-form ' ~ (editableConfig ? 'editable' : 'locked')
+}) }}
+
+<div id="config-hash-holder" style="margin-top: -50px;">
+    {% partial '@_config-hash' %}
+</div>
+
+<input type="hidden" name="hasType" value="{{ __SELF__ . property('hasType') }}">
+<input type="hidden" name="top20AutomaticScore" value="{{ avg20 }}">
+
+<div class="cm-form-section">    
+    <h3 class="cm-section-title">Advanced Query for this Topic</h3>
+    <div class="form-group">
+        <textarea class="form-control advanced-query-input" name="advancedSearchQuery" rows="10" placeholder="Input the advanced search query to filter items belonging to this topic">{{ inputData.advancedSearchQuery }}</textarea>
+    </div>
+</div>
+
+<div class="row p-2 pb-1 fixed-bottom bg-dark text-right">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-16 col-sm-4">
+                {% partial '@_version-selector' %}
+            </div>
+
+            {% if true or editableConfig %}
+                <div class="col-8 col-sm-4">
+                     <button type="button" class="blue-border-btn btn-block btn-update-taxonomy-config-advanced">
+                        <i class="far fa-check-circle"></i>
+                        Update Results
+                    </button>
+                </div>
+
+                <div class="col-8 col-sm-4">
+                    <button type="button" class="blue-border-btn btn-save-taxonomy-config btn-block">
+                        <i class="far fa-save"></i>
+                        Save Config
+                    </button>
+
+                </div>
+
+                <div class="col-16 col-sm-4">
+                    <button type="button" class="blue-border-btn btn-green btn-publish-taxonomy-config btn-block">
+                        <i class="far fa-arrow-circle-right"></i>
+                        Publish Config
+                    </button>
+                </div>
+            {% else %}
+                <div class="col-16 col-sm-12">
+                    <button type="submit" class="blue-border-btn btn-block">
+                        <i class="far fa-copy"></i>
+                        Duplicate
+                    </button>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{{ form_close() }}

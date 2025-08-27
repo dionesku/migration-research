@@ -1,0 +1,20 @@
+fields:
+    title:
+        label: 'Video Ttile'
+        span: auto
+        required: 1
+        type: text
+    video_url:
+        label: 'Video URL'
+        span: auto
+        required: 1
+        type: text
+    description:
+        label: 'Video Description'
+        size: large
+        span: full
+        type: richeditor
+    status:
+        label: Status
+        span: auto
+        type: switch

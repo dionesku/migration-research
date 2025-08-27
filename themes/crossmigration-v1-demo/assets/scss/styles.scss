@@ -1,0 +1,113 @@
+
+@import 'partials/variables';
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.outer {
+    background: $blue;
+    position: relative;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility !important;
+}
+
+.header-fixed {
+
+    padding-top: 84px;
+
+    .cm-header-bg,
+    .cm-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+    }
+
+    .cm-header {
+        z-index: 500;
+    }
+
+    .cm-header-bg {
+        background: $blue;
+        height: 140px;
+    }
+}
+
+.cm-main-menu {
+    position: relative;
+    z-index: 150;
+}
+
+.navbar-header-cm {
+    padding: 1rem 0;
+    
+    .navbar-brand {
+        padding: 0;
+        text-indent: -10000px;
+        overflow: hidden;
+        background:  url(../images/svg/cm_logo_alb.svg) left center no-repeat;
+        background-size: 100%;
+        width: 186px;
+        height: 54px;
+        vertical-align: middle;
+    }
+    
+    .navbar-toggler {
+        float: right; 
+        margin: 16px 16px 0 0;
+    }
+}
+
+.cm-footer {
+    padding-top: 2rem;
+    color: $light-gray;
+}
+.navbar-footer-cm {
+    margin-bottom: 0.7rem;
+    padding-left: 0;
+    margin-left: -0.5rem;
+}
+.partners-logo {
+    padding: 0;
+    text-indent: -10000px;
+    overflow: hidden;
+    background:  url(../images/svg/cm_logo_parteneri-1.svg) left center no-repeat;
+    background-size: 100%;
+    width: 318px;
+    height: 49px;
+    vertical-align: middle;
+    
+}
+.eu-credit-text, 
+.cm-footer p.eu-credit-text, 
+.cm-page2 .cm-header-footer-hub p.eu-credit-text {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+.jumbotron {
+    border-radius: 0;
+}
+
+.text-italic {
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    
+    .navbar-header {
+        width: 100%; 
+    }
+    
+}
+
+
+

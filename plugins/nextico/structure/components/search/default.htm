@@ -1,0 +1,86 @@
+
+{% if not __SELF__.showOnlyStats %}
+
+    {% put darksubheader %}
+        <div class="folder-element">
+            {% if pageType == 'taxonomy' %}
+
+                <h1 class="medium-large">{{ selectedTaxonomy.title }}</h1>
+
+                {% set selectedTaxonomyParents = selectedTaxonomy.parentsTree %} 
+                {% if selectedTaxonomyParents is not empty %}
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                    {% for taxonomyParent in selectedTaxonomyParents %}
+                        <li class="breadcrumb-item">
+                            {% if taxonomyParent.has_page %}
+                            <a href="{{ taxonomyParent.taxonomy_url }}">{{ taxonomyParent.title }}</a>
+                            {% else %}
+                            {{ taxonomyParent.title }}
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                    </ol>
+                  </nav>
+                {% endif %}
+
+                {% if selectedTaxonomy.description %}
+                <div>{{ selectedTaxonomy.description|raw }}</div>
+                {% endif %}
+
+                {% elseif not __SELF__.showOnlyStats %}
+
+                <h1 class="extra-large text-primary">{{ this.page.title|raw }} </h1>
+                <p>{{ this.page.description|raw }}</p>
+
+            {% endif %}
+        </div>
+    {% endput %}
+
+    {% put searchQueryField %}
+        <div class="row justify-content-left">
+                <div class="col-xl-12 col-lg-13 col-md-14 col-sm-16">
+                        <div class="form-group  text-field span-left search-query-holder" data-field-name="query">
+                            <input type="text" name="query" id="search-query" class="form-control search-query-field" value="{{ inputParams.query }}" placeholder="Search for Title, Author, DOI, Journal Name, Publisher etc." class="form-control" autocomplete="off">
+                            <button type="submit" name="search-submit-button" class="search-submit-button">Search</button>
+                        </div>
+                </div>
+        </div>
+    {% endput %}
+
+    {% put bluebar %}
+        <div class="stats-bar-holder">
+            {% partial __SELF__ ~ '::_stats-bar'  %}
+        </div>
+
+    {% endput %}
+{% endif %}
+
+{% put searchFormOpen %}
+    {{ form_open({
+        'id': 'search-form', 
+        'data-request': __SELF__ ~ '::onSearch',
+        'data-request-flash': true
+    }) }}
+{% endput %}
+
+{% put searchFormClose %}
+    {{ form_close() }}
+{% endput %}
+
+{% put sidebar %}
+    <div id="sidebar-form-holder">
+        {% partial __SELF__ ~ '::_search-form'  %}
+    </div>
+{% endput %}
+
+{% if __SELF__.showOnlyStats %}
+    {% partial '@_charts' %}
+{% endif %}
+
+<div id="search-results-holder">
+    {% partial __SELF__ ~ '::_' ~ __SELF__.viewType ~ '-view' %}
+</div>
+
+<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/altmetric_badges-dae2a658e53c442cd84f4390def938db5569f7911cfa1aa78d8970054ec2f48f.js"></script>
+<script async src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>
